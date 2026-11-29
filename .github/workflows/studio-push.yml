@@ -38,7 +38,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.jobs != '[]' && needs.detect.outputs.jobs != ''
     strategy:
-      max-parallel: 1
+      max-parallel: 5
       fail-fast: false
       matrix:
         job: ${{ fromJSON(needs.detect.outputs.jobs) }}

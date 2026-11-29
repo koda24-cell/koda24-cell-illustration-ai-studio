@@ -1,0 +1,32 @@
+# Five unapproved concept candidates. Visual description only; uploaded source image not committed.
+job_id: reaper-02-sweep-20261129
+title: "リーパー：銀髪・薔薇・大鎌 2/5"
+backend: diffusers
+time_budget_minutes: 100
+publish: true
+assign_to: {project: kotama-no-bouken, targets: ["reaper_standing"]}
+limits: {max_rounds: 1, candidates_per_round: 1, patience: 2, target_score: 1.5, max_error_retries: 3}
+defaults:
+  model: obsession-illustrious-xl-v-pred-v1-1
+  pipeline_config: sdxl-base-1-0-config
+  prediction_type: v_prediction
+  zero_terminal_snr: true
+  guidance_rescale: 0.7
+  dtype: float32
+  scheduler: euler
+  attention_slicing: false
+  channels_last: true
+  width: 832
+  height: 1216
+  steps: 20
+  cfg: 4.5
+  seed: 20261129
+  negative_prompt: "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls"
+evaluation:
+  metrics: [composition, artifacts, consistency]
+improve: {enabled: false}
+stages:
+  - name: reaper-02-sweep
+    op: txt2img
+    seed: 20261130
+    prompt: "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, wide stance, sweeping scythe, three-quarter view, white background, best quality"
