@@ -1,0 +1,60 @@
+{
+  "job_id": "shop-saint-staff-v4-20261130",
+  "title": "聖樹の杖 店頭商品イラスト 4/5",
+  "backend": "diffusers",
+  "time_budget_minutes": 85,
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "shop:item:saint-staff"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "scheduler": "euler",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 640,
+    "height": 640,
+    "steps": 22,
+    "cfg": 4.5,
+    "seed": 202611503,
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, person, human, character, hands holding object, mannequin, scenery, background objects, multiple unrelated items, frame, border, UI, lettering, cast shadow"
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "item",
+      "op": "txt2img",
+      "seed": 202611503,
+      "prompt": "masterpiece, best quality, newest, general, high quality hand-painted JRPG inventory item illustration, single isolated shop product, sacred tree staff, branching pale wood and luminous white-green crystal, weathered adventurer's equipment, visible hand-crafted texture, restrained decorative details, soft painted shading, crisp controlled edges, refined anime fantasy item concept art, muted natural colors with selective highlights, readable at small size, centered entire object visible with generous margins, pure white background, no floor, no cast shadow, no text, no UI, no people"
+    },
+    {
+      "name": "cutout",
+      "op": "remove_bg",
+      "init": "stage:item"
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "game_source_sha": "8629ffd20802aa3fd3d195b1a05d43c0d3a90b8c",
+  "batch": 1,
+  "approval": "NOT_APPROVED",
+  "items": [
+    {
+      "id": "return-scroll",
+      "name": "帰還の書",
+      "category": "healing",
+      "assign_to": "shop:item:return-scroll",
+      "jobs": [
+        "shop-return-scroll-v1-20261130",
+        "shop-return-scroll-v2-20261130",
+        "shop-return-scroll-v3-20261130",
+        "shop-return-scroll-v4-20261130",
+        "shop-return-scroll-v5-20261130"
+      ]
+    },
+    {
+      "id": "potion",
+      "name": "回復薬",
+      "category": "healing",
+      "assign_to": "shop:item:potion",
+      "jobs": [
+        "shop-potion-v1-20261130",
+        "shop-potion-v2-20261130",
+        "shop-potion-v3-20261130",
+        "shop-potion-v4-20261130",
+        "shop-potion-v5-20261130"
+      ]
+    },
+    {
+      "id": "high-potion",
+      "name": "上級回復薬",
+      "category": "healing",
+      "assign_to": "shop:item:high-potion",
+      "jobs": [
+        "shop-high-potion-v1-20261130",
+        "shop-high-potion-v2-20261130",
+        "shop-high-potion-v3-20261130",
+        "shop-high-potion-v4-20261130",
+        "shop-high-potion-v5-20261130"
+      ]
+    },
+    {
+      "id": "ether",
+      "name": "SPエーテル",
+      "category": "healing",
+      "assign_to": "shop:item:ether",
+      "jobs": [
+        "shop-ether-v1-20261130",
+        "shop-ether-v2-20261130",
+        "shop-ether-v3-20261130",
+        "shop-ether-v4-20261130",
+        "shop-ether-v5-20261130"
+      ]
+    },
+    {
+      "id": "charm-hp",
+      "name": "生命の護符",
+      "category": "accessory",
+      "assign_to": "shop:item:charm-hp",
+      "jobs": [
+        "shop-charm-hp-v1-20261130",
+        "shop-charm-hp-v2-20261130",
+        "shop-charm-hp-v3-20261130",
+        "shop-charm-hp-v4-20261130",
+        "shop-charm-hp-v5-20261130"
+      ]
+    },
+    {
+      "id": "charm-atk",
+      "name": "剛力の護符",
+      "category": "accessory",
+      "assign_to": "shop:item:charm-atk",
+      "jobs": [
+        "shop-charm-atk-v1-20261130",
+        "shop-charm-atk-v2-20261130",
+        "shop-charm-atk-v3-20261130",
+        "shop-charm-atk-v4-20261130",
+        "shop-charm-atk-v5-20261130"
+      ]
+    },
+    {
+      "id": "charm-magic",
+      "name": "魔力の護符",
+      "category": "accessory",
+      "assign_to": "shop:item:charm-magic",
+      "jobs": [
+        "shop-charm-magic-v1-20261130",
+        "shop-charm-magic-v2-20261130",
+        "shop-charm-magic-v3-20261130",
+        "shop-charm-magic-v4-20261130",
+        "shop-charm-magic-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-hp-ring",
+      "name": "生命の指輪",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-hp-ring",
+      "jobs": [
+        "shop-acc-hp-ring-v1-20261130",
+        "shop-acc-hp-ring-v2-20261130",
+        "shop-acc-hp-ring-v3-20261130",
+        "shop-acc-hp-ring-v4-20261130",
+        "shop-acc-hp-ring-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-strength",
+      "name": "剛力の腕輪",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-strength",
+      "jobs": [
+        "shop-acc-strength-v1-20261130",
+        "shop-acc-strength-v2-20261130",
+        "shop-acc-strength-v3-20261130",
+        "shop-acc-strength-v4-20261130",
+        "shop-acc-strength-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-magic",
+      "name": "魔力の首飾り",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-magic",
+      "jobs": [
+        "shop-acc-magic-v1-20261130",
+        "shop-acc-magic-v2-20261130",
+        "shop-acc-magic-v3-20261130",
+        "shop-acc-magic-v4-20261130",
+        "shop-acc-magic-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-guardian",
+      "name": "守護のブローチ",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-guardian",
+      "jobs": [
+        "shop-acc-guardian-v1-20261130",
+        "shop-acc-guardian-v2-20261130",
+        "shop-acc-guardian-v3-20261130",
+        "shop-acc-guardian-v4-20261130",
+        "shop-acc-guardian-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-evasion",
+      "name": "回避のイヤリング",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-evasion",
+      "jobs": [
+        "shop-acc-evasion-v1-20261130",
+        "shop-acc-evasion-v2-20261130",
+        "shop-acc-evasion-v3-20261130",
+        "shop-acc-evasion-v4-20261130",
+        "shop-acc-evasion-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-sp-save",
+      "name": "魔力節約のお守り",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-sp-save",
+      "jobs": [
+        "shop-acc-sp-save-v1-20261130",
+        "shop-acc-sp-save-v2-20261130",
+        "shop-acc-sp-save-v3-20261130",
+        "shop-acc-sp-save-v4-20261130",
+        "shop-acc-sp-save-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-heal",
+      "name": "癒やしの指輪",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-heal",
+      "jobs": [
+        "shop-acc-heal-v1-20261130",
+        "shop-acc-heal-v2-20261130",
+        "shop-acc-heal-v3-20261130",
+        "shop-acc-heal-v4-20261130",
+        "shop-acc-heal-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-fire-resist",
+      "name": "火耐性のお守り",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-fire-resist",
+      "jobs": [
+        "shop-acc-fire-resist-v1-20261130",
+        "shop-acc-fire-resist-v2-20261130",
+        "shop-acc-fire-resist-v3-20261130",
+        "shop-acc-fire-resist-v4-20261130",
+        "shop-acc-fire-resist-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-break",
+      "name": "ブレイクの腕輪",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-break",
+      "jobs": [
+        "shop-acc-break-v1-20261130",
+        "shop-acc-break-v2-20261130",
+        "shop-acc-break-v3-20261130",
+        "shop-acc-break-v4-20261130",
+        "shop-acc-break-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-indomitable",
+      "name": "不屈のペンダント",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-indomitable",
+      "jobs": [
+        "shop-acc-indomitable-v1-20261130",
+        "shop-acc-indomitable-v2-20261130",
+        "shop-acc-indomitable-v3-20261130",
+        "shop-acc-indomitable-v4-20261130",
+        "shop-acc-indomitable-v5-20261130"
+      ]
+    },
+    {
+      "id": "acc-chaos-charm",
+      "name": "混沌の護符",
+      "category": "accessory",
+      "assign_to": "shop:item:acc-chaos-charm",
+      "jobs": [
+        "shop-acc-chaos-charm-v1-20261130",
+        "shop-acc-chaos-charm-v2-20261130",
+        "shop-acc-chaos-charm-v3-20261130",
+        "shop-acc-chaos-charm-v4-20261130",
+        "shop-acc-chaos-charm-v5-20261130"
+      ]
+    },
+    {
+      "id": "hero-sword",
+      "name": "勇者の剣",
+      "category": "weapon",
+      "assign_to": "shop:item:hero-sword",
+      "jobs": [
+        "shop-hero-sword-v1-20261130",
+        "shop-hero-sword-v2-20261130",
+        "shop-hero-sword-v3-20261130",
+        "shop-hero-sword-v4-20261130",
+        "shop-hero-sword-v5-20261130"
+      ]
+    },
+    {
+      "id": "sword",
+      "name": "冒険者の剣",
+      "category": "weapon",
+      "assign_to": "shop:item:sword",
+      "jobs": [
+        "shop-sword-v1-20261130",
+        "shop-sword-v2-20261130",
+        "shop-sword-v3-20261130",
+        "shop-sword-v4-20261130",
+        "shop-sword-v5-20261130"
+      ]
+    },
+    {
+      "id": "great-sword",
+      "name": "炎の大剣",
+      "category": "weapon",
+      "assign_to": "shop:item:great-sword",
+      "jobs": [
+        "shop-great-sword-v1-20261130",
+        "shop-great-sword-v2-20261130",
+        "shop-great-sword-v3-20261130",
+        "shop-great-sword-v4-20261130",
+        "shop-great-sword-v5-20261130"
+      ]
+    },
+    {
+      "id": "mage-staff",
+      "name": "見習いの杖",
+      "category": "weapon",
+      "assign_to": "shop:item:mage-staff",
+      "jobs": [
+        "shop-mage-staff-v1-20261130",
+        "shop-mage-staff-v2-20261130",
+        "shop-mage-staff-v3-20261130",
+        "shop-mage-staff-v4-20261130",
+        "shop-mage-staff-v5-20261130"
+      ]
+    },
+    {
+      "id": "healer-staff",
+      "name": "祈りの杖",
+      "category": "weapon",
+      "assign_to": "shop:item:healer-staff",
+      "jobs": [
+        "shop-healer-staff-v1-20261130",
+        "shop-healer-staff-v2-20261130",
+        "shop-healer-staff-v3-20261130",
+        "shop-healer-staff-v4-20261130",
+        "shop-healer-staff-v5-20261130"
+      ]
+    },
+    {
+      "id": "knuckles",
+      "name": "鍛錬の籠手",
+      "category": "weapon",
+      "assign_to": "shop:item:knuckles",
+      "jobs": [
+        "shop-knuckles-v1-20261130",
+        "shop-knuckles-v2-20261130",
+        "shop-knuckles-v3-20261130",
+        "shop-knuckles-v4-20261130",
+        "shop-knuckles-v5-20261130"
+      ]
+    },
+    {
+      "id": "katana",
+      "name": "旅人の刀",
+      "category": "weapon",
+      "assign_to": "shop:item:katana",
+      "jobs": [
+        "shop-katana-v1-20261130",
+        "shop-katana-v2-20261130",
+        "shop-katana-v3-20261130",
+        "shop-katana-v4-20261130",
+        "shop-katana-v5-20261130"
+      ]
+    },
+    {
+      "id": "iron-katana",
+      "name": "鋼の刀",
+      "category": "weapon",
+      "assign_to": "shop:item:iron-katana",
+      "jobs": [
+        "shop-iron-katana-v1-20261130",
+        "shop-iron-katana-v2-20261130",
+        "shop-iron-katana-v3-20261130",
+        "shop-iron-katana-v4-20261130",
+        "shop-iron-katana-v5-20261130"
+      ]
+    },
+    {
+      "id": "iron-spear",
+      "name": "鉄の槍",
+      "category": "weapon",
+      "assign_to": "shop:item:iron-spear",
+      "jobs": [
+        "shop-iron-spear-v1-20261130",
+        "shop-iron-spear-v2-20261130",
+        "shop-iron-spear-v3-20261130",
+        "shop-iron-spear-v4-20261130",
+        "shop-iron-spear-v5-20261130"
+      ]
+    },
+    {
+      "id": "knight-lance",
+      "name": "騎士の大槍",
+      "category": "weapon",
+      "assign_to": "shop:item:knight-lance",
+      "jobs": [
+        "shop-knight-lance-v1-20261130",
+        "shop-knight-lance-v2-20261130",
+        "shop-knight-lance-v3-20261130",
+        "shop-knight-lance-v4-20261130",
+        "shop-knight-lance-v5-20261130"
+      ]
+    },
+    {
+      "id": "dagger",
+      "name": "短剣",
+      "category": "weapon",
+      "assign_to": "shop:item:dagger",
+      "jobs": [
+        "shop-dagger-v1-20261130",
+        "shop-dagger-v2-20261130",
+        "shop-dagger-v3-20261130",
+        "shop-dagger-v4-20261130",
+        "shop-dagger-v5-20261130"
+      ]
+    },
+    {
+      "id": "assassin-dagger",
+      "name": "暗殺者の短剣",
+      "category": "weapon",
+      "assign_to": "shop:item:assassin-dagger",
+      "jobs": [
+        "shop-assassin-dagger-v1-20261130",
+        "shop-assassin-dagger-v2-20261130",
+        "shop-assassin-dagger-v3-20261130",
+        "shop-assassin-dagger-v4-20261130",
+        "shop-assassin-dagger-v5-20261130"
+      ]
+    },
+    {
+      "id": "princess-rod",
+      "name": "王女の杖",
+      "category": "weapon",
+      "assign_to": "shop:item:princess-rod",
+      "jobs": [
+        "shop-princess-rod-v1-20261130",
+        "shop-princess-rod-v2-20261130",
+        "shop-princess-rod-v3-20261130",
+        "shop-princess-rod-v4-20261130",
+        "shop-princess-rod-v5-20261130"
+      ]
+    },
+    {
+      "id": "flintlock",
+      "name": "火打ち銃",
+      "category": "weapon",
+      "assign_to": "shop:item:flintlock",
+      "jobs": [
+        "shop-flintlock-v1-20261130",
+        "shop-flintlock-v2-20261130",
+        "shop-flintlock-v3-20261130",
+        "shop-flintlock-v4-20261130",
+        "shop-flintlock-v5-20261130"
+      ]
+    },
+    {
+      "id": "rifle",
+      "name": "ライフル",
+      "category": "weapon",
+      "assign_to": "shop:item:rifle",
+      "jobs": [
+        "shop-rifle-v1-20261130",
+        "shop-rifle-v2-20261130",
+        "shop-rifle-v3-20261130",
+        "shop-rifle-v4-20261130",
+        "shop-rifle-v5-20261130"
+      ]
+    },
+    {
+      "id": "scythe",
+      "name": "死神の鎌",
+      "category": "weapon",
+      "assign_to": "shop:item:scythe",
+      "jobs": [
+        "shop-scythe-v1-20261130",
+        "shop-scythe-v2-20261130",
+        "shop-scythe-v3-20261130",
+        "shop-scythe-v4-20261130",
+        "shop-scythe-v5-20261130"
+      ]
+    },
+    {
+      "id": "magic-sword",
+      "name": "魔法剣",
+      "category": "weapon",
+      "assign_to": "shop:item:magic-sword",
+      "jobs": [
+        "shop-magic-sword-v1-20261130",
+        "shop-magic-sword-v2-20261130",
+        "shop-magic-sword-v3-20261130",
+        "shop-magic-sword-v4-20261130",
+        "shop-magic-sword-v5-20261130"
+      ]
+    },
+    {
+      "id": "forest-guard-sword",
+      "name": "樹守りの剣",
+      "category": "weapon",
+      "assign_to": "shop:item:forest-guard-sword",
+      "jobs": [
+        "shop-forest-guard-sword-v1-20261130",
+        "shop-forest-guard-sword-v2-20261130",
+        "shop-forest-guard-sword-v3-20261130",
+        "shop-forest-guard-sword-v4-20261130",
+        "shop-forest-guard-sword-v5-20261130"
+      ]
+    },
+    {
+      "id": "thunder-hero-sword",
+      "name": "雷光の勇剣",
+      "category": "weapon",
+      "assign_to": "shop:item:thunder-hero-sword",
+      "jobs": [
+        "shop-thunder-hero-sword-v1-20261130",
+        "shop-thunder-hero-sword-v2-20261130",
+        "shop-thunder-hero-sword-v3-20261130",
+        "shop-thunder-hero-sword-v4-20261130",
+        "shop-thunder-hero-sword-v5-20261130"
+      ]
+    },
+    {
+      "id": "iron-guard-blade",
+      "name": "鉄衛の剣",
+      "category": "weapon",
+      "assign_to": "shop:item:iron-guard-blade",
+      "jobs": [
+        "shop-iron-guard-blade-v1-20261130",
+        "shop-iron-guard-blade-v2-20261130",
+        "shop-iron-guard-blade-v3-20261130",
+        "shop-iron-guard-blade-v4-20261130",
+        "shop-iron-guard-blade-v5-20261130"
+      ]
+    },
+    {
+      "id": "aegis-blade",
+      "name": "蒼盾の剣",
+      "category": "weapon",
+      "assign_to": "shop:item:aegis-blade",
+      "jobs": [
+        "shop-aegis-blade-v1-20261130",
+        "shop-aegis-blade-v2-20261130",
+        "shop-aegis-blade-v3-20261130",
+        "shop-aegis-blade-v4-20261130",
+        "shop-aegis-blade-v5-20261130"
+      ]
+    },
+    {
+      "id": "blessing-staff",
+      "name": "祝福の杖",
+      "category": "weapon",
+      "assign_to": "shop:item:blessing-staff",
+      "jobs": [
+        "shop-blessing-staff-v1-20261130",
+        "shop-blessing-staff-v2-20261130",
+        "shop-blessing-staff-v3-20261130",
+        "shop-blessing-staff-v4-20261130",
+        "shop-blessing-staff-v5-20261130"
+      ]
+    },
+    {
+      "id": "saint-staff",
+      "name": "聖樹の杖",
+      "category": "weapon",
+      "assign_to": "shop:item:saint-staff",
+      "jobs": [
+        "shop-saint-staff-v1-20261130",
+        "shop-saint-staff-v2-20261130",
+        "shop-saint-staff-v3-20261130",
+        "shop-saint-staff-v4-20261130",
+        "shop-saint-staff-v5-20261130"
+      ]
+    },
+    {
+      "id": "battle-greatsword",
+      "name": "闘士の大剣",
+      "category": "weapon",
+      "assign_to": "shop:item:battle-greatsword",
+      "jobs": [
+        "shop-battle-greatsword-v1-20261130",
+        "shop-battle-greatsword-v2-20261130",
+        "shop-battle-greatsword-v3-20261130",
+        "shop-battle-greatsword-v4-20261130",
+        "shop-battle-greatsword-v5-20261130"
+      ]
+    }
+  ]
+}
