@@ -66,7 +66,7 @@
   "status": "running",
   "stages": {
     "item": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -132,25 +132,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/item/r00_c0.png",
-      "next_params": {
-        "width": 640,
-        "height": 640,
-        "steps": 22,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, person, human, character, hands holding object, mannequin, scenery, background objects, multiple unrelated items, frame, border, UI, lettering, cast shadow",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 202611384,
-        "prompt": "masterpiece, best quality, newest, general, high quality hand-painted JRPG inventory item illustration, single isolated shop product, dark silver pendant with a red gemstone in a protective knot frame, refined fantasy craftsmanship, distinctive construction and ornament, balanced premium silhouette, soft painted shading, crisp controlled edges, refined anime fantasy item concept art, muted natural colors with selective highlights, readable at small size, centered entire object visible with generous margins, pure white background, no floor, no cast shadow, no text, no UI, no people"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -163,5 +145,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 17.25
+  "elapsed_total_min": 17.54
 }
