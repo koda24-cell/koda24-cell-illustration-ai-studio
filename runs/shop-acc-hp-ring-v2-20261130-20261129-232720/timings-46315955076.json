@@ -1,0 +1,58 @@
+{
+ "collected_at": "2026-11-29T23:38:18+00:00",
+ "actions_run": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46315955076",
+ "runtime": "docker",
+ "steps": [
+  {
+   "name": "Set up job",
+   "status": "completed",
+   "conclusion": "success",
+   "seconds": 1.0
+  },
+  {
+   "name": "Run actions/checkout@v4",
+   "status": "completed",
+   "conclusion": "success",
+   "seconds": 6.0
+  },
+  {
+   "name": "Run if [ -z \"$BEFORE\" ] || [ \"$BEFORE\" = \"0000000000000000000000000000000000000000\" ] || ! git cat-file -e \"$BEFORE\" 2>/dev/null; then",
+   "status": "completed",
+   "conclusion": "success",
+   "seconds": 0.0
+  },
+  {
+   "name": "Post Run actions/checkout@v4",
+   "status": "completed",
+   "conclusion": "success",
+   "seconds": 0.0
+  },
+  {
+   "name": "Complete job",
+   "status": "completed",
+   "conclusion": "success",
+   "seconds": 0.0
+  }
+ ],
+ "job": {
+  "name": "detect",
+  "started_at": "2026-11-29T22:07:13Z"
+ },
+ "job_elapsed_seconds_so_far": 5466.9,
+ "marks": [
+  {
+   "mark": "image_pull",
+   "seconds": 16
+  },
+  {
+   "mark": "model_verify_sha256",
+   "seconds": 18
+  }
+ ],
+ "session": {
+  "model_load_seconds_total": 36.7,
+  "generations": 1,
+  "first_generation_seconds": 577.28,
+  "later_generation_seconds_avg": null
+ }
+}
