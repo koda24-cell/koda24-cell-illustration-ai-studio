@@ -4,3 +4,5 @@
 {"t": "2026-11-29T23:35:48+00:00", "event": "round_done", "stage": "item", "round": 0, "best_score": 1.0, "improved": true, "changes": [], "mem_available_mb": 2511, "swap_free_mb": 9959, "vmhwm_mb": 15021, "vmrss_mb": 12550}
 {"t": "2026-11-29T23:35:49+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 1.4, "stderr": ""}
 {"t": "2026-11-29T23:35:49+00:00", "event": "stage_done", "stage": "item", "mem_available_mb": 2505, "swap_free_mb": 9959, "vmhwm_mb": 15021, "vmrss_mb": 12550}
+{"t": "2026-11-29T23:35:50+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 1.16, "stderr": ""}
+{"t": "2026-11-29T23:35:51+00:00", "event": "stage_done", "stage": "cutout", "mem_available_mb": 2522, "swap_free_mb": 9959, "vmhwm_mb": 15021, "vmrss_mb": 12553}
