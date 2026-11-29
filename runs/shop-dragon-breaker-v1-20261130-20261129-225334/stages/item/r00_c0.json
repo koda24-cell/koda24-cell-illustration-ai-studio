@@ -1,0 +1,66 @@
+{
+  "run_id": "shop-dragon-breaker-v1-20261130-20261129-225334",
+  "stage": "item",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 640,
+    "height": 640,
+    "steps": 22,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, person, human, character, hands holding object, mannequin, scenery, background objects, multiple unrelated items, frame, border, UI, lettering, cast shadow",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 202611510,
+    "prompt": "masterpiece, best quality, newest, general, high quality hand-painted JRPG inventory item illustration, single isolated shop product, massive dragon-slayer greatsword, jagged dark edge, red scale decorations, practical clean silhouette, restrained ornament, three-quarter front view, soft painted shading, crisp controlled edges, refined anime fantasy item concept art, muted natural colors with selective highlights, readable at small size, centered entire object visible with generous margins, pure white background, no floor, no cast shadow, no text, no UI, no people"
+  },
+  "seconds": 794.03,
+  "load_seconds": 41.49,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.51,0.48)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.5069,
+          "cy": 0.4819
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0346,
+          "clipped_white": 0.0002,
+          "clipped_black": 0.0
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-11-29T23:07:29+00:00",
+  "backend": "diffusers"
+}
