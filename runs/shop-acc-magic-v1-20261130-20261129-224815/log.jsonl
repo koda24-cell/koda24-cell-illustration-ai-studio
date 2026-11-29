@@ -6,3 +6,4 @@
 {"t": "2026-11-29T22:56:09+00:00", "event": "stage_done", "stage": "item", "mem_available_mb": 1606, "swap_free_mb": 8675, "vmhwm_mb": 14964, "vmrss_mb": 13303}
 {"t": "2026-11-29T22:56:10+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 1.19, "stderr": ""}
 {"t": "2026-11-29T22:56:11+00:00", "event": "stage_done", "stage": "cutout", "mem_available_mb": 1632, "swap_free_mb": 8675, "vmhwm_mb": 14964, "vmrss_mb": 13306}
+{"t": "2026-11-29T22:56:12+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 1.43, "stderr": ""}
