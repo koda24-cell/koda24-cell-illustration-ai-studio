@@ -1,0 +1,2 @@
+{"t": "2026-11-29T21:11:01+00:00", "event": "session_start", "resumed": false, "remaining_min": 110.0}
+{"t": "2026-11-29T21:11:02+00:00", "event": "candidate_start", "stage": "reaper-v2-04-20261130", "round": 0, "candidate": 0, "mem_available_mb": 14798, "swap_free_mb": 15359, "vmhwm_mb": 232, "vmrss_mb": 232}
