@@ -1,0 +1,566 @@
+{
+  "game_source_sha": "8629ffd20802aa3fd3d195b1a05d43c0d3a90b8c",
+  "batch": 2,
+  "approval": "NOT_APPROVED",
+  "items": [
+    {
+      "id": "dragon-breaker",
+      "name": "竜砕き",
+      "category": "weapon",
+      "assign_to": "shop:item:dragon-breaker",
+      "jobs": [
+        "shop-dragon-breaker-v1-20261130",
+        "shop-dragon-breaker-v2-20261130",
+        "shop-dragon-breaker-v3-20261130",
+        "shop-dragon-breaker-v4-20261130",
+        "shop-dragon-breaker-v5-20261130"
+      ]
+    },
+    {
+      "id": "crystal-wand",
+      "name": "晶石の魔杖",
+      "category": "weapon",
+      "assign_to": "shop:item:crystal-wand",
+      "jobs": [
+        "shop-crystal-wand-v1-20261130",
+        "shop-crystal-wand-v2-20261130",
+        "shop-crystal-wand-v3-20261130",
+        "shop-crystal-wand-v4-20261130",
+        "shop-crystal-wand-v5-20261130"
+      ]
+    },
+    {
+      "id": "star-oracle-staff",
+      "name": "星詠みの杖",
+      "category": "weapon",
+      "assign_to": "shop:item:star-oracle-staff",
+      "jobs": [
+        "shop-star-oracle-staff-v1-20261130",
+        "shop-star-oracle-staff-v2-20261130",
+        "shop-star-oracle-staff-v3-20261130",
+        "shop-star-oracle-staff-v4-20261130",
+        "shop-star-oracle-staff-v5-20261130"
+      ]
+    },
+    {
+      "id": "kagero-katana",
+      "name": "陽炎の刀",
+      "category": "weapon",
+      "assign_to": "shop:item:kagero-katana",
+      "jobs": [
+        "shop-kagero-katana-v1-20261130",
+        "shop-kagero-katana-v2-20261130",
+        "shop-kagero-katana-v3-20261130",
+        "shop-kagero-katana-v4-20261130",
+        "shop-kagero-katana-v5-20261130"
+      ]
+    },
+    {
+      "id": "dragon-katana",
+      "name": "竜鱗の刀",
+      "category": "weapon",
+      "assign_to": "shop:item:dragon-katana",
+      "jobs": [
+        "shop-dragon-katana-v1-20261130",
+        "shop-dragon-katana-v2-20261130",
+        "shop-dragon-katana-v3-20261130",
+        "shop-dragon-katana-v4-20261130",
+        "shop-dragon-katana-v5-20261130"
+      ]
+    },
+    {
+      "id": "shadow-dagger",
+      "name": "影縫いの短剣",
+      "category": "weapon",
+      "assign_to": "shop:item:shadow-dagger",
+      "jobs": [
+        "shop-shadow-dagger-v1-20261130",
+        "shop-shadow-dagger-v2-20261130",
+        "shop-shadow-dagger-v3-20261130",
+        "shop-shadow-dagger-v4-20261130",
+        "shop-shadow-dagger-v5-20261130"
+      ]
+    },
+    {
+      "id": "nightfang-dagger",
+      "name": "夜牙の短剣",
+      "category": "weapon",
+      "assign_to": "shop:item:nightfang-dagger",
+      "jobs": [
+        "shop-nightfang-dagger-v1-20261130",
+        "shop-nightfang-dagger-v2-20261130",
+        "shop-nightfang-dagger-v3-20261130",
+        "shop-nightfang-dagger-v4-20261130",
+        "shop-nightfang-dagger-v5-20261130"
+      ]
+    },
+    {
+      "id": "long-barrel-rifle",
+      "name": "長銃身ライフル",
+      "category": "weapon",
+      "assign_to": "shop:item:long-barrel-rifle",
+      "jobs": [
+        "shop-long-barrel-rifle-v1-20261130",
+        "shop-long-barrel-rifle-v2-20261130",
+        "shop-long-barrel-rifle-v3-20261130",
+        "shop-long-barrel-rifle-v4-20261130",
+        "shop-long-barrel-rifle-v5-20261130"
+      ]
+    },
+    {
+      "id": "dragon-rifle",
+      "name": "竜骨ライフル",
+      "category": "weapon",
+      "assign_to": "shop:item:dragon-rifle",
+      "jobs": [
+        "shop-dragon-rifle-v1-20261130",
+        "shop-dragon-rifle-v2-20261130",
+        "shop-dragon-rifle-v3-20261130",
+        "shop-dragon-rifle-v4-20261130",
+        "shop-dragon-rifle-v5-20261130"
+      ]
+    },
+    {
+      "id": "wyvern-lance",
+      "name": "飛竜の槍",
+      "category": "weapon",
+      "assign_to": "shop:item:wyvern-lance",
+      "jobs": [
+        "shop-wyvern-lance-v1-20261130",
+        "shop-wyvern-lance-v2-20261130",
+        "shop-wyvern-lance-v3-20261130",
+        "shop-wyvern-lance-v4-20261130",
+        "shop-wyvern-lance-v5-20261130"
+      ]
+    },
+    {
+      "id": "sky-piercer-lance",
+      "name": "天穿ちの槍",
+      "category": "weapon",
+      "assign_to": "shop:item:sky-piercer-lance",
+      "jobs": [
+        "shop-sky-piercer-lance-v1-20261130",
+        "shop-sky-piercer-lance-v2-20261130",
+        "shop-sky-piercer-lance-v3-20261130",
+        "shop-sky-piercer-lance-v4-20261130",
+        "shop-sky-piercer-lance-v5-20261130"
+      ]
+    },
+    {
+      "id": "royal-scepter",
+      "name": "王家の錫杖",
+      "category": "weapon",
+      "assign_to": "shop:item:royal-scepter",
+      "jobs": [
+        "shop-royal-scepter-v1-20261130",
+        "shop-royal-scepter-v2-20261130",
+        "shop-royal-scepter-v3-20261130",
+        "shop-royal-scepter-v4-20261130",
+        "shop-royal-scepter-v5-20261130"
+      ]
+    },
+    {
+      "id": "queen-oracle",
+      "name": "女王の星杖",
+      "category": "weapon",
+      "assign_to": "shop:item:queen-oracle",
+      "jobs": [
+        "shop-queen-oracle-v1-20261130",
+        "shop-queen-oracle-v2-20261130",
+        "shop-queen-oracle-v3-20261130",
+        "shop-queen-oracle-v4-20261130",
+        "shop-queen-oracle-v5-20261130"
+      ]
+    },
+    {
+      "id": "soul-scythe",
+      "name": "魂刈りの鎌",
+      "category": "weapon",
+      "assign_to": "shop:item:soul-scythe",
+      "jobs": [
+        "shop-soul-scythe-v1-20261130",
+        "shop-soul-scythe-v2-20261130",
+        "shop-soul-scythe-v3-20261130",
+        "shop-soul-scythe-v4-20261130",
+        "shop-soul-scythe-v5-20261130"
+      ]
+    },
+    {
+      "id": "death-scythe",
+      "name": "冥府の大鎌",
+      "category": "weapon",
+      "assign_to": "shop:item:death-scythe",
+      "jobs": [
+        "shop-death-scythe-v1-20261130",
+        "shop-death-scythe-v2-20261130",
+        "shop-death-scythe-v3-20261130",
+        "shop-death-scythe-v4-20261130",
+        "shop-death-scythe-v5-20261130"
+      ]
+    },
+    {
+      "id": "magitech-sword",
+      "name": "魔導機剣",
+      "category": "weapon",
+      "assign_to": "shop:item:magitech-sword",
+      "jobs": [
+        "shop-magitech-sword-v1-20261130",
+        "shop-magitech-sword-v2-20261130",
+        "shop-magitech-sword-v3-20261130",
+        "shop-magitech-sword-v4-20261130",
+        "shop-magitech-sword-v5-20261130"
+      ]
+    },
+    {
+      "id": "astral-imperial-sword",
+      "name": "星導機剣",
+      "category": "weapon",
+      "assign_to": "shop:item:astral-imperial-sword",
+      "jobs": [
+        "shop-astral-imperial-sword-v1-20261130",
+        "shop-astral-imperial-sword-v2-20261130",
+        "shop-astral-imperial-sword-v3-20261130",
+        "shop-astral-imperial-sword-v4-20261130",
+        "shop-astral-imperial-sword-v5-20261130"
+      ]
+    },
+    {
+      "id": "leather-armor",
+      "name": "革の鎧",
+      "category": "armor",
+      "assign_to": "shop:item:leather-armor",
+      "jobs": [
+        "shop-leather-armor-v1-20261130",
+        "shop-leather-armor-v2-20261130",
+        "shop-leather-armor-v3-20261130",
+        "shop-leather-armor-v4-20261130",
+        "shop-leather-armor-v5-20261130"
+      ]
+    },
+    {
+      "id": "iron-armor",
+      "name": "鉄の鎧",
+      "category": "armor",
+      "assign_to": "shop:item:iron-armor",
+      "jobs": [
+        "shop-iron-armor-v1-20261130",
+        "shop-iron-armor-v2-20261130",
+        "shop-iron-armor-v3-20261130",
+        "shop-iron-armor-v4-20261130",
+        "shop-iron-armor-v5-20261130"
+      ]
+    },
+    {
+      "id": "shield",
+      "name": "木の盾",
+      "category": "armor",
+      "assign_to": "shop:item:shield",
+      "jobs": [
+        "shop-shield-v1-20261130",
+        "shop-shield-v2-20261130",
+        "shop-shield-v3-20261130",
+        "shop-shield-v4-20261130",
+        "shop-shield-v5-20261130"
+      ]
+    },
+    {
+      "id": "forest-ranger-armor",
+      "name": "樹守りの胸当て",
+      "category": "armor",
+      "assign_to": "shop:item:forest-ranger-armor",
+      "jobs": [
+        "shop-forest-ranger-armor-v1-20261130",
+        "shop-forest-ranger-armor-v2-20261130",
+        "shop-forest-ranger-armor-v3-20261130",
+        "shop-forest-ranger-armor-v4-20261130",
+        "shop-forest-ranger-armor-v5-20261130"
+      ]
+    },
+    {
+      "id": "hero-guardian-armor",
+      "name": "勇護の鎧",
+      "category": "armor",
+      "assign_to": "shop:item:hero-guardian-armor",
+      "jobs": [
+        "shop-hero-guardian-armor-v1-20261130",
+        "shop-hero-guardian-armor-v2-20261130",
+        "shop-hero-guardian-armor-v3-20261130",
+        "shop-hero-guardian-armor-v4-20261130",
+        "shop-hero-guardian-armor-v5-20261130"
+      ]
+    },
+    {
+      "id": "iron-knight-mail",
+      "name": "鉄衛の鎧",
+      "category": "armor",
+      "assign_to": "shop:item:iron-knight-mail",
+      "jobs": [
+        "shop-iron-knight-mail-v1-20261130",
+        "shop-iron-knight-mail-v2-20261130",
+        "shop-iron-knight-mail-v3-20261130",
+        "shop-iron-knight-mail-v4-20261130",
+        "shop-iron-knight-mail-v5-20261130"
+      ]
+    },
+    {
+      "id": "aegis-plate",
+      "name": "蒼盾の重鎧",
+      "category": "armor",
+      "assign_to": "shop:item:aegis-plate",
+      "jobs": [
+        "shop-aegis-plate-v1-20261130",
+        "shop-aegis-plate-v2-20261130",
+        "shop-aegis-plate-v3-20261130",
+        "shop-aegis-plate-v4-20261130",
+        "shop-aegis-plate-v5-20261130"
+      ]
+    },
+    {
+      "id": "herbalist-robe",
+      "name": "薬草師のローブ",
+      "category": "armor",
+      "assign_to": "shop:item:herbalist-robe",
+      "jobs": [
+        "shop-herbalist-robe-v1-20261130",
+        "shop-herbalist-robe-v2-20261130",
+        "shop-herbalist-robe-v3-20261130",
+        "shop-herbalist-robe-v4-20261130",
+        "shop-herbalist-robe-v5-20261130"
+      ]
+    },
+    {
+      "id": "saint-vestment",
+      "name": "聖樹の法衣",
+      "category": "armor",
+      "assign_to": "shop:item:saint-vestment",
+      "jobs": [
+        "shop-saint-vestment-v1-20261130",
+        "shop-saint-vestment-v2-20261130",
+        "shop-saint-vestment-v3-20261130",
+        "shop-saint-vestment-v4-20261130",
+        "shop-saint-vestment-v5-20261130"
+      ]
+    },
+    {
+      "id": "battle-plate",
+      "name": "闘士の胸甲",
+      "category": "armor",
+      "assign_to": "shop:item:battle-plate",
+      "jobs": [
+        "shop-battle-plate-v1-20261130",
+        "shop-battle-plate-v2-20261130",
+        "shop-battle-plate-v3-20261130",
+        "shop-battle-plate-v4-20261130",
+        "shop-battle-plate-v5-20261130"
+      ]
+    },
+    {
+      "id": "dragon-war-plate",
+      "name": "竜砕きの重鎧",
+      "category": "armor",
+      "assign_to": "shop:item:dragon-war-plate",
+      "jobs": [
+        "shop-dragon-war-plate-v1-20261130",
+        "shop-dragon-war-plate-v2-20261130",
+        "shop-dragon-war-plate-v3-20261130",
+        "shop-dragon-war-plate-v4-20261130",
+        "shop-dragon-war-plate-v5-20261130"
+      ]
+    },
+    {
+      "id": "sage-robe",
+      "name": "賢者のローブ",
+      "category": "armor",
+      "assign_to": "shop:item:sage-robe",
+      "jobs": [
+        "shop-sage-robe-v1-20261130",
+        "shop-sage-robe-v2-20261130",
+        "shop-sage-robe-v3-20261130",
+        "shop-sage-robe-v4-20261130",
+        "shop-sage-robe-v5-20261130"
+      ]
+    },
+    {
+      "id": "archmage-robe",
+      "name": "大賢者のローブ",
+      "category": "armor",
+      "assign_to": "shop:item:archmage-robe",
+      "jobs": [
+        "shop-archmage-robe-v1-20261130",
+        "shop-archmage-robe-v2-20261130",
+        "shop-archmage-robe-v3-20261130",
+        "shop-archmage-robe-v4-20261130",
+        "shop-archmage-robe-v5-20261130"
+      ]
+    },
+    {
+      "id": "shadow-cloak",
+      "name": "影走りの外套",
+      "category": "armor",
+      "assign_to": "shop:item:shadow-cloak",
+      "jobs": [
+        "shop-shadow-cloak-v1-20261130",
+        "shop-shadow-cloak-v2-20261130",
+        "shop-shadow-cloak-v3-20261130",
+        "shop-shadow-cloak-v4-20261130",
+        "shop-shadow-cloak-v5-20261130"
+      ]
+    },
+    {
+      "id": "night-cloak",
+      "name": "夜渡りの外套",
+      "category": "armor",
+      "assign_to": "shop:item:night-cloak",
+      "jobs": [
+        "shop-night-cloak-v1-20261130",
+        "shop-night-cloak-v2-20261130",
+        "shop-night-cloak-v3-20261130",
+        "shop-night-cloak-v4-20261130",
+        "shop-night-cloak-v5-20261130"
+      ]
+    },
+    {
+      "id": "gunner-coat",
+      "name": "射手の強化服",
+      "category": "armor",
+      "assign_to": "shop:item:gunner-coat",
+      "jobs": [
+        "shop-gunner-coat-v1-20261130",
+        "shop-gunner-coat-v2-20261130",
+        "shop-gunner-coat-v3-20261130",
+        "shop-gunner-coat-v4-20261130",
+        "shop-gunner-coat-v5-20261130"
+      ]
+    },
+    {
+      "id": "sniper-armor",
+      "name": "狙撃手の装甲服",
+      "category": "armor",
+      "assign_to": "shop:item:sniper-armor",
+      "jobs": [
+        "shop-sniper-armor-v1-20261130",
+        "shop-sniper-armor-v2-20261130",
+        "shop-sniper-armor-v3-20261130",
+        "shop-sniper-armor-v4-20261130",
+        "shop-sniper-armor-v5-20261130"
+      ]
+    },
+    {
+      "id": "lancer-mail",
+      "name": "槍騎兵の鎧",
+      "category": "armor",
+      "assign_to": "shop:item:lancer-mail",
+      "jobs": [
+        "shop-lancer-mail-v1-20261130",
+        "shop-lancer-mail-v2-20261130",
+        "shop-lancer-mail-v3-20261130",
+        "shop-lancer-mail-v4-20261130",
+        "shop-lancer-mail-v5-20261130"
+      ]
+    },
+    {
+      "id": "wyvern-lancer-plate",
+      "name": "飛竜騎兵の重鎧",
+      "category": "armor",
+      "assign_to": "shop:item:wyvern-lancer-plate",
+      "jobs": [
+        "shop-wyvern-lancer-plate-v1-20261130",
+        "shop-wyvern-lancer-plate-v2-20261130",
+        "shop-wyvern-lancer-plate-v3-20261130",
+        "shop-wyvern-lancer-plate-v4-20261130",
+        "shop-wyvern-lancer-plate-v5-20261130"
+      ]
+    },
+    {
+      "id": "royal-dress",
+      "name": "王族の礼装",
+      "category": "armor",
+      "assign_to": "shop:item:royal-dress",
+      "jobs": [
+        "shop-royal-dress-v1-20261130",
+        "shop-royal-dress-v2-20261130",
+        "shop-royal-dress-v3-20261130",
+        "shop-royal-dress-v4-20261130",
+        "shop-royal-dress-v5-20261130"
+      ]
+    },
+    {
+      "id": "queen-regalia",
+      "name": "女王の宝衣",
+      "category": "armor",
+      "assign_to": "shop:item:queen-regalia",
+      "jobs": [
+        "shop-queen-regalia-v1-20261130",
+        "shop-queen-regalia-v2-20261130",
+        "shop-queen-regalia-v3-20261130",
+        "shop-queen-regalia-v4-20261130",
+        "shop-queen-regalia-v5-20261130"
+      ]
+    },
+    {
+      "id": "reaper-mantle",
+      "name": "冥府の外套",
+      "category": "armor",
+      "assign_to": "shop:item:reaper-mantle",
+      "jobs": [
+        "shop-reaper-mantle-v1-20261130",
+        "shop-reaper-mantle-v2-20261130",
+        "shop-reaper-mantle-v3-20261130",
+        "shop-reaper-mantle-v4-20261130",
+        "shop-reaper-mantle-v5-20261130"
+      ]
+    },
+    {
+      "id": "soul-shroud",
+      "name": "魂守りの衣",
+      "category": "armor",
+      "assign_to": "shop:item:soul-shroud",
+      "jobs": [
+        "shop-soul-shroud-v1-20261130",
+        "shop-soul-shroud-v2-20261130",
+        "shop-soul-shroud-v3-20261130",
+        "shop-soul-shroud-v4-20261130",
+        "shop-soul-shroud-v5-20261130"
+      ]
+    },
+    {
+      "id": "magitech-coat",
+      "name": "魔導機関服",
+      "category": "armor",
+      "assign_to": "shop:item:magitech-coat",
+      "jobs": [
+        "shop-magitech-coat-v1-20261130",
+        "shop-magitech-coat-v2-20261130",
+        "shop-magitech-coat-v3-20261130",
+        "shop-magitech-coat-v4-20261130",
+        "shop-magitech-coat-v5-20261130"
+      ]
+    },
+    {
+      "id": "imperial-armor",
+      "name": "帝国式魔導装甲",
+      "category": "armor",
+      "assign_to": "shop:item:imperial-armor",
+      "jobs": [
+        "shop-imperial-armor-v1-20261130",
+        "shop-imperial-armor-v2-20261130",
+        "shop-imperial-armor-v3-20261130",
+        "shop-imperial-armor-v4-20261130",
+        "shop-imperial-armor-v5-20261130"
+      ]
+    },
+    {
+      "id": "linen-robe",
+      "name": "旅人のローブ",
+      "category": "armor",
+      "assign_to": "shop:item:linen-robe",
+      "jobs": [
+        "shop-linen-robe-v1-20261130",
+        "shop-linen-robe-v2-20261130",
+        "shop-linen-robe-v3-20261130",
+        "shop-linen-robe-v4-20261130",
+        "shop-linen-robe-v5-20261130"
+      ]
+    }
+  ]
+}
