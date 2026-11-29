@@ -1,0 +1,88 @@
+{
+  "run_id": "reaper-v2-05-20261130-20261129-153607",
+  "job_id": "reaper-v2-05-20261130",
+  "title": "リーパー V2 5/5",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 32.6
+  },
+  "created_at": "2026-11-29T15:36:07+00:00",
+  "finished_at": "2026-11-29T16:02:46+00:00",
+  "elapsed_min": 26.67,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "reaper-v2-05-20261130": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/reaper-v2-05-20261130/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261244,
+          "prompt": "full body, side view, dutch angle, swinging scythe, flowing hair, 1girl, solo, pale delicate face, red eyes, silver white hair, pointed ears, curved black horns, red black white rose crown, purple butterfly, black lace veil, black gothic gown, fitted corset, long black skirt, crimson lining, lace sleeves, ornate scythe, white background, best quality"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46279106238"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 32.6,
+    "generations": 1,
+    "first_generation_seconds": 1554.64,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
