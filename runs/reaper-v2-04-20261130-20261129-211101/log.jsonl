@@ -4,3 +4,4 @@
 {"t": "2026-11-29T21:46:41+00:00", "event": "round_done", "stage": "reaper-v2-04-20261130", "round": 0, "best_score": 1.0, "improved": true, "changes": [], "mem_available_mb": 3277, "swap_free_mb": 7755, "vmhwm_mb": 15071, "vmrss_mb": 11505}
 {"t": "2026-11-29T21:46:43+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 1.96, "stderr": ""}
 {"t": "2026-11-29T21:46:43+00:00", "event": "stage_done", "stage": "reaper-v2-04-20261130", "mem_available_mb": 3284, "swap_free_mb": 7755, "vmhwm_mb": 15071, "vmrss_mb": 11505}
+{"t": "2026-11-29T21:46:44+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 1.39, "stderr": ""}
