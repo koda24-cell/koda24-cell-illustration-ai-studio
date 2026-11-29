@@ -61,7 +61,7 @@
   "status": "running",
   "stages": {
     "reaper-04-turn": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -127,25 +127,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/reaper-04-turn/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 20,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 20261132,
-        "prompt": "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, looking back, turning, scythe behind, flowing hair, white background, best quality"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -158,5 +140,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 24.0
+  "elapsed_total_min": 24.03
 }
