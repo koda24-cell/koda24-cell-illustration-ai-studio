@@ -363,6 +363,15 @@
       "no_improve": 0,
       "first_best": "stages/reaper-04-turn/r00_c0.png",
       "stop_reason": "single_pass"
+    },
+    "reaper-05-casting": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "reaper-05-casting",
+      "base_seed": 20261133,
+      "sec_per_candidate": 1739.0565655231476,
+      "n_done": 1
     }
   },
   "errors_recovered": 0,
@@ -375,5 +384,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 119.35
+  "elapsed_total_min": 148.36
 }
