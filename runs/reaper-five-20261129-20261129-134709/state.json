@@ -156,6 +156,15 @@
       "no_improve": 0,
       "first_best": "stages/reaper-01-guardian/r00_c0.png",
       "stop_reason": "single_pass"
+    },
+    "reaper-02-sweep": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "reaper-02-sweep",
+      "base_seed": 20261130,
+      "sec_per_candidate": 1757.6221845149994,
+      "n_done": 1
     }
   },
   "errors_recovered": 0,
@@ -168,5 +177,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 31.38
+  "elapsed_total_min": 60.7
 }
