@@ -1,0 +1,208 @@
+{
+  "run_id": "reaper-five-20261129-20261129-134709",
+  "job_id": "reaper-five-20261129",
+  "title": "リーパー：銀髪・薔薇・大鎌 5ポーズ",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 40.2
+  },
+  "created_at": "2026-11-29T13:47:09+00:00",
+  "finished_at": "2026-11-29T16:15:42+00:00",
+  "elapsed_min": 148.57,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "reaper-01-guardian": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/reaper-01-guardian/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 20,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261129,
+          "prompt": "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, standing, front view, upright scythe, white background, best quality"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    },
+    "reaper-02-sweep": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/reaper-02-sweep/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 20,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261130,
+          "prompt": "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, wide stance, sweeping scythe, three-quarter view, white background, best quality"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    },
+    "reaper-03-overhead": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/reaper-03-overhead/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 20,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261131,
+          "prompt": "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, overhead scythe, lunging, low angle, white background, best quality"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    },
+    "reaper-04-turn": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/reaper-04-turn/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 20,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261132,
+          "prompt": "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, looking back, turning, scythe behind, flowing hair, white background, best quality"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    },
+    "reaper-05-casting": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/reaper-05-casting/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 20,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261133,
+          "prompt": "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, floating, one hand extended, scythe, dramatic pose, white background, best quality"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46269061115"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 40.2,
+    "generations": 5,
+    "first_generation_seconds": 1838.61,
+    "later_generation_seconds_avg": 1748.6
+  },
+  "has_private_inputs": false
+}
