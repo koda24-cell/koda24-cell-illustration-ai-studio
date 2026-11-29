@@ -1,0 +1,32 @@
+# Unapproved candidate; visual descriptions only, no private source upload.
+job_id: reaper-v2-05-20261130
+title: "リーパー V2 5/5"
+backend: diffusers
+time_budget_minutes: 110
+publish: true
+assign_to: {project: kotama-no-bouken, targets: ["reaper_standing"]}
+limits: {max_rounds: 1, candidates_per_round: 1, patience: 2, target_score: 1.5, max_error_retries: 3}
+defaults:
+  model: obsession-illustrious-xl-v-pred-v1-1
+  pipeline_config: sdxl-base-1-0-config
+  prediction_type: v_prediction
+  zero_terminal_snr: true
+  guidance_rescale: 0.7
+  dtype: float32
+  scheduler: euler
+  attention_slicing: false
+  channels_last: true
+  width: 832
+  height: 1216
+  steps: 24
+  cfg: 4.5
+  seed: 20261244
+  negative_prompt: "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes"
+evaluation:
+  metrics: [composition, artifacts, consistency]
+improve: {enabled: false}
+stages:
+  - name: reaper-v2-05-20261130
+    op: txt2img
+    seed: 20261244
+    prompt: "full body, side view, dutch angle, swinging scythe, flowing hair, 1girl, solo, pale delicate face, red eyes, silver white hair, pointed ears, curved black horns, red black white rose crown, purple butterfly, black lace veil, black gothic gown, fitted corset, long black skirt, crimson lining, lace sleeves, ornate scythe, white background, best quality"
