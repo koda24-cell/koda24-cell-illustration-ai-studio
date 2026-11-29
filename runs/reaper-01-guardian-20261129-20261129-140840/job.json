@@ -1,0 +1,57 @@
+{
+  "job_id": "reaper-01-guardian-20261129",
+  "title": "リーパー：銀髪・薔薇・大鎌 1/5",
+  "backend": "diffusers",
+  "time_budget_minutes": 100.0,
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "width": 832,
+    "height": 1216,
+    "steps": 20,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 20261129
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "reaper-01-guardian",
+      "op": "txt2img",
+      "seed": 20261129,
+      "prompt": "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, standing, front view, upright scythe, white background, best quality",
+      "model": "obsession-illustrious-xl-v-pred-v1-1"
+    }
+  ]
+}
