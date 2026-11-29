@@ -61,7 +61,7 @@
   "status": "running",
   "stages": {
     "reaper-v2-03-20261130": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -127,25 +127,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/reaper-v2-03-20261130/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 20261242,
-        "prompt": "cowboy shot, eye level, close face, three-quarter portrait, scythe over shoulder, 1girl, solo, pale delicate face, red eyes, silver white hair, pointed ears, curved black horns, red black white rose crown, purple butterfly, black lace veil, black gothic gown, fitted corset, long black skirt, crimson lining, lace sleeves, ornate scythe, white background, best quality"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -158,5 +140,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 35.07
+  "elapsed_total_min": 35.11
 }
