@@ -1,0 +1,84 @@
+{
+  "run_id": "reaper-05-casting-20261129-20261129-140905",
+  "job": {
+    "job_id": "reaper-05-casting-20261129",
+    "title": "リーパー：銀髪・薔薇・大鎌 5/5",
+    "backend": "diffusers",
+    "time_budget_minutes": 100.0,
+    "publish": true,
+    "assign_to": {
+      "project": "kotama-no-bouken",
+      "targets": [
+        "reaper_standing"
+      ]
+    },
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 3
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 20,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 20261129
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "reaper-05-casting",
+        "op": "txt2img",
+        "seed": 20261133,
+        "prompt": "1girl, solo, adult, full body, long silver hair, red eyes, pointy ears, black curved horns, red black white rose crown, black lace veil, purple butterfly brooch, gothic black reaper dress, crimson trim, silver chains, black scythe, elegant anime illustration, floating, one hand extended, scythe, dramatic pose, white background, best quality",
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-11-29T14:09:05+00:00",
+  "status": "running",
+  "stages": {
+    "reaper-05-casting": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "reaper-05-casting",
+      "base_seed": 20261133,
+      "sec_per_candidate": 1787.3762125968933,
+      "n_done": 1
+    }
+  },
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-11-29T14:09:05+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46271017350",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 30.44
+}
