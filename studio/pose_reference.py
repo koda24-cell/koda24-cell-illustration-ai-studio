@@ -105,3 +105,52 @@ def render_pose(pose=None, camera=None, width=768, height=1024):
                 "depth":z.tolist(),"camera":camera,"width":width,"height":height,
                 "limitations":"synthetic body-18 guide; no hands, muscle mesh, collision or full occlusion"}
     return img, metadata
+
+
+def render_depth(pose=None,camera=None,width=768,height=1024):
+    """Geometric depth of an articulated proxy, near=white, far=dark.
+    Ray/sphere intersections, not a detailed human mesh or estimated image depth.
+    """
+    pose,camera=pose or {},camera or {}
+    p=joints(pose.get("preset","neutral"),pose.get("joints"))
+    project(p,width,height,**camera)
+    a,e=np.radians([camera.get("azimuth",0),camera.get("elevation",0)])
+    dist=camera.get("distance",3.0)
+    target=np.array(camera.get("target",(0,0,.87)),dtype=float)
+    eye=target+dist*np.array([np.sin(a)*np.cos(e),-np.cos(a)*np.cos(e),np.sin(e)])
+    forward=_unit(target-eye); right=_unit(np.cross(forward,[0,0,1])); up=np.cross(right,forward)
+    y,x=np.mgrid[0:height,0:width].astype(np.float32)
+    x-=width/2; y=height/2-y
+    perspective=camera.get("projection","orthographic")=="perspective"
+    if perspective:
+        scale=height*camera.get("focal_mm",50)/24
+        x/=scale;y/=scale
+        ray_norm=1+x*x+y*y
+    else:
+        scale=height/camera.get("vertical_span",2)
+        x/=scale;y/=scale
+    depth=np.full((height,width),np.inf,dtype=np.float32)
+    spheres=[(p[0]+np.array([0,.07,.055]),.115)]
+    for a,b,r in [(1,2,.083),(1,5,.083),(2,3,.064),(3,4,.046),(5,6,.064),(6,7,.046),
+                  (8,9,.09),(9,10,.06),(11,12,.09),(12,13,.06),(8,11,.12),(1,8,.13),(1,11,.13)]:
+        for t in np.linspace(0,1,7):
+            spheres.append((p[a]*(1-t)+p[b]*t,r))
+    for center,radius in spheres:
+        delta=center-eye
+        cx,cy,cz=delta@right,delta@up,delta@forward
+        if perspective:
+            b=x*cx+y*cy+cz
+            disc=b*b-ray_norm*(cx*cx+cy*cy+cz*cz-radius*radius)
+            z=(b-np.sqrt(np.maximum(disc,0)))/ray_norm
+        else:
+            disc=radius*radius-(x-cx)**2-(y-cy)**2
+            z=cz-np.sqrt(np.maximum(disc,0))
+        ok=(disc>=0)&(z>0)
+        np.minimum(depth,np.where(ok,z,np.inf).astype(np.float32),out=depth)
+    valid=np.isfinite(depth)
+    near=max(.02,dist-1.3);far=dist+1.3
+    values=np.zeros((height,width),dtype=np.uint8)
+    values[valid]=np.clip(1+254*(far-depth[valid])/(far-near),1,255).astype(np.uint8)
+    return Image.fromarray(values).convert("RGB"),{"guide_type":"depth","camera":camera,
+        "near":near,"far":far,"joints_3d":p.tolist(),"width":width,"height":height,
+        "limitations":"ray-tested spheres along joints, coarse proxy only; not muscle/anatomical mesh"}

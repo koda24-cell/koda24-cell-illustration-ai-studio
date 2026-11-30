@@ -56,3 +56,6 @@ evaluation:
 
 ## 2026-11-30 追加モデルの明示許可
 OpenPose xinsir (Apache-2.0)、Diffusers Depth/Canny small (OpenRAIL++、用途制限あり)、h94 IP-Adapter Plus SDXL ViT-Hと同repo ViT-H encoder (Apache-2.0表示、上流条件も適用)を選定。公開HFの固定コミット・LFS SHA256・JSONの実測ハッシュを一度だけ登録下書きにし、既存のClamAV/ハッシュ取得ゲートで実ファイルを検証する。メタデータ作成と実モデル取得は別工程。pickle重みは使用しない。既存モデルは保持。必要モデルだけを検証し、実際のキャッシュ容量が9GiBを超える場合は保存しない。実推論と同時利用のメモリ確認は別途必要。新規イラスト生成は起動しない。
+
+## 用途別制御プロファイル（CI待ち）
+`recipe.type: quality_character` の `conditioning` に mode: none / pose / depth / outline / pose_depth を指定。必要なモデルだけロード。pose/depthはguideから生成するか、個別の許可済み制御画像を指定。outline_imageは輪郭抽出（既成マップの場合outline_is_map:true）。character_refを指定した時だけIP-AdapterとViT-Hを利用。pose_depthは最大2 ControlNet、強度と制御終了比率を個別設定。CPUの負荷が高いので初期値は一つの制御推奨。深度は3D関節を覆う球のレイ交差による簡易人体代理形状であり、筋肉や衣装の正確な深度ではない。外部の深度画像も使用可。基準値は調整用、最適値ではない。実モデル推論・複合動作は別途検証。参照画像の許可登録は従来通り。

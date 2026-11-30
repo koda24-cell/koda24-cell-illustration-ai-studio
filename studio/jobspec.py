@@ -124,15 +124,16 @@ def validate_against_allowlist(job: dict[str, Any], al: Allowlist) -> dict[str, 
                 chk_model(l["id"], {"lora", "lycoris"})
             for e in p.get("embeddings") or []:
                 chk_model(e, {"embedding"})
-            if p.get("controlnet"):
-                cn = chk_model(p["controlnet"]["id"], {"controlnet"})
+            from .conditioning import controls
+            for control in controls(p.get("controlnet")):
+                cn = chk_model(control["id"], {"controlnet"})
                 if cn and len(cn.files) == 1:
                     config = cn.raw.get("config_entry")
                     if not config:
                         problems.append(f"ControlNet {cn.id}: config_entry required")
                     else:
                         chk_model(config, {"pipeline_config"})
-                chk_image(p["controlnet"].get("image"), "control")
+                chk_image(control.get("image"), "control")
             if p.get("ip_adapter"):
                 ip = chk_model(p["ip_adapter"]["id"], {"ip_adapter"})
                 encoder = p["ip_adapter"].get("image_encoder") or (ip.raw.get("image_encoder") if ip else None)

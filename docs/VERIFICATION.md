@@ -112,3 +112,6 @@ C の設定: `attention_slicing: false`（PyTorch SDPA）＋ `channels_last: tru
 
 ## 品質レシピ・3D骨格のCI（2026-11-30）
 - [CI 46359358256](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46359358256) と [CI 46361370368](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46361370368) は成功。骨格・投影・レシピ構造と既存回帰を確認。実ControlNet、IP-Adapter、キャラクター画像による品質評価は未検証。
+
+## 品質保護・制御モデル登録（2026-11-30）
+- [品質保護CI 46366026772](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46366026772)、[登録下書き46366953348](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46366953348)、[登録CI 46367277586](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46367277586)、[main CI 46367475533](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46367475533) は成功。モデル本体取得・ClamAV・実推論は別途確認。
