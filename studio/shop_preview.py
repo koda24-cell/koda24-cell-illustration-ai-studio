@@ -8,7 +8,7 @@ from pathlib import Path
 
 ITEM_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
 RUN_ID = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]*$")
-CUTOUT = re.compile(r"^stages/cutout/[a-zA-Z0-9_-]+\\.png$")
+CUTOUT = re.compile(r"^stages/cutout/[a-zA-Z0-9_-]+\.png$")
 VERSION = re.compile(r"-v([1-9][0-9]*)-(?:20[0-9]{6})$")
 
 
