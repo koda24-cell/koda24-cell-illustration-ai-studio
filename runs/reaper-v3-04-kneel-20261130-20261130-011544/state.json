@@ -62,12 +62,90 @@
   "stages": {
     "reaper-v3-04-kneel-20261130": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 832,
+            "height": 1216,
+            "steps": 24,
+            "cfg": 4.5,
+            "scheduler": "euler",
+            "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention",
+            "denoise": 0.5,
+            "model": "obsession-illustrious-xl-v-pred-v1-1",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "v_prediction",
+            "zero_terminal_snr": true,
+            "guidance_rescale": 0.7,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 20261313,
+            "prompt": "cowboy shot, high angle, kneeling on one knee, one arm braced on scythe, looking up, spreading skirt, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, best quality, simple background"
+          },
+          "candidates": [
+            {
+              "image": "stages/reaper-v3-04-kneel-20261130/r00_c0.png",
+              "score": 1.0,
+              "seconds": 2416.499438047409
+            }
+          ],
+          "best": "stages/reaper-v3-04-kneel-20261130/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "reaper-v3-04-kneel-20261130",
       "base_seed": 20261313,
       "sec_per_candidate": 2416.499438047409,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/reaper-v3-04-kneel-20261130/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261313,
+          "prompt": "cowboy shot, high angle, kneeling on one knee, one arm braced on scythe, looking up, spreading skirt, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, best quality, simple background"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/reaper-v3-04-kneel-20261130/r00_c0.png",
+      "next_params": {
+        "width": 832,
+        "height": 1216,
+        "steps": 24,
+        "cfg": 4.5,
+        "scheduler": "euler",
+        "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention",
+        "denoise": 0.5,
+        "model": "obsession-illustrious-xl-v-pred-v1-1",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "v_prediction",
+        "zero_terminal_snr": true,
+        "guidance_rescale": 0.7,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 20261313,
+        "prompt": "cowboy shot, high angle, kneeling on one knee, one arm braced on scythe, looking up, spreading skirt, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, best quality, simple background"
+      }
     }
   },
   "errors_recovered": 0,
@@ -80,5 +158,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 41.26
+  "elapsed_total_min": 41.45
 }
