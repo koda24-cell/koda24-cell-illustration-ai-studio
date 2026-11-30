@@ -82,7 +82,8 @@ def cmd_models_fetch(a) -> int:
 def cmd_models_verify(a) -> int:
     al = Allowlist.load()
     rows = []
-    for e in al.models.values():
+    entries = [al.require_model(mid) for mid in a.only] if a.only else al.models.values()
+    for e in entries:
         try:
             fetch.verify_cached(e)
             rows.append({"id": e.id, "status": "OK"})
@@ -234,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(f=cmd_allowlist_draft_hf)
     s = sub.add_parser("models-fetch"); s.add_argument("--only", nargs="*")
     s.add_argument("--report", default="model_fetch_report.json"); s.set_defaults(f=cmd_models_fetch)
-    s = sub.add_parser("models-verify"); s.set_defaults(f=cmd_models_verify)
+    s = sub.add_parser("models-verify"); s.add_argument("--only", nargs="*"); s.set_defaults(f=cmd_models_verify)
     s = sub.add_parser("cache-key"); s.add_argument("--models", nargs="*"); s.set_defaults(f=cmd_cache_key)
     s = sub.add_parser("ledger-sync"); s.set_defaults(f=cmd_ledger_sync)
     s = sub.add_parser("scan"); s.add_argument("paths", nargs="+"); s.add_argument("--log"); s.set_defaults(f=cmd_scan)

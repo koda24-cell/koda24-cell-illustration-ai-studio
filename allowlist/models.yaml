@@ -159,3 +159,121 @@ models:
   added_by_user_instruction: ユーザーがこのチャットで HuggingFaceTB/SmolVLM2-500M-Video-Instruct
     を無料CPUの評価候補として明示指定
   added_at: '2026-11-28'
+- id: controlnet-openpose-sdxl-xinsir
+  kind: controlnet
+  source: huggingface
+  url: https://huggingface.co/xinsir/controlnet-openpose-sdxl-1.0/tree/23f966cd5cfdd3f7729c903e243d87152162d2b7
+  huggingface:
+    repo: xinsir/controlnet-openpose-sdxl-1.0
+    revision: 23f966cd5cfdd3f7729c903e243d87152162d2b7
+  name: xinsir/controlnet-openpose-sdxl-1.0
+  base_model: SDXL 1.0
+  license:
+    id: apache-2.0
+    note: Source model card; use restrictions and base checkpoint terms still apply.
+  files:
+  - filename: config.json
+    repo_path: config.json
+    sha256: b5b8f9a7619c9452f19407ef73a01ce3f061fcf932de43ddbaca336d12d02801
+    size_bytes: 1235
+  - filename: diffusion_pytorch_model.safetensors
+    repo_path: diffusion_pytorch_model.safetensors
+    sha256: b8524e557a7df60d081f5d4a0eb109967d107df217943bf88c2d99b9ebcc06c5
+    size_bytes: 2502139104
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
+    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_at: '2026-11-30'
+- id: controlnet-depth-sdxl-small
+  kind: controlnet
+  source: huggingface
+  url: https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0-small/tree/daf3835d036574dff7c158882e8e77b75b024ee5
+  huggingface:
+    repo: diffusers/controlnet-depth-sdxl-1.0-small
+    revision: daf3835d036574dff7c158882e8e77b75b024ee5
+  name: diffusers/controlnet-depth-sdxl-1.0-small
+  base_model: SDXL 1.0
+  license:
+    id: openrail++
+    note: Source model card; use restrictions and base checkpoint terms still apply.
+  files:
+  - filename: config.json
+    repo_path: config.json
+    sha256: 7d11cc8c8dffe63e0a2cef41e161080fa93e769849ec18d670149ea8089147eb
+    size_bytes: 1259
+  - filename: diffusion_pytorch_model.safetensors
+    repo_path: diffusion_pytorch_model.safetensors
+    sha256: a8e62b40b28f8a444a778c9d4afd11183778cec03916afe07a959d0601053b85
+    size_bytes: 640459467
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
+    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_at: '2026-11-30'
+- id: controlnet-canny-sdxl-small
+  kind: controlnet
+  source: huggingface
+  url: https://huggingface.co/diffusers/controlnet-canny-sdxl-1.0-small/tree/edd85f64c5f87dfb6d73762949d9daca16389518
+  huggingface:
+    repo: diffusers/controlnet-canny-sdxl-1.0-small
+    revision: edd85f64c5f87dfb6d73762949d9daca16389518
+  name: diffusers/controlnet-canny-sdxl-1.0-small
+  base_model: SDXL 1.0
+  license:
+    id: openrail++
+    note: Source model card; use restrictions and base checkpoint terms still apply.
+  files:
+  - filename: config.json
+    repo_path: config.json
+    sha256: 3ef4f560b0d21eadee5da2ac4fa047603ed85aa61d24ef32017a7b7d37e97a2d
+    size_bytes: 1259
+  - filename: diffusion_pytorch_model.safetensors
+    repo_path: diffusion_pytorch_model.safetensors
+    sha256: 97b75ce51fae5cfc4d5ea98445292d482d911b241b9a82fd8260dbaa2269031a
+    size_bytes: 640459467
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
+    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_at: '2026-11-30'
+- id: ip-adapter-plus-sdxl-vit-h
+  kind: ip_adapter
+  source: huggingface
+  url: https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729
+  huggingface:
+    repo: h94/IP-Adapter
+    revision: 018e402774aeeddd60609b4ecdb7e298259dc729
+  name: h94/IP-Adapter
+  base_model: SDXL 1.0
+  license:
+    id: apache-2.0
+    note: Source model card; use restrictions and base checkpoint terms still apply.
+  files:
+  - filename: ip-adapter-plus_sdxl_vit-h.safetensors
+    repo_path: sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors
+    sha256: 3f5062b8400c94b7159665b21ba5c62acdcd7682262743d7f2aefedef00e6581
+    size_bytes: 847517512
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
+    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_at: '2026-11-30'
+  image_encoder: ip-adapter-vit-h-encoder
+- id: ip-adapter-vit-h-encoder
+  kind: image_encoder
+  source: huggingface
+  url: https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729
+  huggingface:
+    repo: h94/IP-Adapter
+    revision: 018e402774aeeddd60609b4ecdb7e298259dc729
+  name: h94/IP-Adapter
+  base_model: SDXL 1.0
+  license:
+    id: apache-2.0
+    note: Source model card; use restrictions and base checkpoint terms still apply.
+  files:
+  - filename: config.json
+    repo_path: models/image_encoder/config.json
+    sha256: 625d37b31afbf2f0792a87846b3654ee23f20568409e35b78a1f795b04e1a7a1
+    size_bytes: 560
+  - filename: model.safetensors
+    repo_path: models/image_encoder/model.safetensors
+    sha256: 6ca9667da1ca9e0b0f75e46bb030f7e011f44f86cbfb8d5a36590fcd7507b030
+    size_bytes: 2528373448
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
+    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_at: '2026-11-30'
+  model_subfolder: models/image_encoder

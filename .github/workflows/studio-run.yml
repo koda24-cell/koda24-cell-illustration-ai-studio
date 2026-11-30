@@ -134,20 +134,32 @@ jobs:
           t0=$(date +%s)
           # キャッシュ復元後は毎回 SHA256 を全量照合する（キャッシュ内の検証済み印は信用しない）
           find .cache/studio/models -name .verified -delete 2>/dev/null || true
-          if bash scripts/in_image.sh python -m studio models-verify > verify.json; then
+          if bash scripts/in_image.sh python -m studio models-verify --only ${{ steps.job.outputs.models }} > verify.json; then
             echo "fetched=false" >> "$GITHUB_OUTPUT"
             echo "{\"mark\":\"model_verify_sha256\",\"seconds\":$(( $(date +%s) - t0 ))}" >> "$MARKS"
           else
             cat verify.json
-            HF_HUB_OFFLINE=0 bash scripts/in_image.sh bash -c "bash scripts/clamav_update.sh && python -m studio models-fetch --only ${{ steps.job.outputs.models }} --report fetch_report.json && python -m studio models-verify"
+            HF_HUB_OFFLINE=0 bash scripts/in_image.sh bash -c "bash scripts/clamav_update.sh && python -m studio models-fetch --only ${{ steps.job.outputs.models }} --report fetch_report.json && python -m studio models-verify --only ${{ steps.job.outputs.models }}"
             echo "fetched=true" >> "$GITHUB_OUTPUT"
             echo "{\"mark\":\"model_fetch_scan_verify\",\"seconds\":$(( $(date +%s) - t0 ))}" >> "$MARKS"
           fi
       - name: Fix ownership of files written in container
         if: always()
         run: sudo chown -R "$(id -u):$(id -g)" . || true
+      - name: Check actual cache size (no paid storage)
+        id: cache_size
+        if: steps.models.outputs.fetched == 'true'
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, subprocess
+          from pathlib import Path
+          # Keep the existing 9 GiB cap; never upload oversized combined model caches.
+          limit = 9 * 1024**3
+          size = int(subprocess.check_output(["du", "-sb", ".cache/studio/models"]).split()[0])
+          print("cacheable=" + ("true" if size <= limit else "false"))
+          PY
       - name: Save model cache (only when newly fetched)
-        if: steps.models.outputs.fetched == 'true' && steps.cache.outputs.cache-hit != 'true'
+        if: steps.models.outputs.fetched == 'true' && steps.cache.outputs.cache-hit != 'true' && steps.cache_size.outputs.cacheable == 'true'
         uses: actions/cache/save@v4
         with:
           path: .cache/studio/models
