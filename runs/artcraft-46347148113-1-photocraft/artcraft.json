@@ -1,0 +1,53 @@
+{
+  "version": "photocraft-cli 0.23.1 (45066c482, 2026-11-12)",
+  "mcp": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {
+      "resources": {},
+      "tools": {}
+    },
+    "serverInfo": {
+      "name": "photocraft",
+      "version": "0.23.1"
+    },
+    "instructions": "PhotoCraft image editor. Start with doc_new/doc_open, discover ids and parameter docs with command_list, edit with command_run or command_batch (one history step per command). Inspect with doc_inspect and render_preview; doc_save writes native .pcraft or exports by extension. File paths are relative to the read/write roots granted at launch. ui_inspect/ui_screenshot and other ui_* tools require bridge mode. Read photocraft://document and photocraft://commands for live JSON state."
+  },
+  "seconds": 0.39,
+  "quality": null,
+  "engine": "photocraft",
+  "outputs": {
+    "editable.pcraft": {
+      "sha256": "2b8cb7e00073427139bf7dcac2a9900c89fdce183b414869487671052a34d174",
+      "bytes": 2754963
+    },
+    "after.png": {
+      "sha256": "d8f289c0937104ee2351442b2f5c78a4f88f33e7700835630a5861c3d76ed8d9",
+      "bytes": 939034,
+      "size": [
+        1344,
+        768
+      ],
+      "mode": "RGB"
+    },
+    "reopened.png": {
+      "sha256": "d8f289c0937104ee2351442b2f5c78a4f88f33e7700835630a5861c3d76ed8d9",
+      "bytes": 939034,
+      "size": [
+        1344,
+        768
+      ],
+      "mode": "RGB"
+    }
+  },
+  "source": {
+    "run_id": "reaper-turnaround-rendered-20261130-20261130-024523",
+    "stage": "turnaround",
+    "actions_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46342582417",
+    "sha256": "694002cf48119c35d047093f5a1ffc44bc25c5c3ac24edaa86e76023a6d2e82d",
+    "scan": "SAFETY_CHECK_OK"
+  },
+  "native_roundtrip": true,
+  "actions_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46347148113",
+  "approval": "pending",
+  "editable": "editable.pcraft"
+}
