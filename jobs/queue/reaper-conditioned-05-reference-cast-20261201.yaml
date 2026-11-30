@@ -1,0 +1,66 @@
+{
+  "job_id": "reaper-conditioned-05-reference-cast-20261201",
+  "title": "リーパー 新制御 V4 5/5 鎌を構えた詠唱・絵柄維持",
+  "backend": "diffusers",
+  "time_budget_minutes": 160,
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "scheduler": "euler",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 768,
+    "height": 1088,
+    "steps": 24,
+    "cfg": 4.5,
+    "seed": 20261605,
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints"
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency",
+      "lineart",
+      "shading"
+    ],
+    "references": [
+      "run:reaper-v3-03-spell-20261130-20261130-011625/reaper-v3-03-spell-20261130"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "waist-up, slightly high angle, one hand extended sideways gathering a small violet magical glow, other hand holds one ornate scythe, diagonal composition, flowing lace sleeves, poised mysterious expression, controlled atmospheric lighting, 1girl, solo, adult female gothic reaper, delicate pale face, crimson eyes, wispy silver white hair, pointed elf ears, two curved black horns, red white black roses, purple butterfly hairpin, black lace veil, high-neck black lace blouse, fitted black corset, long black lace sleeves, crimson-lined layered gothic gown, waist roses, silver chains, ornate single scythe, fully dressed, detailed fabric and lace, graceful anatomy, sophisticated anime illustration, delicate lineart, controlled soft shading, rich dark crimson and silver color harmony, clean simple muted background, no lettering, best quality",
+      "seed": 20261605,
+      "ip_adapter": {
+        "id": "ip-adapter-plus-sdxl-vit-h",
+        "image_encoder": "ip-adapter-vit-h-encoder",
+        "image": "run:reaper-v3-03-spell-20261130-20261130-011625/reaper-v3-03-spell-20261130",
+        "scale": 0.55
+      }
+    }
+  ]
+}
