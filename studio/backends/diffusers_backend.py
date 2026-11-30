@@ -177,7 +177,7 @@ class DiffusersBackend:
         from diffusers import ControlNetModel
         e = self.al.require_model(cn_id, {"controlnet"})
         if len(e.files) > 1:  # Diffusers 形式（config.json + 重み）
-            m = ControlNetModel.from_pretrained(str(fetch.materialize_dir(e)), local_files_only=True,
+            m = ControlNetModel.from_pretrained(str(fetch.materialize_dir(e)), local_files_only=True, use_safetensors=True,
                                                 torch_dtype=getattr(self, "_dtype", torch.float32))
         else:
             (path,) = fetch.verify_cached(e)
@@ -202,11 +202,19 @@ class DiffusersBackend:
         if not enc_id:
             raise StudioError("DEPENDENCY_MISSING",
                               f"IP-Adapter {ip['id']} には画像エンコーダ（kind: image_encoder）が必要です。勝手に取得しません")
-        enc_dir = fetch.materialize_dir(self.al.require_model(enc_id, {"image_encoder"}))
+        enc_entry = self.al.require_model(enc_id, {"image_encoder"})
+        enc_dir = fetch.materialize_dir(enc_entry)
+        subfolder = enc_entry.raw.get("model_subfolder", "")
+        if subfolder:
+            from pathlib import Path
+            sub = Path(subfolder)
+            if sub.is_absolute() or ".." in sub.parts:
+                raise StudioError("BAD_INPUT", "invalid image encoder subfolder")
+            enc_dir = enc_dir / sub
         import torch
         from transformers import CLIPVisionModelWithProjection
         pipe.image_encoder = CLIPVisionModelWithProjection.from_pretrained(
-            str(enc_dir), local_files_only=True, torch_dtype=torch.float32)
+            str(enc_dir), local_files_only=True, use_safetensors=True, torch_dtype=torch.float32)
         pipe.load_ip_adapter(str(path.parent), subfolder="", weight_name=path.name, image_encoder_folder=None)
         pipe.set_ip_adapter_scale(float(ip.get("scale", 0.6)))
         self._ip_loaded = key

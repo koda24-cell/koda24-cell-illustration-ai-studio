@@ -53,3 +53,6 @@ evaluation:
 
 ## 第4段階: 修正結果の保護と比較
 任意の `recipe.guard_repairs: true` で Inpaint と img2img の後に quality_select を挿入。部分修正は指定マスク外の画素を元絵から復元し、同一の統計指標で悪化があれば元絵に戻す。同点は採用候補として残す（意味的な改善は保証しない）。生成候補は消さず、評価と判断理由をサイトに表示。Hiresはサイズが異なるため対象外。視覚AIの結果から修正領域を自動推定する機能は未実装。CI・実画像検証待ち。
+
+## 2026-11-30 追加モデルの明示許可
+OpenPose xinsir (Apache-2.0)、Diffusers Depth/Canny small (OpenRAIL++、用途制限あり)、h94 IP-Adapter Plus SDXL ViT-Hと同repo ViT-H encoder (Apache-2.0表示、上流条件も適用)を選定。公開HFの固定コミット・LFS SHA256・JSONの実測ハッシュを一度だけ登録下書きにし、既存のClamAV/ハッシュ取得ゲートで実ファイルを検証する。メタデータ作成と実モデル取得は別工程。pickle重みは使用しない。既存モデルは保持。必要モデルだけを検証し、実際のキャッシュ容量が9GiBを超える場合は保存しない。実推論と同時利用のメモリ確認は別途必要。新規イラスト生成は起動しない。

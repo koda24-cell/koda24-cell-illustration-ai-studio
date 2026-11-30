@@ -83,7 +83,7 @@ jobs:
           python -m studio models-fetch ${{ inputs.only && format('--only {0}', inputs.only) || '' }} --report fetch_report.json
       - name: Verify
         if: steps.size.outputs.empty != 'true'
-        run: python -m studio models-verify
+        run: python -m studio models-verify ${{ inputs.only && format('--only {0}', inputs.only) || '' }}
       - name: Save model cache
         if: steps.size.outputs.empty != 'true' && steps.size.outputs.cacheable == 'true'
         uses: actions/cache/save@v4

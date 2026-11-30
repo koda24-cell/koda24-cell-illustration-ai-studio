@@ -1,0 +1,38 @@
+name: Draft authorized conditioning models (one time)
+on:
+  push:
+    branches: [gpt/conditioning-model-registration-20261130]
+    paths: [scripts/draft_conditioning_models.py]
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements/base.txt
+      - name: Budget guard
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m studio budget-check --minutes 20
+      - name: Safety definitions
+        run: sudo mkdir -p /var/lib/clamav && sudo chown -R "$(id -u):$(id -g)" /var/lib/clamav && bash scripts/setup_clamav.sh
+      - name: Pin authorized models and file hashes
+        run: python -m scripts.draft_conditioning_models && python -m studio allowlist-check && python -m studio ledger-sync
+      - name: Save registration draft
+        run: |
+          git config user.name studio-bot
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add allowlist/models.yaml catalog/model_ledger.yaml
+          git commit -m 'Register five user-authorized conditioning entries with pinned hashes'
+          git push origin HEAD:gpt/conditioning-model-registration-20261130
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: conditioning-model-draft
+          path: conditioning-model-draft.yaml
+          retention-days: 7
