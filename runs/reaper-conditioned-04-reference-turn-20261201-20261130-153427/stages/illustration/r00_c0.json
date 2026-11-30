@@ -1,0 +1,93 @@
+{
+  "run_id": "reaper-conditioned-04-reference-turn-20261201-20261130-153427",
+  "stage": "illustration",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 768,
+    "height": 1088,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 20261604,
+    "prompt": "waist-up, looking back over shoulder, three-quarter rear-side angle with visible face, scythe carried upright behind shoulder, silver hair streaming to one side, quiet sharp gaze, graceful asymmetry, elegant polished rendering, 1girl, solo, adult female gothic reaper, delicate pale face, crimson eyes, wispy silver white hair, pointed elf ears, two curved black horns, red white black roses, purple butterfly hairpin, black lace veil, high-neck black lace blouse, fitted black corset, long black lace sleeves, crimson-lined layered gothic gown, waist roses, silver chains, ornate single scythe, fully dressed, detailed fabric and lace, graceful anatomy, sophisticated anime illustration, delicate lineart, controlled soft shading, rich dark crimson and silver color harmony, clean simple muted background, no lettering, best quality",
+    "ip_adapter": {
+      "id": "ip-adapter-plus-sdxl-vit-h",
+      "image_encoder": "ip-adapter-vit-h-encoder",
+      "image": "run:reaper-v3-01-shoulder-20261130-20261130-011636/reaper-v3-01-shoulder-20261130",
+      "scale": 0.55
+    }
+  },
+  "seconds": 1363.84,
+  "load_seconds": 62.79,
+  "evaluation": {
+    "overall": 0.7126,
+    "metrics": {
+      "lineart": {
+        "score": 0.0904,
+        "rationale": "エッジ密度 0.349(参考0.176)",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.3493,
+          "ref_edge_density": 0.1764,
+          "edge_strength": 0.1844,
+          "ref_edge_strength": 0.0893
+        }
+      },
+      "shading": {
+        "score": 0.7525,
+        "rationale": "明度ヒストグラム（16段）の重なり",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 43.0769
+        }
+      },
+      "composition": {
+        "score": 0.6657,
+        "rationale": "視覚的重心 (0.49,0.48) 参考 (0.55,0.51)",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.4949,
+          "cy": 0.4792
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.1495,
+          "clipped_white": 0.0,
+          "clipped_black": 0.0003
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "lineart": 0.7,
+      "shading": 0.7,
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-11-30T15:58:14+00:00",
+  "backend": "diffusers"
+}
