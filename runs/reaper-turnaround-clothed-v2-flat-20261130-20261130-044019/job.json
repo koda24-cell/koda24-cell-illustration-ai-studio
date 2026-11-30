@@ -1,0 +1,57 @@
+{
+  "job_id": "reaper-turnaround-clothed-v2-flat-20261130",
+  "title": "リーパー 衣装三面図 V2 1/2",
+  "backend": "diffusers",
+  "time_budget_minutes": 110.0,
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_turnaround"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "width": 1344,
+    "height": 768,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, asymmetrical eyes, closed eyes, cropped feet, cut off head, extra views, overlapping figures, perspective distortion, action pose, inconsistent outfit, different characters, nude, nudity, naked, topless, underwear, undressed, bare torso, unclothed body, mannequin, base body, anatomy study, headshot, bust portrait, face close-up, inset, detail panels, fourth view, fifth view, duplicate front view, duplicate back view",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 20261421
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "reaper-turnaround-clothed-v2-flat-20261130",
+      "op": "txt2img",
+      "seed": 20261421,
+      "prompt": "three full-length fully dressed figures ONLY, exactly three equal height figures in one horizontal row, left front view facing camera, center strict 90 degree left side profile facing left, right rear view facing away, same adult female gothic reaper in identical complete costume in all three views, orthographic model sheet, matching head and foot baseline, neutral upright pose, arms slightly away from torso, no overlap, white background, silver white long hair, crimson eyes, pointed elf ears, two curved black horns, black lace veil, red black white roses, purple butterfly ornament, high-neck black lace blouse under fitted corset, long black lace sleeves, black layered floor-length skirt with crimson lining, waist roses, silver chains, black boots, fully clothed from neck to feet, consistent garment seams, no weapon, clean anime lineart, flat muted colors, clear clothing construction",
+      "model": "obsession-illustrious-xl-v-pred-v1-1"
+    }
+  ]
+}
