@@ -1,0 +1,99 @@
+{
+  "run_id": "shop-hero-sword-v2-20261130-20261130-034027",
+  "job_id": "shop-hero-sword-v2-20261130",
+  "title": "勇者の剣 店頭商品イラスト 2/5",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 52.5
+  },
+  "created_at": "2026-11-30T03:40:27+00:00",
+  "finished_at": "2026-11-30T03:57:59+00:00",
+  "elapsed_min": 17.57,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "item": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/item/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 640,
+          "height": 640,
+          "steps": 22,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, person, human, character, hands holding object, mannequin, scenery, background objects, multiple unrelated items, frame, border, UI, lettering, cast shadow",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 202611391,
+          "prompt": "masterpiece, best quality, newest, general, high quality hand-painted JRPG inventory item illustration, single isolated shop product, heroic straight knight sword, silver blade, ivory gold crossguard and blue gemstone, elegant artisan craft, subtle botanical or geometric details, three-quarter view, soft painted shading, crisp controlled edges, refined anime fantasy item concept art, muted natural colors with selective highlights, readable at small size, centered entire object visible with generous margins, pure white background, no floor, no cast shadow, no text, no UI, no people"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    },
+    "cutout": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/cutout/r00_c0.png",
+        "score": 1.0,
+        "round": 0
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "shop:item:hero-sword"
+    ]
+  },
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46336126480"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 52.5,
+    "generations": 1,
+    "first_generation_seconds": 953.64,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
