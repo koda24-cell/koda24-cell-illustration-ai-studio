@@ -38,3 +38,15 @@ stages:
     height: 1024
 ```
 品質レシピの pose_reference オプションは、明示したControlNetがある時だけ生成前に同じ骨格ステージを挿入し、stage:pose_guide を入力にする。実モデル未登録時は従来の許可リストで停止する。今回のCIは合成骨格・単体テストのみで、追加イラスト生成なし。
+
+## 第2・3段階（接続と評価の基盤、実モデル未検証）
+ControlNet の単一ファイル用構成と IP-Adapter の画像エンコーダを生成前に許可リスト検査し、取得対象へ含める。非公開のIP-Adapter参照は派生物扱いにする。外部モデル追加なし。
+登録済み SmolVLM2 の任意評価を生成候補メタデータへ追加。モデルは検査済みローカルファイルからのみ読込。人体・ポーズ・キャラ特徴・構図・仕上げの指定項目を三択で評価、低い選択差は uncertain。評価値は候補順位・合否・自動修正へまだ使わない。失敗時は unavailable を記録し生成済み画像は保持。CIでは模擬評価のみ、実CPU推論・精度検証は未実施。
+
+```yaml
+evaluation:
+  vision_review:
+    model: smolvlm2-500m-artcraft
+    checks: [anatomy, pose, character, composition, finish]
+    min_logit_margin: 1.0
+```

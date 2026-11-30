@@ -17,28 +17,29 @@ LABELS = {
 
 
 class VisionReviewer:
-    def __init__(self):
+    def __init__(self, model_dir=None):
+        model_dir = Path(model_dir) if model_dir is not None else MODEL_DIR
         import torch
         from transformers import AutoImageProcessor, AutoModelForImageTextToText, AutoTokenizer
 
         started = time.monotonic()
-        if not MODEL_DIR.is_dir():
+        if not model_dir.is_dir():
             raise ValueError("The allowlisted ArtCraft visual model has not been staged")
         self.torch = torch
         torch.set_num_threads(2)
         self.tokenizer = AutoTokenizer.from_pretrained(
-            MODEL_DIR, local_files_only=True, trust_remote_code=False,
+            model_dir, local_files_only=True, trust_remote_code=False,
         )
         self.image_processor = AutoImageProcessor.from_pretrained(
-            MODEL_DIR, local_files_only=True, trust_remote_code=False,
+            model_dir, local_files_only=True, trust_remote_code=False,
         )
-        self.chat_template = json.loads((MODEL_DIR / "chat_template.json").read_text())["chat_template"]
-        image_seq_len = json.loads((MODEL_DIR / "processor_config.json").read_text())["image_seq_len"]
+        self.chat_template = json.loads((model_dir / "chat_template.json").read_text())["chat_template"]
+        image_seq_len = json.loads((model_dir / "processor_config.json").read_text())["image_seq_len"]
         # SmolVLM's single-image prompt format. No video inputs or video dependencies.
         self.image_prompt = "<fake_token_around_image><global-img>" + "<image>" * image_seq_len + "<fake_token_around_image>"
         self.image_seq_len = image_seq_len
         self.model = AutoModelForImageTextToText.from_pretrained(
-            MODEL_DIR, local_files_only=True, trust_remote_code=False,
+            model_dir, local_files_only=True, trust_remote_code=False,
             use_safetensors=True, dtype=torch.float32,
         ).eval()
         self.load_seconds = round(time.monotonic() - started, 2)

@@ -117,3 +117,29 @@ def test_private_derivative_sources_reported(tmp_path, test_images):
     j["evaluation"]["references"] = ["images:priv"]
     v = jobspec.validate_against_allowlist(j, Allowlist.load(m, i))
     assert v["private_derivative_sources"] == ["priv"]
+
+
+def test_control_dependencies_and_ip_reference_privacy(tmp_path, test_images):
+    cn = {**GOOD, "id":"cn", "kind":"controlnet", "config_entry":"cfg"}
+    ip = {**GOOD, "id":"ip", "kind":"ip_adapter", "image_encoder":"enc"}
+    cfg = {**GOOD, "id":"cfg", "kind":"pipeline_config"}
+    enc = {**GOOD, "id":"enc", "kind":"image_encoder"}
+    priv = image_entry("priv", test_images["private_ref"], False, roles=("reference","control"))
+    m,i = write_allowlist(tmp_path,[GOOD,cn,ip,cfg,enc],[priv])
+    al = Allowlist.load(m,i)
+    j = _job(model="test-ckpt",controlnet={"id":"cn","image":"images:priv"},
+             ip_adapter={"id":"ip","image":"images:priv"})
+    v = jobspec.validate_against_allowlist(j,al)
+    assert set(v["models"]) == {"test-ckpt","cn","ip","cfg","enc"}
+    assert v["private_derivative_sources"] == ["priv"]
+    m,i = write_allowlist(tmp_path,[GOOD,cn,ip],[priv])
+    with pytest.raises(NotAllowed):
+        jobspec.validate_against_allowlist(j,Allowlist.load(m,i))
+
+
+def test_vision_review_model_must_be_approved(tmp_path):
+    m,i = write_allowlist(tmp_path,[GOOD])
+    j = _job(model="test-ckpt")
+    j["evaluation"]["vision_review"] = {"model":"smolvlm2-500m-artcraft","checks":["anatomy"]}
+    with pytest.raises(NotAllowed):
+        jobspec.validate_against_allowlist(j,Allowlist.load(m,i))
