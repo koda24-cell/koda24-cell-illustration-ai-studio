@@ -69,12 +69,90 @@
   "stages": {
     "turnaround": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 1344,
+            "height": 768,
+            "steps": 24,
+            "cfg": 4.5,
+            "scheduler": "euler",
+            "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, asymmetrical eyes, closed eyes, cropped feet, cut off head, extra views, overlapping figures, perspective distortion, action pose, inconsistent outfit, different characters",
+            "denoise": 0.5,
+            "model": "obsession-illustrious-xl-v-pred-v1-1",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "v_prediction",
+            "zero_terminal_snr": true,
+            "guidance_rescale": 0.7,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 20261402,
+            "prompt": "character design sheet, three aligned full-length orthographic views of one adult female gothic reaper, left front view, center exact side profile, right back view, same height and proportions, neutral standing pose, arms slightly away from body, consistent costume and accessories, delicate pale face, crimson eyes, long silver white hair, pointed elf ears, two curved black horns, red black white rose crown, purple butterfly ornament, black lace veil, black corset, long lace sleeves, layered full-length black gothic skirt with crimson lining, waist roses, silver chains, black boots, no weapon obstructing silhouette, plain white background, evenly spaced figures, clean anime illustration, refined anime shading, detailed fabric folds, clearly visible back corset and veil, restrained lighting, character turnaround, reference sheet, front view, side view, back view, multiple views, same character, full body, white background"
+          },
+          "candidates": [
+            {
+              "image": "stages/turnaround/r00_c0.png",
+              "score": 1.0,
+              "seconds": 1593.5099663734436
+            }
+          ],
+          "best": "stages/turnaround/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "turnaround",
       "base_seed": 20261402,
       "sec_per_candidate": 1593.5099663734436,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/turnaround/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 1344,
+          "height": 768,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, asymmetrical eyes, closed eyes, cropped feet, cut off head, extra views, overlapping figures, perspective distortion, action pose, inconsistent outfit, different characters",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261402,
+          "prompt": "character design sheet, three aligned full-length orthographic views of one adult female gothic reaper, left front view, center exact side profile, right back view, same height and proportions, neutral standing pose, arms slightly away from body, consistent costume and accessories, delicate pale face, crimson eyes, long silver white hair, pointed elf ears, two curved black horns, red black white rose crown, purple butterfly ornament, black lace veil, black corset, long lace sleeves, layered full-length black gothic skirt with crimson lining, waist roses, silver chains, black boots, no weapon obstructing silhouette, plain white background, evenly spaced figures, clean anime illustration, refined anime shading, detailed fabric folds, clearly visible back corset and veil, restrained lighting, character turnaround, reference sheet, front view, side view, back view, multiple views, same character, full body, white background"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/turnaround/r00_c0.png",
+      "next_params": {
+        "width": 1344,
+        "height": 768,
+        "steps": 24,
+        "cfg": 4.5,
+        "scheduler": "euler",
+        "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, asymmetrical eyes, closed eyes, cropped feet, cut off head, extra views, overlapping figures, perspective distortion, action pose, inconsistent outfit, different characters",
+        "denoise": 0.5,
+        "model": "obsession-illustrious-xl-v-pred-v1-1",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "v_prediction",
+        "zero_terminal_snr": true,
+        "guidance_rescale": 0.7,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 20261402,
+        "prompt": "character design sheet, three aligned full-length orthographic views of one adult female gothic reaper, left front view, center exact side profile, right back view, same height and proportions, neutral standing pose, arms slightly away from body, consistent costume and accessories, delicate pale face, crimson eyes, long silver white hair, pointed elf ears, two curved black horns, red black white rose crown, purple butterfly ornament, black lace veil, black corset, long lace sleeves, layered full-length black gothic skirt with crimson lining, waist roses, silver chains, black boots, no weapon obstructing silhouette, plain white background, evenly spaced figures, clean anime illustration, refined anime shading, detailed fabric folds, clearly visible back corset and veil, restrained lighting, character turnaround, reference sheet, front view, side view, back view, multiple views, same character, full body, white background"
+      }
     }
   },
   "errors_recovered": 0,
@@ -87,5 +165,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 27.07
+  "elapsed_total_min": 27.24
 }
