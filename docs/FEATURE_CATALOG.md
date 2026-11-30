@@ -98,3 +98,5 @@
 ## 品質優先キャラクター制作（追加・CI/実画像未検証）
 - `quality_character`: 生成 → 指定マスクの Inpaint → 任意 img2img → 任意 Hires → 任意透過。各段階を保持。ControlNet/IP-Adapter は許可済みモデルと参照を明示した場合のみ使用。
 - 自動人体判定・マスク推定・意味的評価・PhotoCraftとの全工程統合は未実装。詳細は [QUALITY_PIPELINE.md](QUALITY_PIPELINE.md)。
+
+- `pose_reference`: 自作3D関節データから骨格PNG・座標JSONを作成するモデル不要ステージ。正投影/透視投影、3ポーズ、任意関節座標。CI待ち、ControlNetへの実入力と人体メッシュは未検証。 

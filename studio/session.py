@@ -401,7 +401,13 @@ class Session:
         op = stage["op"]
         t0 = self.clock()
         src = self.resolve_image(stage["init"], "init") if stage.get("init") else None
-        if op == "remove_bg":
+        if op == "pose_reference":
+            from .pose_reference import render_pose
+            p = jobspec.stage_params(self.job, stage)
+            out, meta = render_pose(stage.get("pose"), stage.get("camera"),
+                                    int(p["width"]), int(p["height"]))
+            dump_json(self.dir / "stages" / stage["name"] / "pose.json", meta)
+        elif op == "remove_bg":
             out = imageops.remove_bg_floodfill(src, int(stage.get("tolerance", 40)))
         elif op == "replace_bg":
             out = imageops.composite_on_background(src, self.resolve_image(stage["background"], "background"),

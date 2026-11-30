@@ -23,3 +23,18 @@
 | LoRA/専用アップスケーラ | 接続コードあり | モデル明示指定・検証 |
 
 候補（登録・取得していない）: https://huggingface.co/xinsir/controlnet-openpose-sdxl-1.0 と https://huggingface.co/h94/IP-Adapter 。モデル・エンコーダ等の個別許可が必要。既存の許可リスト・無料枠ガードは変更しない。
+
+## 第1段階: 独自3D骨格・カメラ投影（コード追加、CI待ち）
+外部データを取得せず、18関節の3D座標、neutral/reach/guard、個別関節座標、正投影/透視投影、方位角・仰角・焦点距離・注視点を指定できる `pose_reference` ステージを追加。PNG骨格ガイドと pose.json を保存する。三方向は同じ正投影倍率を維持。OpenPose body-18に合わせた順序の簡易ガイドであり、筋肉、手指、人体衝突、一般的な遮蔽処理、Blenderリグ、ControlNet実推論は未検証/未実装。外部モデルの許可リスト登録は行っていない。
+
+```yaml
+# 単独確認: AIモデルなし。jobs/templates 等に保管し自動起動させない。
+stages:
+  - name: pose_guide
+    op: pose_reference
+    pose: {preset: reach}
+    camera: {azimuth: 35, elevation: -15, projection: perspective, focal_mm: 50}
+    width: 768
+    height: 1024
+```
+品質レシピの pose_reference オプションは、明示したControlNetがある時だけ生成前に同じ骨格ステージを挿入し、stage:pose_guide を入力にする。実モデル未登録時は従来の許可リストで停止する。今回のCIは合成骨格・単体テストのみで、追加イラスト生成なし。
