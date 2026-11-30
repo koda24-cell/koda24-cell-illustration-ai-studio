@@ -48,6 +48,10 @@ def prepare(engine, destination, evidence):
             raise ValueError("Extracted release scan failed")
 
 
+class McpDisconnected(ConnectionError):
+    """The server closed the transport before the current request completed."""
+
+
 class Mcp:
     def __init__(self, process):
         self.process = process
@@ -75,7 +79,7 @@ class Mcp:
                 if result.get("isError"):
                     raise RuntimeError(result["content"])
                 return result
-        raise RuntimeError(f"MCP closed while handling {method}")
+        raise McpDisconnected(f"MCP closed while handling {method}")
 
     async def catalog(self):
         tools = []
@@ -148,7 +152,7 @@ async def batch(binary, job, inputs, output, resume=False):
                 await server.wait()
             write_json(output / "operations.json", logs)
     if server.returncode:
-        raise RuntimeError(f"MCP shutdown status {server.returncode}")
+        raise McpDisconnected(f"MCP shutdown status {server.returncode}")
     return {"version": cli_version, "mcp": init, "seconds": round(time.monotonic() - started, 2)}
 
 
@@ -311,8 +315,8 @@ def main():
     else:
         try:
             run(args.binary, args.job, args.inputs.resolve(), args.output.resolve(), args.resume)
-        except (TimeoutError, BrokenPipeError) as error:
-            parser.exit(75, f"Transient ArtCraft failure: {type(error).__name__}\n")
+        except (TimeoutError, BrokenPipeError, ConnectionResetError, McpDisconnected) as error:
+            parser.exit(75, f"Transient ArtCraft failure: {type(error).__name__}: {error}\n")
 
 
 if __name__ == "__main__":
