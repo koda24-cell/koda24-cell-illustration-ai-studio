@@ -105,3 +105,228 @@ models:
       run: null
     results: []
     allowed: true
+  smolvlm2-500m-artcraft:
+    name: HuggingFaceTB/SmolVLM2-500M-Video-Instruct (evaluator)
+    version: null
+    source_url: https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct/tree/4cde9d208e19519c36917aa170fffc7e381aa0ad
+    author: null
+    kind: evaluator
+    base_model: null
+    file_format: json
+    size_bytes: 4739
+    sha256: 74135b8664b56088c0006f1c8e848d79a8eba003411f72ebf1dc2ee96227be3a
+    license:
+      commercial_use: null
+      notes: 未確認（配布ページで要確認）
+    strengths:
+      styles: &id002 []
+      content: &id003 []
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words: []
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
+  controlnet-openpose-sdxl-xinsir:
+    name: xinsir/controlnet-openpose-sdxl-1.0
+    version: null
+    source_url: https://huggingface.co/xinsir/controlnet-openpose-sdxl-1.0/tree/23f966cd5cfdd3f7729c903e243d87152162d2b7
+    author: null
+    kind: controlnet
+    base_model: SDXL 1.0
+    file_format: json
+    size_bytes: 1235
+    sha256: b5b8f9a7619c9452f19407ef73a01ce3f061fcf932de43ddbaca336d12d02801
+    license:
+      commercial_use: null
+      civitai_flags:
+        id: apache-2.0
+        note: Source model card; use restrictions and base checkpoint terms still apply.
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: *id002
+      content: *id003
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words: []
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
+  controlnet-depth-sdxl-small:
+    name: diffusers/controlnet-depth-sdxl-1.0-small
+    version: null
+    source_url: https://huggingface.co/diffusers/controlnet-depth-sdxl-1.0-small/tree/daf3835d036574dff7c158882e8e77b75b024ee5
+    author: null
+    kind: controlnet
+    base_model: SDXL 1.0
+    file_format: json
+    size_bytes: 1259
+    sha256: 7d11cc8c8dffe63e0a2cef41e161080fa93e769849ec18d670149ea8089147eb
+    license:
+      commercial_use: null
+      civitai_flags:
+        id: openrail++
+        note: Source model card; use restrictions and base checkpoint terms still apply.
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: *id002
+      content: *id003
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words: []
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
+  controlnet-canny-sdxl-small:
+    name: diffusers/controlnet-canny-sdxl-1.0-small
+    version: null
+    source_url: https://huggingface.co/diffusers/controlnet-canny-sdxl-1.0-small/tree/edd85f64c5f87dfb6d73762949d9daca16389518
+    author: null
+    kind: controlnet
+    base_model: SDXL 1.0
+    file_format: json
+    size_bytes: 1259
+    sha256: 3ef4f560b0d21eadee5da2ac4fa047603ed85aa61d24ef32017a7b7d37e97a2d
+    license:
+      commercial_use: null
+      civitai_flags:
+        id: openrail++
+        note: Source model card; use restrictions and base checkpoint terms still apply.
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: *id002
+      content: *id003
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words: []
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
+  ip-adapter-plus-sdxl-vit-h:
+    name: h94/IP-Adapter
+    version: null
+    source_url: https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729
+    author: null
+    kind: ip_adapter
+    base_model: SDXL 1.0
+    file_format: safetensors
+    size_bytes: 847517512
+    sha256: 3f5062b8400c94b7159665b21ba5c62acdcd7682262743d7f2aefedef00e6581
+    license:
+      commercial_use: null
+      civitai_flags:
+        id: apache-2.0
+        note: Source model card; use restrictions and base checkpoint terms still apply.
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: *id002
+      content: *id003
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words: []
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
+  ip-adapter-vit-h-encoder:
+    name: h94/IP-Adapter
+    version: null
+    source_url: https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729
+    author: null
+    kind: image_encoder
+    base_model: SDXL 1.0
+    file_format: json
+    size_bytes: 560
+    sha256: 625d37b31afbf2f0792a87846b3654ee23f20568409e35b78a1f795b04e1a7a1
+    license:
+      commercial_use: null
+      civitai_flags:
+        id: apache-2.0
+        note: Source model card; use restrictions and base checkpoint terms still apply.
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: *id002
+      content: *id003
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words: []
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
