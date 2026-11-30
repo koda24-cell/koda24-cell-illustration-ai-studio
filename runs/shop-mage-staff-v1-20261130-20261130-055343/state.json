@@ -133,6 +133,29 @@
       "no_improve": 0,
       "first_best": "stages/item/r00_c0.png",
       "stop_reason": "single_pass"
+    },
+    "cutout": {
+      "status": "done",
+      "rounds": [
+        {
+          "round": 0,
+          "candidates": [
+            {
+              "image": "stages/cutout/r00_c0.png",
+              "score": 1.0
+            }
+          ],
+          "best": "stages/cutout/r00_c0.png"
+        }
+      ],
+      "private_inputs": [],
+      "stop_reason": "single_pass",
+      "name": "cutout",
+      "best": {
+        "image": "stages/cutout/r00_c0.png",
+        "score": 1.0,
+        "round": 0
+      }
     }
   },
   "errors_recovered": 0,
@@ -145,5 +168,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 10.31
+  "elapsed_total_min": 10.33
 }
