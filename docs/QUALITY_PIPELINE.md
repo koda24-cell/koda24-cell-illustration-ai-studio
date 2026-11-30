@@ -59,3 +59,6 @@ OpenPose xinsir (Apache-2.0)、Diffusers Depth/Canny small (OpenRAIL++、用途�
 
 ## 用途別制御プロファイル（CI待ち）
 `recipe.type: quality_character` の `conditioning` に mode: none / pose / depth / outline / pose_depth を指定。必要なモデルだけロード。pose/depthはguideから生成するか、個別の許可済み制御画像を指定。outline_imageは輪郭抽出（既成マップの場合outline_is_map:true）。character_refを指定した時だけIP-AdapterとViT-Hを利用。pose_depthは最大2 ControlNet、強度と制御終了比率を個別設定。CPUの負荷が高いので初期値は一つの制御推奨。深度は3D関節を覆う球のレイ交差による簡易人体代理形状であり、筋肉や衣装の正確な深度ではない。外部の深度画像も使用可。基準値は調整用、最適値ではない。実モデル推論・複合動作は別途検証。参照画像の許可登録は従来通り。
+
+## 実検査とCPUスモークテスト
+取得run 46367475583はDepth/Canny/IP-Adapter本体の安全検査成功、OpenPoseおよびViT-H重みは ClamAV MaxFileSize（ウイルス判定とは区別、未合格）で失敗。SHA256は一致したが使用禁止を維持。閾値を1GiBに下げ全分割片を検査し再試験する。専用Actionsは5モードをmax-parallel 2で、許可済みモデルだけ取得・検査後、256px/2stepのCPU推論と出力の数値検査を行う。素材として生成/保存せず、レポートのみ一時保存。実用解像度、美術品質、複合IP+ControlNetは別検証。無料キャッシュを圧迫するため検査ジョブはキャッシュを書き込まない。

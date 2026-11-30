@@ -1,0 +1,82 @@
+name: Conditioning CPU verification
+on:
+  push:
+    branches: [gpt/conditioning-production-profiles-20261130]
+    paths: [scripts/conditioning_smoke.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - mode: pose
+            extra: controlnet-openpose-sdxl-xinsir
+          - mode: depth
+            extra: controlnet-depth-sdxl-small
+          - mode: outline
+            extra: controlnet-canny-sdxl-small
+          - mode: reference
+            extra: ip-adapter-plus-sdxl-vit-h ip-adapter-vit-h-encoder
+          - mode: pose_depth
+            extra: controlnet-openpose-sdxl-xinsir controlnet-depth-sdxl-small
+    env:
+      MODE: ${{ matrix.mode }}
+      MODELS: obsession-illustrious-xl-v-pred-v1-1 sdxl-base-1-0-config ${{ matrix.extra }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve pinned Docker image
+        run: |
+          img=$(awk '/^image:/{print $2}' config/runtime.yaml)
+          digest=$(awk '/^digest:/{print $2}' config/runtime.yaml)
+          echo "STUDIO_IMAGE=$img@$digest" >> "$GITHUB_ENV"
+      - name: Free disk and add swap
+        run: bash scripts/free_disk.sh && bash scripts/add_swap.sh 12
+      - name: Pull shared image
+        run: docker pull "$STUDIO_IMAGE"
+      - name: Budget and allowlist guard
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/in_image.sh python -m studio budget-check --minutes 180
+          bash scripts/in_image.sh python -m studio allowlist-check
+      - name: Existing model cache (restore only)
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/studio/models
+          key: conditioning-smoke-${{ matrix.mode }}-${{ hashFiles('allowlist/models.yaml') }}
+          restore-keys: |
+            models-v2-
+            models-
+      - name: Download, scan every missing model and verify hashes
+        env:
+          CIVITAI_API_TOKEN: ${{ secrets.CIVITAI_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_OFFLINE: "0"
+        run: |
+          find .cache/studio/models -name .verified -delete 2>/dev/null || true
+          if ! bash scripts/in_image.sh python -m studio models-verify --only $MODELS; then
+            bash scripts/in_image.sh bash scripts/clamav_update.sh
+            bash scripts/in_image.sh python -m studio models-fetch --only $MODELS --report fetch_report.json
+          fi
+          bash scripts/in_image.sh python -m studio models-verify --only $MODELS
+      - name: CPU inference (synthetic fixture, no saved illustration)
+        run: bash scripts/in_image.sh python -m scripts.conditioning_smoke "$MODE"
+      - name: Fix output permissions
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" . || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conditioning-smoke-${{ matrix.mode }}
+          path: |
+            fetch_report.json
+            conditioning-smoke.json
+            .cache/studio/models/*/scan_manifest.json
+          retention-days: 14
