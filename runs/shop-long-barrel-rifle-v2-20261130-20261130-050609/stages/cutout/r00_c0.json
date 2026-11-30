@@ -1,0 +1,45 @@
+{
+  "run_id": "shop-long-barrel-rifle-v2-20261130-20261130-050609",
+  "stage": "cutout",
+  "op": "remove_bg",
+  "params": {
+    "name": "cutout",
+    "op": "remove_bg",
+    "init": "stage:item"
+  },
+  "seconds": 0.13,
+  "evaluation": {
+    "overall": 0.775,
+    "metrics": {
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.46,0.47)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.4571,
+          "cy": 0.4693
+        }
+      },
+      "artifacts": {
+        "score": 0.7,
+        "rationale": "兆候: 白飛び/黒つぶれが広い",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [
+            "白飛び/黒つぶれが広い"
+          ],
+          "hf_energy": 0.059,
+          "clipped_white": 0.4703,
+          "clipped_black": 0.0
+        }
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-11-30T05:14:03+00:00",
+  "backend": "model-free"
+}
