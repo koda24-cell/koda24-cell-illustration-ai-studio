@@ -1,0 +1,66 @@
+{
+  "run_id": "reaper-turnaround-flat-20261130-20261130-024455",
+  "stage": "turnaround",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 1344,
+    "height": 768,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, asymmetrical eyes, closed eyes, cropped feet, cut off head, extra views, overlapping figures, perspective distortion, action pose, inconsistent outfit, different characters",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 20261401,
+    "prompt": "character design sheet, three aligned full-length orthographic views of one adult female gothic reaper, left front view, center exact side profile, right back view, same height and proportions, neutral standing pose, arms slightly away from body, consistent costume and accessories, delicate pale face, crimson eyes, long silver white hair, pointed elf ears, two curved black horns, red black white rose crown, purple butterfly ornament, black lace veil, black corset, long lace sleeves, layered full-length black gothic skirt with crimson lining, waist roses, silver chains, black boots, no weapon obstructing silhouette, plain white background, evenly spaced figures, clean anime illustration, clean precise lineart, restrained flat colors, clear garment construction, readable seams, character turnaround, reference sheet, front view, side view, back view, multiple views, same character, full body, white background"
+  },
+  "seconds": 2440.96,
+  "load_seconds": 56.81,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.50,0.47)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.4962,
+          "cy": 0.469
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0632,
+          "clipped_white": 0.0,
+          "clipped_black": 0.0
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-11-30T03:26:33+00:00",
+  "backend": "diffusers"
+}
