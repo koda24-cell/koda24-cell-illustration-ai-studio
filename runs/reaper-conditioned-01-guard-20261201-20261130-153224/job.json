@@ -1,0 +1,110 @@
+{
+  "job_id": "reaper-conditioned-01-guard-20261201",
+  "title": "リーパー 新制御 V4 1/5 斜めからの戦闘構え",
+  "backend": "diffusers",
+  "time_budget_minutes": 160.0,
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "width": 768,
+    "height": 1088,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": true,
+    "channels_last": true,
+    "seed": 20261601
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "guide",
+      "op": "pose_reference",
+      "guide_type": "pose",
+      "pose": {
+        "preset": "guard",
+        "joints": {
+          "r_elbow": [
+            -0.35,
+            -0.12,
+            1.14
+          ],
+          "r_wrist": [
+            -0.12,
+            -0.42,
+            1.3
+          ],
+          "l_elbow": [
+            0.37,
+            -0.08,
+            1.17
+          ],
+          "l_wrist": [
+            0.45,
+            -0.16,
+            1.39
+          ]
+        }
+      },
+      "camera": {
+        "azimuth": 34,
+        "elevation": -12,
+        "projection": "perspective",
+        "distance": 2.4,
+        "focal_mm": 42,
+        "target": [
+          0,
+          0,
+          1.18
+        ]
+      },
+      "width": 768,
+      "height": 1088
+    },
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "dynamic three-quarter low angle, waist-up defensive stance, gripping the scythe diagonally across body, asymmetrical shoulders, intense calm expression, flowing hair, confident combat readiness, 1girl, solo, adult female gothic reaper, delicate pale face, crimson eyes, wispy silver white hair, pointed elf ears, two curved black horns, red white black roses, purple butterfly hairpin, black lace veil, high-neck black lace blouse, fitted black corset, long black lace sleeves, crimson-lined layered gothic gown, waist roses, silver chains, ornate single scythe, fully dressed, detailed fabric and lace, graceful anatomy, sophisticated anime illustration, delicate lineart, controlled soft shading, rich dark crimson and silver color harmony, clean simple muted background, no lettering, best quality",
+      "seed": 20261601,
+      "controlnet": {
+        "id": "controlnet-openpose-sdxl-xinsir",
+        "image": "stage:guide",
+        "scale": 0.68,
+        "start": 0,
+        "end": 0.8
+      },
+      "model": "obsession-illustrious-xl-v-pred-v1-1"
+    }
+  ]
+}
