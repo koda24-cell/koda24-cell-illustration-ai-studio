@@ -16,7 +16,7 @@ const photo=root+'edaeff20b7cb24328af1cc39cd557ebf823d26ab/docs/animation/mage-p
 const fxRoot=root+'426fda147b3d7a45bf10ce2203efc97f993cd83e/docs/animation/mage-vectorcraft-effects/46451109777-1/';
 const $=id=>document.getElementById(id),ctx=$('stage').getContext('2d');
 let actor=null,effect=null,still=null,frame=0,raf=0,epoch=0,start=0,playing=false;
-function image(url){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('画像取得失敗'));im.src=url;});}
+function image(url){return new Promise((resolve,reject)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=()=>reject(Error('画像取得失敗'));im.src=url;});}
 function links(id,entries){const host=$(id);host.replaceChildren();for(const [name,url] of entries){const a=document.createElement('a');a.href=url;a.textContent=name;a.target='_blank';a.rel='noopener';host.append(a,document.createTextNode('　'));}}
 function stop(){playing=false;cancelAnimationFrame(raf);raf=0;}
 function draw(){ctx.clearRect(0,0,338,372);if(!$('only').checked){if(actor){const w=actor.width/8,h=actor.height/6;ctx.drawImage(actor,(frame%8)*w,Math.floor(frame/8)*h,w,h,0,0,338,372);}else if(still)ctx.drawImage(still,20,20,298,332);}
