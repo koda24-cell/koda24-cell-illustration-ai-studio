@@ -67,3 +67,9 @@ def test_quality_character_no_unrequested_repair():
         recipes.expand({"type": "quality_character", "repairs": [{"prompt": "face"}]})
     with pytest.raises(StudioError):
         recipes.expand({"type": "quality_character", "controlnet": {"id": "cn"}})
+
+
+def test_guarded_repairs_chain():
+    st = recipes.expand({"type":"quality_character","guard_repairs":True,"repairs":[{"mask":{"rect":[.2,.2,.3,.3]},"prompt":"repair"}],"polish":True,"transparent":True})
+    assert [x["op"] for x in st]==["txt2img","inpaint","quality_select","img2img","quality_select","remove_bg"]
+    assert st[3]["init"]=="stage:gate_repair_0" and st[-1]["init"]=="stage:gate_polish"

@@ -162,7 +162,7 @@ class Session:
         """非公開（public_ok=false 且つ派生物公開不可）の入力を返す。サイト掲載判定に使う。"""
         out = []
         p = jobspec.stage_params(self.job, stage)
-        refs = [stage.get("init"), stage.get("background"), (p.get("controlnet") or {}).get("image"),
+        refs = [stage.get("init"), stage.get("candidate"), stage.get("background"), (p.get("controlnet") or {}).get("image"),
                 (p.get("ip_adapter") or {}).get("image")]
         if isinstance(stage.get("mask"), str):
             refs.append(stage["mask"])
@@ -416,7 +416,18 @@ class Session:
         op = stage["op"]
         t0 = self.clock()
         src = self.resolve_image(stage["init"], "init") if stage.get("init") else None
-        if op == "pose_reference":
+        gate = None
+        if op == "quality_select":
+            from .quality_gate import select_repair
+            candidate = self.resolve_image(stage["candidate"], "init")
+            mask = stage.get("mask")
+            if isinstance(mask, dict):
+                # Exact protected region: use unfeathered boundary at the final merge.
+                mask = imageops.rect_mask(src.size, mask["rect"], 0)
+            elif isinstance(mask, str):
+                mask = self.resolve_image(mask, "mask").convert("L").resize(src.size, Image.Resampling.NEAREST)
+            out, gate = select_repair(src, candidate, mask, self._refs)
+        elif op == "pose_reference":
             from .pose_reference import render_pose
             p = jobspec.stage_params(self.job, stage)
             out, meta = render_pose(stage.get("pose"), stage.get("camera"),
@@ -444,7 +455,7 @@ class Session:
         dump_json((self.dir / rel).with_suffix(".json"),
                   {"run_id": self.run_id, "stage": stage["name"], "op": op, "params": {k: v for k, v in stage.items()},
                    "seconds": round(self.clock() - t0, 2), "evaluation": evaluation, "created_at": now_iso(),
-                   "backend": "model-free"})
+                   "backend": "model-free", "quality_gate": gate})
         ss.update(status="done", stop_reason="single_pass", name=stage["name"],
                   best={"image": rel, "score": evaluation["overall"], "round": 0},
                   rounds=[{"round": 0, "candidates": [{"image": rel, "score": evaluation["overall"]}], "best": rel}])

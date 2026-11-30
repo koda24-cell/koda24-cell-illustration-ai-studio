@@ -62,7 +62,7 @@ def normalize(job: dict[str, Any]) -> dict[str, Any]:
 
 
 def stage_params(job: dict[str, Any], stage: dict[str, Any]) -> dict[str, Any]:
-    keys_skip = {"name", "op", "init", "mask", "background", "consistency_base", "scale", "outpaint", "limits"}
+    keys_skip = {"name", "op", "init", "mask", "background", "candidate", "consistency_base", "scale", "outpaint", "limits"}
     p = copy.deepcopy(job["defaults"])
     for k, v in stage.items():
         if k not in keys_skip:
@@ -143,7 +143,7 @@ def validate_against_allowlist(job: dict[str, Any], al: Allowlist) -> dict[str, 
                 chk_image(p["ip_adapter"].get("image"), "reference", derivative=True)
         if s["op"] == "upscale_model":
             chk_model(s.get("upscaler", ""), {"upscaler"})
-        for key, role in (("init", "init"), ("background", "background"), ("consistency_base", "init")):
+        for key, role in (("init", "init"), ("candidate", "init"), ("background", "background"), ("consistency_base", "init")):
             if s.get(key):
                 chk_image(s[key], role)
         if isinstance(s.get("mask"), str):

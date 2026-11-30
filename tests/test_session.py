@@ -148,3 +148,11 @@ def test_stage_level_limits(tmp_path):
     st = Session(j, Allowlist.load(), runs_dir=tmp_path, run_id="r").run()
     assert len(st["stages"]["a"]["rounds"]) == 1 and len(st["stages"]["a"]["rounds"][0]["candidates"]) == 1
     assert len(st["stages"]["b"]["rounds"]) == 3
+
+
+def test_quality_gate_stage(tmp_path):
+    j=job(limits={"max_rounds":1,"candidates_per_round":1},stages=[{"name":"a","op":"txt2img","prompt":"a"},{"name":"b","op":"txt2img","prompt":"b"},{"name":"gate","op":"quality_select","init":"stage:a","candidate":"stage:b","mask":{"rect":[.2,.2,.4,.4]}}])
+    st=Session(j,Allowlist.load(),runs_dir=tmp_path,run_id="r").run()
+    assert st["status"]=="completed"
+    meta=load_json(tmp_path/"r/stages/gate/r00_c0.json")
+    assert meta["quality_gate"]["decision"] in ("keep_original","keep_candidate")

@@ -50,3 +50,6 @@ evaluation:
     checks: [anatomy, pose, character, composition, finish]
     min_logit_margin: 1.0
 ```
+
+## 第4段階: 修正結果の保護と比較
+任意の `recipe.guard_repairs: true` で Inpaint と img2img の後に quality_select を挿入。部分修正は指定マスク外の画素を元絵から復元し、同一の統計指標で悪化があれば元絵に戻す。同点は採用候補として残す（意味的な改善は保証しない）。生成候補は消さず、評価と判断理由をサイトに表示。Hiresはサイズが異なるため対象外。視覚AIの結果から修正領域を自動推定する機能は未実装。CI・実画像検証待ち。

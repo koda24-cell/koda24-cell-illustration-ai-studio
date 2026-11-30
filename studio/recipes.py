@@ -12,7 +12,7 @@ from typing import Any
 from .util import StudioError
 
 GENERATIVE_OPS = {"txt2img", "img2img", "inpaint", "outpaint", "hires_upscale"}
-MODEL_FREE_OPS = {"remove_bg", "replace_bg", "upscale", "upscale_model", "lineart_extract", "control_from", "pose_reference"}
+MODEL_FREE_OPS = {"remove_bg", "replace_bg", "upscale", "upscale_model", "lineart_extract", "control_from", "pose_reference", "quality_select"}
 ALL_OPS = GENERATIVE_OPS | MODEL_FREE_OPS
 
 
@@ -62,6 +62,7 @@ def expand(recipe: dict[str, Any]) -> list[dict[str, Any]]:
                     raise StudioError("BAD_INPUT", f"{key} requires {ref_key}")
                 initial[key] = {**r[key], "image": r[ref_key]}
         b = base_stage("", **initial)
+        guarded = r.get("guard_repairs", False)
         for i, repair in enumerate(r.get("repairs") or []):
             if not repair.get("mask") or not repair.get("prompt"):
                 raise StudioError("BAD_INPUT", "quality_character repair requires explicit mask and prompt")
@@ -70,12 +71,22 @@ def expand(recipe: dict[str, Any]) -> list[dict[str, Any]]:
                        "consistency_base": b, "mask": repair["mask"],
                        "denoise": repair.get("denoise", 0.45),
                        "prompt": _p(prompt, repair["prompt"])})
-            b = f"stage:{name}"
+            if guarded:
+                st.append({"name": f"gate_{name}", "op": "quality_select", "init": b,
+                           "candidate": f"stage:{name}", "mask": repair["mask"]})
+                b = f"stage:gate_{name}"
+            else:
+                b = f"stage:{name}"
         if r.get("polish", False):
             st.append({"name": "polish", "op": "img2img", "init": b,
                        "consistency_base": b, "denoise": r.get("polish_denoise", 0.25),
                        "prompt": _p(prompt, "refined details, clean lineart")})
-            b = "stage:polish"
+            if guarded:
+                st.append({"name": "gate_polish", "op": "quality_select", "init": b,
+                           "candidate": "stage:polish"})
+                b = "stage:gate_polish"
+            else:
+                b = "stage:polish"
         if r.get("hires_scale"):
             st.append({"name": "hires", "op": "hires_upscale", "init": b,
                        "scale": r["hires_scale"], "denoise": r.get("hires_denoise", 0.25),

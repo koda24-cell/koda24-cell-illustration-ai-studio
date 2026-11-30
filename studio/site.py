@@ -38,7 +38,8 @@ def collect(runs_dir: Path, al: Allowlist) -> dict[str, Any]:
                     meta = load_json((rd / c["image"]).with_suffix(".json"), {})
                     cands.append({"image": c["image"] if publishable else None, "score": c.get("score"),
                                   "params": meta.get("params"), "seconds": meta.get("seconds"),
-                                  "evaluation": meta.get("evaluation"), "created_at": meta.get("created_at")})
+                                  "evaluation": meta.get("evaluation"), "vision_review": meta.get("vision_review"),
+                                  "quality_gate": meta.get("quality_gate"), "created_at": meta.get("created_at")})
                 rounds.append({"round": rr.get("round"), "best": rr.get("best"), "best_score": rr.get("best_score"),
                                "changes": rr.get("next_changes", []), "vs_first": rr.get("vs_first"),
                                "candidates": cands})
@@ -184,7 +185,7 @@ ${s.private_note?`<p class="mute">${esc(s.private_note)}</p>`:''}
 <tr><th>シード</th><td>${esc(p.seed)}</td></tr><tr><th>設定</th><td>${esc(['steps','cfg','scheduler','width','height','denoise'].map(k=>k+'='+p[k]).join(' '))}</td></tr>
 <tr><th>生成時間</th><td>${best.seconds??'—'} 秒</td></tr></table>
 ${btn('設定をコピー',JSON.stringify(p,null,1))}
-<details><summary>評価結果</summary>${evalTable(best.evaluation)}</details></div></div>
+<details><summary>評価結果</summary>${evalTable(best.evaluation)}${best.vision_review?`<h4>視覚AI参考評価</h4><pre>${esc(JSON.stringify(best.vision_review,null,2))}</pre>`:``}${best.quality_gate?`<h4>修正比較</h4><p>${esc(best.quality_gate.decision)} · ${esc(best.quality_gate.reason)}</p><pre>${esc(JSON.stringify(best.quality_gate.comparison||{},null,2))}</pre>`:``}</details></div></div>
 ${s.comparison?`<h4>改善前後</h4><div class="cmp"><img src="${img(r.run_id,s.comparison)}" alt="比較"></div>`:''}
 <details><summary>制作履歴（${s.rounds.length} ラウンド）</summary>`+s.rounds.map(rr=>`<h4>ラウンド ${rr.round} — ベスト ${rr.best_score??'—'}
 ${rr.vs_first&&rr.vs_first.overall_delta!=null?`<small>（初回比 ${rr.vs_first.overall_delta>=0?'+':''}${rr.vs_first.overall_delta}）</small>`:''}</h4>
