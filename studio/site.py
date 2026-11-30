@@ -108,6 +108,7 @@ def build(runs_dir: Path, out: Path, al: Allowlist) -> dict[str, Any]:
             r["site_path"] = f"refs/{dst.name}"
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     write_shop_preview(data, runs_dir, out)
+    shutil.copy2(REPO_ROOT / "docs" / "mage-review.html", out / "mage-review.html")
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     (out / "index.html").write_text(PAGE.replace("__DATA__", blob), encoding="utf-8")
     (out / ".nojekyll").write_text("")
@@ -140,7 +141,7 @@ details summary{cursor:pointer;color:var(--acc)}.empty{padding:40px;color:var(--
 @media(max-width:800px){main{grid-template-columns:1fr}nav{max-height:240px}.best{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>Illustration AI Studio — 制作確認</h1><small id="gen"></small>
-<small>自動評価は制作途中の参考値です。採用はユーザーが判断します。</small><a href="./shop.html" style="color:#9bd6ff">ショップ仮割当一覧</a></header>
+<small>自動評価は制作途中の参考値です。採用はユーザーが判断します。</small><a href="./shop.html" style="color:#9bd6ff">ショップ仮割当一覧</a><a href="./mage-review.html" style="color:#9bd6ff">魔術師2Dアニメーション確認</a></header>
 <main><nav><input id="q" placeholder="検索（ジョブ・プロンプト・モデル）"><div id="list"></div></nav><section id="view"></section></main>
 <script>
 const D=__DATA__;
