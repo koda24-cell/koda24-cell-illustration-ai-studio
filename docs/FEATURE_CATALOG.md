@@ -94,3 +94,7 @@
 - 🟡 ArtCraftの途中PNGとレイヤー・パス情報による色・位置の反復改善、保護領域を守るロールバック、形式別の再読み込み、公開Studioランの受け渡し。検証結果は [VERIFICATION.md](VERIFICATION.md)。
 
 - 参考画像の指定範囲から目標色を作成し、途中画像との色差とSSIMを記録。VectorCraftは対象パスの線幅修正を含めて評価と再出力を実行。
+
+## 品質優先キャラクター制作（追加・CI/実画像未検証）
+- `quality_character`: 生成 → 指定マスクの Inpaint → 任意 img2img → 任意 Hires → 任意透過。各段階を保持。ControlNet/IP-Adapter は許可済みモデルと参照を明示した場合のみ使用。
+- 自動人体判定・マスク推定・意味的評価・PhotoCraftとの全工程統合は未実装。詳細は [QUALITY_PIPELINE.md](QUALITY_PIPELINE.md)。

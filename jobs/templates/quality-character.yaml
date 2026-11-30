@@ -1,0 +1,34 @@
+# Template only: not an active queue job. Replace prompt and unique job_id before use.
+job_id: tpl-quality-character
+title: 品質優先キャラクター制作
+backend: diffusers
+time_budget_minutes: 240
+publish: false
+limits: {max_rounds: 2, candidates_per_round: 1, patience: 2, target_score: 1.5, max_error_retries: 3}
+defaults:
+  model: obsession-illustrious-xl-v-pred-v1-1
+  pipeline_config: sdxl-base-1-0-config
+  prediction_type: v_prediction
+  zero_terminal_snr: true
+  guidance_rescale: 0.7
+  dtype: float32
+  scheduler: euler
+  attention_slicing: false
+  channels_last: true
+  width: 832
+  height: 1216
+  steps: 24
+  cfg: 4.5
+  seed: 20261500
+  negative_prompt: "nsfw, worst quality, low quality, bad anatomy, bad hands, extra limbs, watermark, signature"
+evaluation:
+  metrics: [composition, artifacts, consistency, lineart, shading]
+improve: {enabled: true, tune: [cfg, steps, denoise, prompt]}
+recipe:
+  type: quality_character
+  prompt: "fully clothed adult fantasy character, replace with approved design and pose"
+  repairs: [] # Explicit masks and repair prompts only, after visual inspection
+  polish: false
+  polish_denoise: 0.25
+  # hires_scale: 1.25  # real-image CPU verification pending
+  transparent: false

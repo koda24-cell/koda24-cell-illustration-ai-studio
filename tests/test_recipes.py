@@ -41,3 +41,29 @@ def test_templates_are_structurally_valid():
     assert len(files) >= 10
     for f in files:
         jobspec.load_job(f)
+
+
+def test_quality_character_preserves_order_and_explicit_mask():
+    r = {"type": "quality_character", "prompt": "fully clothed character",
+         "controlnet": {"id": "cn"}, "control_image": "images:pose",
+         "ip_adapter": {"id": "ip", "image_encoder": "enc"},
+         "character_ref": "images:face",
+         "repairs": [{"mask": {"rect": [0.2, 0.1, 0.3, 0.2]}, "prompt": "clear face"}],
+         "polish": True, "hires_scale": 1.25, "transparent": True}
+    st = recipes.expand(r)
+    assert [s["op"] for s in st] == ["txt2img", "inpaint", "img2img", "hires_upscale", "remove_bg"]
+    assert st[0]["controlnet"]["image"] == "images:pose"
+    assert st[0]["ip_adapter"]["image"] == "images:face"
+    assert st[1]["init"] == "stage:base"
+    assert st[2]["init"] == "stage:repair_0"
+    assert st[-1]["init"] == "stage:hires"
+    jobspec.normalize({"job_id": "quality-test", "recipe": r})
+
+
+def test_quality_character_no_unrequested_repair():
+    st = recipes.expand({"type": "quality_character", "prompt": "character"})
+    assert len(st) == 1 and st[0]["op"] == "txt2img"
+    with pytest.raises(StudioError):
+        recipes.expand({"type": "quality_character", "repairs": [{"prompt": "face"}]})
+    with pytest.raises(StudioError):
+        recipes.expand({"type": "quality_character", "controlnet": {"id": "cn"}})

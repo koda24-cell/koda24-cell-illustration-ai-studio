@@ -69,3 +69,6 @@ URL や任意のファイルパスは指定できません。
 python -m studio rerun runs/<run_id>/stages/<stage>/r02_c1.json --job-id reuse-1 --out jobs/reuse-1.yaml
 ```
 サイトの「設定をコピー」「ジョブをコピー」でも取得できます。
+
+## 品質優先テンプレート
+`jobs/templates/quality-character.yaml` は自動改善付きの候補生成と任意の修正工程を組み合わせる雛形。キューには置いていない。修正マスクは実画像を確認して指定し、不要な修正や Hires は有効化しない。詳細は [QUALITY_PIPELINE.md](QUALITY_PIPELINE.md)。
