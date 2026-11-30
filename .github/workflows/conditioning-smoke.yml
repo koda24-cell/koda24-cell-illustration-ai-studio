@@ -2,7 +2,7 @@ name: Conditioning CPU verification
 on:
   push:
     branches: [gpt/conditioning-production-profiles-20261130]
-    paths: [scripts/conditioning_smoke.py]
+    paths: [scripts/conditioning_smoke.py, .github/workflows/conditioning-smoke.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -62,8 +62,8 @@ jobs:
         run: |
           find .cache/studio/models -name .verified -delete 2>/dev/null || true
           if ! bash scripts/in_image.sh python -m studio models-verify --only $MODELS; then
-            bash scripts/in_image.sh bash scripts/clamav_update.sh
-            bash scripts/in_image.sh python -m studio models-fetch --only $MODELS --report fetch_report.json
+            # The container is ephemeral: keep the fresh database and scan in the same invocation.
+            bash scripts/in_image.sh bash -c "bash scripts/clamav_update.sh && python -m studio models-fetch --only $MODELS --report fetch_report.json"
           fi
           bash scripts/in_image.sh python -m studio models-verify --only $MODELS
       - name: CPU inference (synthetic fixture, no saved illustration)

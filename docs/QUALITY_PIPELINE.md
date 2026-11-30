@@ -62,3 +62,6 @@ OpenPose xinsir (Apache-2.0)、Diffusers Depth/Canny small (OpenRAIL++、用途�
 
 ## 実検査とCPUスモークテスト
 取得run 46367475583はDepth/Canny/IP-Adapter本体の安全検査成功、OpenPoseおよびViT-H重みは ClamAV MaxFileSize（ウイルス判定とは区別、未合格）で失敗。SHA256は一致したが使用禁止を維持。閾値を1GiBに下げ全分割片を検査し再試験する。専用Actionsは5モードをmax-parallel 2で、許可済みモデルだけ取得・検査後、256px/2stepのCPU推論と出力の数値検査を行う。素材として生成/保存せず、レポートのみ一時保存。実用解像度、美術品質、複合IP+ControlNetは別検証。無料キャッシュを圧迫するため検査ジョブはキャッシュを書き込まない。
+
+## CPU検証の復旧
+run 46369092650の5件はClamAV更新後のDocker再起動で古い定義に戻り停止。更新と取得検査を同じコンテナに統合。定義の鮮度制限・全分割検査・SHA256照合は維持。再試験は同じ5モード、最大2並列。

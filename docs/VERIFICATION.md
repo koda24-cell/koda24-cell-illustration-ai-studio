@@ -115,3 +115,5 @@ C の設定: `attention_slicing: false`（PyTorch SDPA）＋ `channels_last: tru
 
 ## 品質保護・制御モデル登録（2026-11-30）
 - [品質保護CI 46366026772](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46366026772)、[登録下書き46366953348](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46366953348)、[登録CI 46367277586](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46367277586)、[main CI 46367475533](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46367475533) は成功。モデル本体取得・ClamAV・実推論は別途確認。
+
+- CPU検証 [46369092650](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46369092650): 全5件が安全ゲートで停止（定義更新が別コンテナで消失）。推論には未到達。ワークフロー修正後に再検証する。
