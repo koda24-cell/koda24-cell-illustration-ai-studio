@@ -1,0 +1,83 @@
+{
+  "run_id": "reaper-conditioned-03-depth-20261201-20261130-153336",
+  "stage": "guide",
+  "op": "pose_reference",
+  "params": {
+    "name": "guide",
+    "op": "pose_reference",
+    "guide_type": "depth",
+    "pose": {
+      "preset": "guard",
+      "joints": {
+        "r_elbow": [
+          -0.34,
+          -0.1,
+          1.19
+        ],
+        "r_wrist": [
+          -0.2,
+          -0.34,
+          1.35
+        ],
+        "l_elbow": [
+          0.33,
+          0.03,
+          1.17
+        ],
+        "l_wrist": [
+          0.49,
+          -0.12,
+          1.03
+        ]
+      }
+    },
+    "camera": {
+      "azimuth": 48,
+      "elevation": -25,
+      "projection": "perspective",
+      "distance": 2.35,
+      "focal_mm": 38,
+      "target": [
+        0,
+        0,
+        1.15
+      ]
+    },
+    "width": 768,
+    "height": 1088
+  },
+  "seconds": 1.24,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.48,0.54)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.4816,
+          "cy": 0.5423
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.022,
+          "clipped_white": 0.0,
+          "clipped_black": 0.0
+        }
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-11-30T15:33:37+00:00",
+  "backend": "model-free",
+  "quality_gate": null
+}
