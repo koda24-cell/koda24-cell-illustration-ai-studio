@@ -37,6 +37,11 @@ jobs:
         run: python -m studio selftest --runs-dir ci-runs --run-id selftest-ci
       - name: Build review site from selftest
         run: python -m studio site --runs-dir ci-runs --out _site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Mage review real-browser smoke (mobile viewport)
+        run: node scripts/mage_review_browser_test.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: selftest-run-and-site
