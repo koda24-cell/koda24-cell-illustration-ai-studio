@@ -39,6 +39,9 @@ jobs:
     if: needs.detect.outputs.jobs != '[]' && needs.detect.outputs.jobs != ''
     strategy:
       fail-fast: false
+      # Limit each shop batch to five workers. Multiple simultaneous workflow
+      # runs can still exceed five in aggregate; coordinate batches separately.
+      max-parallel: 5
       matrix:
         job: ${{ fromJSON(needs.detect.outputs.jobs) }}
     uses: ./.github/workflows/studio-run.yml
