@@ -113,6 +113,15 @@
         "score": 1.0,
         "round": 0
       }
+    },
+    "illustration": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "illustration",
+      "base_seed": 20261602,
+      "sec_per_candidate": 4928.396248579025,
+      "n_done": 1
     }
   },
   "errors_recovered": 0,
@@ -125,5 +134,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 0.01
+  "elapsed_total_min": 83.41
 }
