@@ -1,0 +1,30 @@
+name: Standard runner allocation probe
+# Diagnostic only; never starts production, downloads models or uses secrets.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "gpt/runner-queue-diagnostics-*"
+    paths:
+      - ".github/workflows/runner-queue-probe.yml"
+permissions:
+  contents: read
+jobs:
+  latest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Report allocation
+        run: |
+          printf 'runner=%s\n' "$RUNNER_OS"
+          date -u
+          echo "Standard ubuntu-latest allocated." >> "$GITHUB_STEP_SUMMARY"
+  ubuntu22:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 2
+    steps:
+      - name: Report allocation
+        run: |
+          printf 'runner=%s\n' "$RUNNER_OS"
+          date -u
+          echo "Standard ubuntu-22.04 allocated." >> "$GITHUB_STEP_SUMMARY"
