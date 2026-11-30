@@ -1,0 +1,260 @@
+{
+  "version": "vectorcraft-cli 0.24.1",
+  "mcp": {
+    "capabilities": {
+      "completions": {},
+      "logging": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {},
+      "tools": {}
+    },
+    "instructions": "VectorCraft is a professional vector illustration app. Coordinates are points in document space (y down, origin at the first artboard's top-left; a new document is 612×792). Draw with draw_shape / draw_path, change colours with set_paint, look with render_preview and doc_inspect. Every menu action is a command: find it with command_list and run it with command_run (or command_batch for several). New objects become the selection, and most commands act on the selection (or on explicit `ids`). prompts/list has ready-made workflows, completion/complete finishes a command id, a format, an effect or a swatch name, and vectorcraft://object/{id}, vectorcraft://command/{id}, vectorcraft://effect/{id} and vectorcraft://swatch/{name} read one thing at a time instead of the whole document. Backend: headless.",
+    "protocolVersion": "2025-06-18",
+    "serverInfo": {
+      "name": "vectorcraft",
+      "title": "VectorCraft",
+      "version": "0.24.1"
+    }
+  },
+  "seconds": 26.53,
+  "quality": {
+    "goal": {
+      "sample": [
+        45,
+        46,
+        52,
+        53
+      ],
+      "position": [
+        23,
+        31
+      ],
+      "object": "Accent",
+      "protected": [
+        [
+          0,
+          0,
+          8,
+          8
+        ]
+      ],
+      "reference": {
+        "sample": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "swatch_fixture": "#42cad8"
+      },
+      "stroke": {
+        "width": 3,
+        "color": "#102030"
+      },
+      "intent": "Use the swatch as the accent fill, move the accent, and add the specified outline width.",
+      "vision_review": true
+    },
+    "history": [
+      {
+        "issue": "color",
+        "before": {
+          "color": 155.66666666666666,
+          "position": 3.875,
+          "stroke": 3.0
+        },
+        "after": {
+          "color": 0.0,
+          "position": 3.875,
+          "stroke": 3.0
+        },
+        "protected": true,
+        "tool": "set_paint",
+        "arguments": {
+          "ids": [
+            5
+          ],
+          "fill": "#42cad8"
+        },
+        "preview": "preview-01.png",
+        "accepted": true,
+        "vision_priority": {
+          "index": 0,
+          "logits": {
+            "A": 23.39897918701172,
+            "B": 22.679485321044922,
+            "C": 22.81326675415039
+          },
+          "model": "smolvlm2-500m-artcraft",
+          "seconds": 3.72,
+          "options": [
+            "color",
+            "position",
+            "stroke"
+          ]
+        },
+        "vision_comparison": {
+          "index": 1,
+          "logits": {
+            "A": 22.74121856689453,
+            "B": 23.222076416015625
+          },
+          "model": "smolvlm2-500m-artcraft",
+          "seconds": 5.17
+        },
+        "reference_ssim": {
+          "before": 0.975,
+          "after": 1.0
+        }
+      },
+      {
+        "issue": "position",
+        "before": {
+          "color": 0.0,
+          "position": 3.875,
+          "stroke": 3.0
+        },
+        "after": {
+          "color": 0.0,
+          "position": 0.0,
+          "stroke": 3.0
+        },
+        "protected": true,
+        "tool": "run_command",
+        "arguments": {
+          "command": "object.move",
+          "params": {
+            "ids": [
+              5
+            ],
+            "dx": 5.0,
+            "dy": 2.75
+          }
+        },
+        "preview": "preview-02.png",
+        "accepted": true,
+        "vision_priority": {
+          "index": 0,
+          "logits": {
+            "A": 25.049232482910156,
+            "B": 24.41991424560547
+          },
+          "model": "smolvlm2-500m-artcraft",
+          "seconds": 3.61,
+          "options": [
+            "position",
+            "stroke"
+          ]
+        },
+        "vision_comparison": {
+          "index": 1,
+          "logits": {
+            "A": 22.717697143554688,
+            "B": 23.23040199279785
+          },
+          "model": "smolvlm2-500m-artcraft",
+          "seconds": 5.11
+        },
+        "reference_ssim": {
+          "before": 1.0,
+          "after": 1.0
+        }
+      },
+      {
+        "issue": "stroke",
+        "before": {
+          "color": 0.0,
+          "position": 0.0,
+          "stroke": 3.0
+        },
+        "after": {
+          "color": 0.0,
+          "position": 0.0,
+          "stroke": 0.0
+        },
+        "protected": true,
+        "tool": "set_paint",
+        "arguments": {
+          "ids": [
+            5
+          ],
+          "stroke": "#102030",
+          "strokeWidth": 3
+        },
+        "preview": "preview-03.png",
+        "accepted": true,
+        "vision_comparison": {
+          "index": 1,
+          "logits": {
+            "A": 22.57290267944336,
+            "B": 23.105636596679688
+          },
+          "model": "smolvlm2-500m-artcraft",
+          "seconds": 5.07
+        },
+        "reference_ssim": {
+          "before": 1.0,
+          "after": 1.0
+        }
+      }
+    ],
+    "best_preview": "preview-03.png",
+    "best_native": "checkpoint-03.vectorcraft",
+    "derived_target_rgb": [
+      66.0,
+      202.0,
+      216.0
+    ],
+    "reference_preview": "reference.png",
+    "vision_model_load_seconds": 0.4,
+    "stop": "target_met"
+  },
+  "engine": "vectorcraft",
+  "outputs": {
+    "after.svg": {
+      "sha256": "f0dbe627adde8613eb5adda486830fe3f074bc29d2906bc1168cd4082f161187",
+      "bytes": 938
+    },
+    "after.png": {
+      "sha256": "3ccfb077db8da9ba11deb44aefcfec5c805ac7b90156cf6337cc65aae77c69f1",
+      "bytes": 3037,
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA"
+    },
+    "reopened.png": {
+      "sha256": "3ccfb077db8da9ba11deb44aefcfec5c805ac7b90156cf6337cc65aae77c69f1",
+      "bytes": 3037,
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA"
+    },
+    "editable.vectorcraft": {
+      "sha256": "32de212eac4736c00979c610bf5dd14d7895e743e3b47152d43bd4f7ace900ac",
+      "bytes": 33618
+    },
+    "format.pdf": {
+      "sha256": "0708d68a8747d67be410d88142609c5dd0cf8537ff0f1bfcc7ece37b70935c83",
+      "bytes": 5059
+    },
+    "format-pdf.png": {
+      "sha256": "79283bcb03f88034f138960d3468a370e4bf52916b0d2378f7c8b0d864a83ef7",
+      "bytes": 3039,
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA"
+    }
+  },
+  "source": null,
+  "native_roundtrip": true,
+  "actions_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46354243942",
+  "approval": "pending",
+  "editable": "editable.vectorcraft"
+}
