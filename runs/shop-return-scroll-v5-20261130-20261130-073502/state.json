@@ -1,0 +1,89 @@
+{
+  "run_id": "shop-return-scroll-v5-20261130-20261130-073502",
+  "job": {
+    "job_id": "shop-return-scroll-v5-20261130",
+    "title": "帰還の書 店頭商品イラスト 5/5",
+    "backend": "diffusers",
+    "time_budget_minutes": 85.0,
+    "publish": true,
+    "assign_to": {
+      "project": "kotama-no-bouken",
+      "targets": [
+        "shop:item:return-scroll"
+      ]
+    },
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 3
+    },
+    "defaults": {
+      "width": 640,
+      "height": 640,
+      "steps": 22,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, cropped, out of frame, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, person, human, character, hands holding object, mannequin, scenery, background objects, multiple unrelated items, frame, border, UI, lettering, cast shadow",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 202611304
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "item",
+        "op": "txt2img",
+        "seed": 202611304,
+        "prompt": "masterpiece, best quality, newest, general, high quality hand-painted JRPG inventory item illustration, single isolated shop product, rolled parchment teleportation scroll, faded ink compass sigil, wax seal and sage ribbon, refined fantasy craftsmanship, distinctive construction and ornament, balanced premium silhouette, soft painted shading, crisp controlled edges, refined anime fantasy item concept art, muted natural colors with selective highlights, readable at small size, centered entire object visible with generous margins, pure white background, no floor, no cast shadow, no text, no UI, no people",
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      },
+      {
+        "name": "cutout",
+        "op": "remove_bg",
+        "init": "stage:item"
+      }
+    ]
+  },
+  "created_at": "2026-11-30T07:35:02+00:00",
+  "status": "running",
+  "stages": {
+    "item": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "item",
+      "base_seed": 202611304,
+      "sec_per_candidate": 630.3958101272583,
+      "n_done": 1
+    }
+  },
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-11-30T07:35:02+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46336126480",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 11.07
+}
