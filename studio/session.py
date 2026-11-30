@@ -88,6 +88,7 @@ class Session:
         self.t_start = self.clock()
         self._last_ckpt = 0.0
         self._image_cache: dict[str, Image.Image] = {}
+        self._vision_reviewer = None
 
     # ---------- 基本 ----------
     @property
@@ -335,6 +336,20 @@ class Session:
                         "evaluation": evaluation, "created_at": now_iso(),
                         "backend": self.job["backend"]}
                 _save_png(img, self.dir / rel, {"params": used, "op": stage["op"]})
+                spec = self.job["evaluation"].get("vision_review")
+                if spec:
+                    try:
+                        from .character_review import review_candidate
+                        if self._vision_reviewer is None:
+                            from .artcraft_vision import VisionReviewer
+                            from .fetch import materialize_dir
+                            entry = self.al.require_model(spec["model"], {"evaluator"})
+                            self._vision_reviewer = VisionReviewer(materialize_dir(entry))
+                        meta["vision_review"] = review_candidate(self._vision_reviewer, self.dir / rel,
+                                                                  used.get("prompt"), spec)
+                    except Exception as exc:
+                        meta["vision_review"] = {"status": "unavailable", "error_type": type(exc).__name__,
+                                                 "advisory_only": True}
                 dump_json((self.dir / rel).with_suffix(".json"), meta)
                 cands.append({"image": rel, "score": evaluation["overall"], "seconds": secs})
                 n = ss.get("n_done", 0)
@@ -401,7 +416,13 @@ class Session:
         op = stage["op"]
         t0 = self.clock()
         src = self.resolve_image(stage["init"], "init") if stage.get("init") else None
-        if op == "remove_bg":
+        if op == "pose_reference":
+            from .pose_reference import render_pose
+            p = jobspec.stage_params(self.job, stage)
+            out, meta = render_pose(stage.get("pose"), stage.get("camera"),
+                                    int(p["width"]), int(p["height"]))
+            dump_json(self.dir / "stages" / stage["name"] / "pose.json", meta)
+        elif op == "remove_bg":
             out = imageops.remove_bg_floodfill(src, int(stage.get("tolerance", 40)))
         elif op == "replace_bg":
             out = imageops.composite_on_background(src, self.resolve_image(stage["background"], "background"),

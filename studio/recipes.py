@@ -12,7 +12,7 @@ from typing import Any
 from .util import StudioError
 
 GENERATIVE_OPS = {"txt2img", "img2img", "inpaint", "outpaint", "hires_upscale"}
-MODEL_FREE_OPS = {"remove_bg", "replace_bg", "upscale", "upscale_model", "lineart_extract", "control_from"}
+MODEL_FREE_OPS = {"remove_bg", "replace_bg", "upscale", "upscale_model", "lineart_extract", "control_from", "pose_reference"}
 ALL_OPS = GENERATIVE_OPS | MODEL_FREE_OPS
 
 
@@ -41,6 +41,47 @@ def expand(recipe: dict[str, Any]) -> list[dict[str, Any]]:
                        "denoise": r.get("hires_denoise", 0.3), "prompt": _p(prompt, "full body")})
             b = "stage:hires"
         if r.get("transparent", True):
+            st.append({"name": "transparent", "op": "remove_bg", "init": b})
+    elif kind == "quality_character":
+        # Each candidate is an independent job. Optional repairs are explicit,
+        # not guessed from a global image score. Keep every intermediate stage.
+        initial = {}
+        if r.get("pose_reference"):
+            if base_ref:
+                raise StudioError("BAD_INPUT", "pose_reference requires a new base generation")
+            if not r.get("controlnet") or r.get("control_image"):
+                raise StudioError("BAD_INPUT", "pose_reference requires explicit ControlNet and no competing control_image")
+            ref = r["pose_reference"]
+            st.append({"name": "pose_guide", "op": "pose_reference",
+                       "pose": ref.get("pose", {}), "camera": ref.get("camera", {}),
+                       **{k: ref[k] for k in ("width", "height") if k in ref}})
+            r["control_image"] = "stage:pose_guide"
+        for key, ref_key in (("controlnet", "control_image"), ("ip_adapter", "character_ref")):
+            if r.get(key):
+                if not r.get(ref_key):
+                    raise StudioError("BAD_INPUT", f"{key} requires {ref_key}")
+                initial[key] = {**r[key], "image": r[ref_key]}
+        b = base_stage("", **initial)
+        for i, repair in enumerate(r.get("repairs") or []):
+            if not repair.get("mask") or not repair.get("prompt"):
+                raise StudioError("BAD_INPUT", "quality_character repair requires explicit mask and prompt")
+            name = f"repair_{i}"
+            st.append({"name": name, "op": "inpaint", "init": b,
+                       "consistency_base": b, "mask": repair["mask"],
+                       "denoise": repair.get("denoise", 0.45),
+                       "prompt": _p(prompt, repair["prompt"])})
+            b = f"stage:{name}"
+        if r.get("polish", False):
+            st.append({"name": "polish", "op": "img2img", "init": b,
+                       "consistency_base": b, "denoise": r.get("polish_denoise", 0.25),
+                       "prompt": _p(prompt, "refined details, clean lineart")})
+            b = "stage:polish"
+        if r.get("hires_scale"):
+            st.append({"name": "hires", "op": "hires_upscale", "init": b,
+                       "scale": r["hires_scale"], "denoise": r.get("hires_denoise", 0.25),
+                       "prompt": prompt, "consistency_base": b})
+            b = "stage:hires"
+        if r.get("transparent", False):
             st.append({"name": "transparent", "op": "remove_bg", "init": b})
     elif kind == "expression_variants":
         b = base_stage("upper body, portrait, simple background")

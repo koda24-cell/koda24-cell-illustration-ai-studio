@@ -78,21 +78,22 @@ def validate_against_allowlist(job: dict[str, Any], al: Allowlist) -> dict[str, 
     backend = job["backend"]
     names_before: set[str] = set()
 
-    def chk_model(mid: str, kinds: set[str]) -> None:
+    def chk_model(mid: str, kinds: set[str]):
         try:
-            al.require_model(mid, kinds)
+            entry = al.require_model(mid, kinds)
             used_models.add(mid)
+            return entry
         except NotAllowed as e:
             problems.append(e.message)
 
-    def chk_image(ref: Any, role: str) -> None:
+    def chk_image(ref: Any, role: str, derivative: bool = False) -> None:
         if isinstance(ref, dict):
             return
         ref = str(ref)
         if ref.startswith("images:"):
             try:
                 e = al.require_image(ref.split(":", 1)[1], role)
-                if role != "reference" and not (e.public_ok or e.derivatives_public_ok):
+                if (role != "reference" or derivative) and not (e.public_ok or e.derivatives_public_ok):
                     private_sources.add(e.id)
             except NotAllowed as e:
                 problems.append(e.message)
@@ -124,13 +125,22 @@ def validate_against_allowlist(job: dict[str, Any], al: Allowlist) -> dict[str, 
             for e in p.get("embeddings") or []:
                 chk_model(e, {"embedding"})
             if p.get("controlnet"):
-                chk_model(p["controlnet"]["id"], {"controlnet"})
+                cn = chk_model(p["controlnet"]["id"], {"controlnet"})
+                if cn and len(cn.files) == 1:
+                    config = cn.raw.get("config_entry")
+                    if not config:
+                        problems.append(f"ControlNet {cn.id}: config_entry required")
+                    else:
+                        chk_model(config, {"pipeline_config"})
                 chk_image(p["controlnet"].get("image"), "control")
             if p.get("ip_adapter"):
-                chk_model(p["ip_adapter"]["id"], {"ip_adapter"})
-                if p["ip_adapter"].get("image_encoder"):
-                    chk_model(p["ip_adapter"]["image_encoder"], {"image_encoder"})
-                chk_image(p["ip_adapter"].get("image"), "reference")
+                ip = chk_model(p["ip_adapter"]["id"], {"ip_adapter"})
+                encoder = p["ip_adapter"].get("image_encoder") or (ip.raw.get("image_encoder") if ip else None)
+                if encoder:
+                    chk_model(encoder, {"image_encoder"})
+                elif ip:
+                    problems.append(f"IP-Adapter {ip.id}: image_encoder required")
+                chk_image(p["ip_adapter"].get("image"), "reference", derivative=True)
         if s["op"] == "upscale_model":
             chk_model(s.get("upscaler", ""), {"upscaler"})
         for key, role in (("init", "init"), ("background", "background"), ("consistency_base", "init")):
@@ -139,6 +149,11 @@ def validate_against_allowlist(job: dict[str, Any], al: Allowlist) -> dict[str, 
         if isinstance(s.get("mask"), str):
             chk_image(s["mask"], "mask")
         names_before.add(s["name"])
+    vision = job["evaluation"].get("vision_review")
+    if vision is not None:
+        from .character_review import validate_review
+        validate_review(vision)
+        chk_model(vision["model"], {"evaluator"})
     for ev in job["evaluation"].get("evaluator_models") or []:
         chk_model(ev, {"evaluator"})
     if problems:

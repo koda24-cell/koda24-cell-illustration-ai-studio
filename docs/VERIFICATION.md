@@ -109,3 +109,6 @@ C の設定: `attention_slicing: false`（PyTorch SDPA）＋ `channels_last: tru
 ## ArtCraft の途中評価と形式試験
 
 [Actions #46037538290](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46037538290) で PhotoCraft の色差が 118.33 から 6.67 へ3回のMCP修正で減少。VectorCraft は塗りと移動を別の反復で選択し、目標色・目標座標に到達。両案の途中PNGと判定ログを保存。PSD/PSB/PDFを出力し、それぞれを開いてPNG出力を確認。
+
+## 品質レシピ・3D骨格のCI（2026-11-30）
+- [CI 46359358256](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46359358256) と [CI 46361370368](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46361370368) は成功。骨格・投影・レシピ構造と既存回帰を確認。実ControlNet、IP-Adapter、キャラクター画像による品質評価は未検証。

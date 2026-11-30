@@ -1,0 +1,52 @@
+# 品質優先イラスト制作・人体参照の統合計画
+
+2026-11-30。追加イラスト生成なし。全機能を毎回強制せず、用途に応じて選ぶ。1枚1ジョブ、無料標準ランナー、既存作品の保全を維持。
+
+## 実装した入口
+`quality_character` レシピとテンプレート。既存 Obsession、統計評価、最大2ラウンドの改善設定を再利用。指定済みマスクだけ部分修正し、必要に応じ全体の低denoise再描画、高解像度再描画、透過へ進む。各ステージの成果物を保持する。品質の自動合格や修正前より改善したことを保証しない。テスト追加済み、CI・実機未確認。
+
+## 人体・ポーズ・画角
+- POSEMANIACS: https://www.posemaniacs.com/terms-of-use 第12条。閲覧・模写用途と自動アクセス・データ取得は別。自動収集、3Dモデル取得、スクリーンショットのAI入力・再配布は許諾確認なしに実施しない。公式CLIP STUDIO連携は別の許可経路。人間の参考閲覧に限定。
+- 自動参照候補: MakeHuman/MPFB の CC0 コア素材・CC0明記のポーズパック（https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md / https://static.makehumancommunity.org/assets/assetpacks/index.html）。ソフトと素材のライセンスを区別し、各素材の権利・版・ハッシュを確認後に明示承認・安全検査。未取得。
+- Blenderで独立した人体リグ、骨格、関節、重心、手の位置、カメラ方位・仰角・焦点距離・投影方法を管理。将来は骨格座標、深度、輪郭を出力し、ControlNetに渡す。三面図では同じリグ・姿勢・正投影・倍率で正面/側面/背面を別ジョブで生成、後で合成。人体参照そのものを完成図に混ぜない。未実装。
+
+## 残る機能と検証
+| 機能 | 状態 | 次の条件 |
+|---|---|---|
+| Inpaint / img2img / 統計改善 | 個別の実機実績あり、統合レシピ追加 | CI、既存画像で目視評価 |
+| Hires | コードあり | CPU時間・メモリ・品質検証 |
+| ControlNet | 接続コードあり | SDXL対応モデル・構成の明示指定、ライセンスとSHA256検証 |
+| IP-Adapter | 接続コードあり | SDXL対応モデルと画像エンコーダの明示指定・検証 |
+| SmolVLM2 | ArtCraft用許可リスト登録済み | 生成工程へ接続、指示一致・人体・顔の評価精度検証 |
+| 自動マスク・人体判定 | 未実装 | 評価の誤判定対策、保護範囲、最大修正回数、悪化時復元 |
+| PhotoCraft | 基本操作と既存成果物受け渡しあり | 本番キャラクター向け仕上げ・比較と保護領域検証 |
+| LoRA/専用アップスケーラ | 接続コードあり | モデル明示指定・検証 |
+
+候補（登録・取得していない）: https://huggingface.co/xinsir/controlnet-openpose-sdxl-1.0 と https://huggingface.co/h94/IP-Adapter 。モデル・エンコーダ等の個別許可が必要。既存の許可リスト・無料枠ガードは変更しない。
+
+## 第1段階: 独自3D骨格・カメラ投影（コード追加、CI待ち）
+外部データを取得せず、18関節の3D座標、neutral/reach/guard、個別関節座標、正投影/透視投影、方位角・仰角・焦点距離・注視点を指定できる `pose_reference` ステージを追加。PNG骨格ガイドと pose.json を保存する。三方向は同じ正投影倍率を維持。OpenPose body-18に合わせた順序の簡易ガイドであり、筋肉、手指、人体衝突、一般的な遮蔽処理、Blenderリグ、ControlNet実推論は未検証/未実装。外部モデルの許可リスト登録は行っていない。
+
+```yaml
+# 単独確認: AIモデルなし。jobs/templates 等に保管し自動起動させない。
+stages:
+  - name: pose_guide
+    op: pose_reference
+    pose: {preset: reach}
+    camera: {azimuth: 35, elevation: -15, projection: perspective, focal_mm: 50}
+    width: 768
+    height: 1024
+```
+品質レシピの pose_reference オプションは、明示したControlNetがある時だけ生成前に同じ骨格ステージを挿入し、stage:pose_guide を入力にする。実モデル未登録時は従来の許可リストで停止する。今回のCIは合成骨格・単体テストのみで、追加イラスト生成なし。
+
+## 第2・3段階（接続と評価の基盤、実モデル未検証）
+ControlNet の単一ファイル用構成と IP-Adapter の画像エンコーダを生成前に許可リスト検査し、取得対象へ含める。非公開のIP-Adapter参照は派生物扱いにする。外部モデル追加なし。
+登録済み SmolVLM2 の任意評価を生成候補メタデータへ追加。モデルは検査済みローカルファイルからのみ読込。人体・ポーズ・キャラ特徴・構図・仕上げの指定項目を三択で評価、低い選択差は uncertain。評価値は候補順位・合否・自動修正へまだ使わない。失敗時は unavailable を記録し生成済み画像は保持。CIでは模擬評価のみ、実CPU推論・精度検証は未実施。
+
+```yaml
+evaluation:
+  vision_review:
+    model: smolvlm2-500m-artcraft
+    checks: [anatomy, pose, character, composition, finish]
+    min_logit_margin: 1.0
+```
