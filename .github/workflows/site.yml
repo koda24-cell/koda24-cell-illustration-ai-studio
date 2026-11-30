@@ -4,8 +4,13 @@ name: site
 on:
   push:
     branches: [main, studio-runs]
+  # The studio-runs branch is data-only. GITHUB_TOKEN pushes there cannot
+  # reliably start workflows, so refresh previews periodically while large
+  # image matrices remain in progress.
+  schedule:
+    - cron: "11,41 * * * *"
   workflow_run:
-    workflows: [produce, ArtCraft CPU]
+    workflows: [produce, ArtCraft CPU, studio-push]
     types: [completed]
   workflow_dispatch:
 
