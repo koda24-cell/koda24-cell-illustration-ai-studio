@@ -137,7 +137,7 @@
       }
     },
     "illustration": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -217,32 +217,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/illustration/r00_c0.png",
-      "next_params": {
-        "width": 768,
-        "height": 1088,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": true,
-        "channels_last": true,
-        "seed": 20261601,
-        "prompt": "dynamic three-quarter low angle, waist-up defensive stance, gripping the scythe diagonally across body, asymmetrical shoulders, intense calm expression, flowing hair, confident combat readiness, 1girl, solo, adult female gothic reaper, delicate pale face, crimson eyes, wispy silver white hair, pointed elf ears, two curved black horns, red white black roses, purple butterfly hairpin, black lace veil, high-neck black lace blouse, fitted black corset, long black lace sleeves, crimson-lined layered gothic gown, waist roses, silver chains, ornate single scythe, fully dressed, detailed fabric and lace, graceful anatomy, sophisticated anime illustration, delicate lineart, controlled soft shading, rich dark crimson and silver color harmony, clean simple muted background, no lettering, best quality",
-        "controlnet": {
-          "id": "controlnet-openpose-sdxl-xinsir",
-          "image": "stage:guide",
-          "scale": 0.68,
-          "start": 0,
-          "end": 0.8
-        }
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -255,5 +230,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 91.47
+  "elapsed_total_min": 91.5
 }
