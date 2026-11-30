@@ -1,0 +1,108 @@
+{
+  "run_id": "reaper-conditioned-05-reference-cast-20261201-20261130-153304",
+  "job_id": "reaper-conditioned-05-reference-cast-20261201",
+  "title": "リーパー 新制御 V4 5/5 鎌を構えた詠唱・絵柄維持",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 41.2
+  },
+  "created_at": "2026-11-30T15:33:04+00:00",
+  "finished_at": "2026-11-30T16:04:03+00:00",
+  "elapsed_min": 31.0,
+  "models": [
+    {
+      "id": "ip-adapter-plus-sdxl-vit-h",
+      "kind": "ip_adapter",
+      "sha256": "3f5062b8400c94b7159665b21ba5c62acdcd7682262743d7f2aefedef00e6581",
+      "name": "h94/IP-Adapter",
+      "url": "https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729"
+    },
+    {
+      "id": "ip-adapter-vit-h-encoder",
+      "kind": "image_encoder",
+      "sha256": "625d37b31afbf2f0792a87846b3654ee23f20568409e35b78a1f795b04e1a7a1",
+      "name": "h94/IP-Adapter",
+      "url": "https://huggingface.co/h94/IP-Adapter/tree/018e402774aeeddd60609b4ecdb7e298259dc729"
+    },
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "illustration": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 0.729,
+        "round": 0,
+        "params": {
+          "width": 768,
+          "height": 1088,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261605,
+          "prompt": "waist-up, slightly high angle, one hand extended sideways gathering a small violet magical glow, other hand holds one ornate scythe, diagonal composition, flowing lace sleeves, poised mysterious expression, controlled atmospheric lighting, 1girl, solo, adult female gothic reaper, delicate pale face, crimson eyes, wispy silver white hair, pointed elf ears, two curved black horns, red white black roses, purple butterfly hairpin, black lace veil, high-neck black lace blouse, fitted black corset, long black lace sleeves, crimson-lined layered gothic gown, waist roses, silver chains, ornate single scythe, fully dressed, detailed fabric and lace, graceful anatomy, sophisticated anime illustration, delicate lineart, controlled soft shading, rich dark crimson and silver color harmony, clean simple muted background, no lettering, best quality",
+          "ip_adapter": {
+            "id": "ip-adapter-plus-sdxl-vit-h",
+            "image_encoder": "ip-adapter-vit-h-encoder",
+            "image": "run:reaper-v3-03-spell-20261130-20261130-011625/reaper-v3-03-spell-20261130",
+            "scale": 0.55
+          }
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46450420057"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 41.2,
+    "generations": 1,
+    "first_generation_seconds": 1801.51,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
