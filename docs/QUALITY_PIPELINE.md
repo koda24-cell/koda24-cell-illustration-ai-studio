@@ -65,3 +65,6 @@ OpenPose xinsir (Apache-2.0)、Diffusers Depth/Canny small (OpenRAIL++、用途�
 
 ## CPU検証の復旧
 run 46369092650の5件はClamAV更新後のDocker再起動で古い定義に戻り停止。更新と取得検査を同じコンテナに統合。定義の鮮度制限・全分割検査・SHA256照合は維持。再試験は同じ5モード、最大2並列。
+
+## 再検証結果と残り2件の復旧
+run 46371598033: 全5追加モデルの安全検査成功。OpenPose / Depth / Canny は256px・2stepのCPU推論成功。IP-AdapterはSlicedAttnProcessorのslice_size引数不足で停止したため、IP-Adapter使用時はSDPA（attention_slicing=false）に切替。複合pose_depthは推論中に停止し、ログと成果物が取得できず原因は未確定。192pxに下げ、終了コードとメモリ情報を記録して再検証。既成功3モードは再実行しない。複合制御は実用検証完了まで試験扱い。

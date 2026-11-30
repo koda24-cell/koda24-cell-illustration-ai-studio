@@ -245,6 +245,10 @@ class DiffusersBackend:
         import torch
         from diffusers import AutoPipelineForImage2Image, AutoPipelineForInpainting
 
+        # IP-Adapter cannot convert SlicedAttnProcessor (requires slice_size).
+        # Use SDPA for this stage, including when the preceding stage used slicing.
+        if params.get("ip_adapter") and params.get("attention_slicing"):
+            params = {**params, "attention_slicing": False}
         base = self._load_base(params)
         self._apply_loras(base, params.get("loras") or [])
         from ..conditioning import controls

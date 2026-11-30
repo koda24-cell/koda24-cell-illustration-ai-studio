@@ -16,12 +16,6 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - mode: pose
-            extra: controlnet-openpose-sdxl-xinsir
-          - mode: depth
-            extra: controlnet-depth-sdxl-small
-          - mode: outline
-            extra: controlnet-canny-sdxl-small
           - mode: reference
             extra: ip-adapter-plus-sdxl-vit-h ip-adapter-vit-h-encoder
           - mode: pose_depth
@@ -67,7 +61,14 @@ jobs:
           fi
           bash scripts/in_image.sh python -m studio models-verify --only $MODELS
       - name: CPU inference (synthetic fixture, no saved illustration)
-        run: bash scripts/in_image.sh python -m scripts.conditioning_smoke "$MODE"
+        run: |
+          set +e
+          bash scripts/in_image.sh python -m scripts.conditioning_smoke "$MODE" 2>&1 | tee conditioning-smoke.log
+          rc=${PIPESTATUS[0]}
+          echo "inference_exit=$rc" >> "$GITHUB_STEP_SUMMARY"
+          free -m >> conditioning-smoke.log
+          sudo dmesg | tail -80 >> conditioning-smoke.log || true
+          exit "$rc"
       - name: Fix output permissions
         if: always()
         run: sudo chown -R "$(id -u):$(id -g)" . || true
@@ -78,5 +79,6 @@ jobs:
           path: |
             fetch_report.json
             conditioning-smoke.json
+            conditioning-smoke.log
             .cache/studio/models/*/scan_manifest.json
           retention-days: 14
