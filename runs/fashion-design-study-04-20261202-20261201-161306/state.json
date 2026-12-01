@@ -1,0 +1,77 @@
+{
+  "run_id": "fashion-design-study-04-20261202-20261201-161306",
+  "job": {
+    "job_id": "fashion-design-study-04-20261202",
+    "title": "衣装デザイン比較 04 ダンス衣装",
+    "backend": "diffusers",
+    "time_budget_minutes": 160.0,
+    "publish": false,
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 3
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "nsfw, nude, nudity, naked, underwear, exposed torso, worst quality, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text, heavy grain",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 20261202
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "adult woman, fully dressed, classical ballroom dress, draped chiffon skirt, jeweled bodice, silver hair, red eyes, elegant anime fashion illustration, full length standing, neutral pose, fine lineart, soft shading, plain light background",
+        "seed": 20261202,
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-01T16:13:06+00:00",
+  "status": "running",
+  "stages": {
+    "illustration": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "illustration",
+      "base_seed": 20261202,
+      "sec_per_candidate": 2443.9335923194885,
+      "n_done": 1
+    }
+  },
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-01T16:13:06+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46687653917",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 41.71
+}
