@@ -1,0 +1,95 @@
+{
+  "run_id": "knight-long-standing-20261201-20261201-043451",
+  "stage": "illustration",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, nudity, low quality, bad anatomy, bad hands, extra fingers, watermark, text, blurry, duplicate limbs, distorted fingers, distorted face, inconsistent eyes, broken perspective, floating objects, excessive saturation, harsh contrast, banding, jpeg artifacts, noisy lines, malformed clothing, disjointed accessories, crowded composition, overly sharp highlights, wrong shadows, distorted feet, deformed joints, repetitive patterns, cropped head, cropped feet, extra sword, bent blade, black armor, oversized gems, chibi, photorealistic, 3d render",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 20261210,
+    "prompt": "front three quarter view, feet planted apart, both hands resting on the pommel of the sword standing vertically in front, blade tip on ground, face fully visible, quiet confident stance, masterpiece, best quality, refined anime JRPG character concept art, solo adult male knight, handsome youthful face, sharp sapphire blue eyes, tousled layered pale blond hair with swept feathered locks, composed noble expression, tall athletic proportions, elegant polished white silver plate armor, fine restrained gold trim, sculpted overlapping breastplate, small blue gemstone in winged gold chest crest, high navy collar, asymmetrical layered pauldrons, engraved star and laurel emblem, articulated silver gauntlets, dark leather waist belts with gold buckles, layered hip armor, silver greaves and armored boots, long ivory tabard with gold heraldic embroidery, flowing white cape with deep navy lining and gold borders, braided gold shoulder cords, tasteful tassels, one long straight silver greatsword, wing shaped gilded crossguard, central faceted blue sapphire, navy wrapped grip, clean delicate linework, precise metal reflections, soft cel shading, controlled highlights, harmonious ivory gold navy palette, clear silhouette, full body head to toe, plain off-white background, subtle ground shadow, no scenery"
+  },
+  "seconds": 1699.11,
+  "load_seconds": 30.53,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.153
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 64.0494
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.48,0.52)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.4849,
+          "cy": 0.5246
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0635,
+          "clipped_white": 0.0384,
+          "clipped_black": 0.0
+        }
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-01T05:03:41+00:00",
+  "backend": "diffusers",
+  "prompt_report": {
+    "mode": "chunked",
+    "tokens": [
+      {
+        "positive": 253,
+        "negative": 120
+      },
+      {
+        "positive": 253,
+        "negative": 120
+      }
+    ],
+    "windows": 4,
+    "context_tokens": 308,
+    "max_content_tokens": 300,
+    "encoding_seconds": 22.05,
+    "generation_seconds": 1690.04,
+    "peak_rss_mib": 15077.9
+  }
+}
