@@ -1,0 +1,50 @@
+{
+  "job_id": "wooden-art-mannequin-study-01-20261202",
+  "title": "木製デッサン人形 01 正面・立位",
+  "backend": "diffusers",
+  "time_budget_minutes": 160.0,
+  "publish": false,
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "real person, human skin, nudity, sexual content, lingerie, explicit anatomy, lowres, bad proportions, extra limbs, watermark, text",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 20261203
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "wooden artist drawing mannequin toy, articulated wooden joints, featureless oval wooden head, simplified solid wooden torso, front view, neutral standing pose, arms relaxed, full object visible, educational figure drawing reference, fine pencil illustration, light background",
+      "seed": 20261203,
+      "model": "obsession-illustrious-xl-v-pred-v1-1"
+    }
+  ]
+}
