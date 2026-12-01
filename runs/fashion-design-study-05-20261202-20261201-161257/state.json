@@ -55,12 +55,90 @@
   "stages": {
     "illustration": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 832,
+            "height": 1216,
+            "steps": 24,
+            "cfg": 4.5,
+            "scheduler": "euler",
+            "negative_prompt": "nsfw, nude, nudity, naked, underwear, exposed torso, worst quality, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text, heavy grain",
+            "denoise": 0.5,
+            "model": "obsession-illustrious-xl-v-pred-v1-1",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "v_prediction",
+            "zero_terminal_snr": true,
+            "guidance_rescale": 0.7,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 20261202,
+            "prompt": "adult woman, fully dressed, athletic tennis polo shirt, pleated tennis skirt, sneakers, silver hair, red eyes, elegant anime fashion illustration, full length standing, neutral pose, fine lineart, soft shading, plain light background"
+          },
+          "candidates": [
+            {
+              "image": "stages/illustration/r00_c0.png",
+              "score": 1.0,
+              "seconds": 1648.4472298622131
+            }
+          ],
+          "best": "stages/illustration/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "illustration",
       "base_seed": 20261202,
       "sec_per_candidate": 1648.4472298622131,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, nude, nudity, naked, underwear, exposed torso, worst quality, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text, heavy grain",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261202,
+          "prompt": "adult woman, fully dressed, athletic tennis polo shirt, pleated tennis skirt, sneakers, silver hair, red eyes, elegant anime fashion illustration, full length standing, neutral pose, fine lineart, soft shading, plain light background"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/illustration/r00_c0.png",
+      "next_params": {
+        "width": 832,
+        "height": 1216,
+        "steps": 24,
+        "cfg": 4.5,
+        "scheduler": "euler",
+        "negative_prompt": "nsfw, nude, nudity, naked, underwear, exposed torso, worst quality, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text, heavy grain",
+        "denoise": 0.5,
+        "model": "obsession-illustrious-xl-v-pred-v1-1",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "v_prediction",
+        "zero_terminal_snr": true,
+        "guidance_rescale": 0.7,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 20261202,
+        "prompt": "adult woman, fully dressed, athletic tennis polo shirt, pleated tennis skirt, sneakers, silver hair, red eyes, elegant anime fashion illustration, full length standing, neutral pose, fine lineart, soft shading, plain light background"
+      }
     }
   },
   "errors_recovered": 0,
@@ -73,5 +151,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 28.46
+  "elapsed_total_min": 28.7
 }
