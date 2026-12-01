@@ -63,7 +63,7 @@
   "status": "running",
   "stages": {
     "illustration": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -129,25 +129,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/illustration/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, nude, nudity, naked, underwear, lingerie, exposed torso, cleavage, erotic pose, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, extra fingers, fused fingers, missing fingers, blurry face, distorted face, plastic skin, oversaturated colors, harsh outlines, inconsistent shadows, messy lineart, broken perspective, duplicate body, incoherent costume, excessive effects, cluttered background",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 2026120201,
-        "prompt": "worm's-eye view, extreme low angle, camera near floor looking upward, towering figure, foreshortened scythe sweeping into foreground, strong diagonal perspective, standing firmly, looking down toward viewer, asymmetrical full-length composition, 1girl, solo, adult woman, silver white long hair, crimson eyes, pale skin, pointed elf ears, two curved black horns, red and white rose crown, purple butterfly ornament, black lace veil, high-neck black lace blouse, black corset, layered crimson-lined gothic gown, waist roses, silver chains, ornate black scythe, masterpiece, best quality, very aesthetic, delicate anime lineart, refined painterly shading, fine lace embroidery, coherent anatomy, graceful hands, soft directional lighting, restrained crimson black silver palette, simple pale background, clear silhouette"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -160,5 +142,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 36.29
+  "elapsed_total_min": 36.32
 }
