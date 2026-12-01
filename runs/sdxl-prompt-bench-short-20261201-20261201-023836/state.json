@@ -57,12 +57,90 @@
   "stages": {
     "illustration": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 832,
+            "height": 1216,
+            "steps": 20,
+            "cfg": 4.5,
+            "scheduler": "euler",
+            "negative_prompt": "nsfw, nudity, low quality, bad anatomy, bad hands, extra fingers, watermark, text, blurry",
+            "denoise": 0.5,
+            "model": "obsession-illustrious-xl-v-pred-v1-1",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "v_prediction",
+            "zero_terminal_snr": true,
+            "guidance_rescale": 0.7,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 20261201,
+            "prompt": "adult adventurer, fully clothed, blue coat, brown boots, silver hair, green eyes, standing in a quiet library, delicate anime illustration, fine lineart, soft shading, high quality"
+          },
+          "candidates": [
+            {
+              "image": "stages/illustration/r00_c0.png",
+              "score": 1.0,
+              "seconds": 2000.1734821796417
+            }
+          ],
+          "best": "stages/illustration/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "illustration",
       "base_seed": 20261201,
       "sec_per_candidate": 2000.1734821796417,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 20,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, nudity, low quality, bad anatomy, bad hands, extra fingers, watermark, text, blurry",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261201,
+          "prompt": "adult adventurer, fully clothed, blue coat, brown boots, silver hair, green eyes, standing in a quiet library, delicate anime illustration, fine lineart, soft shading, high quality"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/illustration/r00_c0.png",
+      "next_params": {
+        "width": 832,
+        "height": 1216,
+        "steps": 20,
+        "cfg": 4.5,
+        "scheduler": "euler",
+        "negative_prompt": "nsfw, nudity, low quality, bad anatomy, bad hands, extra fingers, watermark, text, blurry",
+        "denoise": 0.5,
+        "model": "obsession-illustrious-xl-v-pred-v1-1",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "v_prediction",
+        "zero_terminal_snr": true,
+        "guidance_rescale": 0.7,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 20261201,
+        "prompt": "adult adventurer, fully clothed, blue coat, brown boots, silver hair, green eyes, standing in a quiet library, delicate anime illustration, fine lineart, soft shading, high quality"
+      }
     }
   },
   "errors_recovered": 0,
@@ -75,5 +153,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 34.33
+  "elapsed_total_min": 34.54
 }
