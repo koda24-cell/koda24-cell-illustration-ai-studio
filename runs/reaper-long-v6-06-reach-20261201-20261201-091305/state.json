@@ -1,0 +1,86 @@
+{
+  "run_id": "reaper-long-v6-06-reach-20261201-20261201-091305",
+  "job": {
+    "job_id": "reaper-long-v6-06-reach-20261201",
+    "title": "リーパー長文V6 6/10 近景・手を伸ばす",
+    "backend": "diffusers",
+    "time_budget_minutes": 150.0,
+    "publish": true,
+    "assign_to": {
+      "project": "kotama-no-bouken",
+      "targets": [
+        "reaper_standing"
+      ]
+    },
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 1
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "nsfw, nude, nudity, naked, underwear, lingerie, exposed torso, cleavage, erotic pose, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, extra fingers, fused fingers, missing fingers, blurry face, distorted face, plastic skin, oversaturated colors, harsh outlines, inconsistent shadows, messy lineart, broken perspective, duplicate body, incoherent costume, excessive effects, cluttered background",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 2026120106
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "masterpiece, best quality, very aesthetic, refined anime illustration, delicate fine lineart, subtle painterly shading, controlled soft light, elegant dark fantasy character design, intricate details, harmonious restrained crimson black and silver palette, close perspective, waist-up portrait, dynamic foreshortened free hand reaching toward camera, other hand grips one scythe, blade partly outside frame, direct crimson gaze, off-center framing, delicate expressive fingers, 1girl, solo, adult woman, fully clothed gothic reaper, delicate pale face, crimson eyes, wispy long silver white hair, pointed elf ears, two curved black horns, red white and black rose crown, purple butterfly hair ornament, black lace veil, high-neck black lace blouse, fitted black corset, long lace sleeves, layered black gothic gown with crimson lining, waist roses, silver chains, ornate single black scythe with silver filigree and red gemstone, natural anatomy, graceful hands, coherent garment folds, fine hair strands, lace embroidery, luminous eyes, subtle contact shadows, carefully drawn metal ornaments, readable silhouette, simple pale neutral background, character-focused, no lettering",
+        "seed": 2026120106,
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-01T09:13:05+00:00",
+  "status": "running",
+  "stages": {
+    "illustration": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "illustration",
+      "base_seed": 2026120106,
+      "sec_per_candidate": 2130.76699924469,
+      "n_done": 1
+    }
+  },
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-01T09:13:05+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46613768691",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 36.09
+}
