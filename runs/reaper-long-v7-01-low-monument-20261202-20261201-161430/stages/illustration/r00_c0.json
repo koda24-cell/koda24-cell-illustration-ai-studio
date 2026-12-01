@@ -1,0 +1,101 @@
+{
+  "run_id": "reaper-long-v7-01-low-monument-20261202-20261201-161430",
+  "stage": "illustration",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, nude, nudity, naked, underwear, lingerie, exposed torso, cleavage, erotic pose, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, extra fingers, fused fingers, missing fingers, blurry face, distorted face, plastic skin, oversaturated colors, harsh outlines, inconsistent shadows, messy lineart, broken perspective, duplicate body, incoherent costume, excessive effects, cluttered background",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 2026120201,
+    "prompt": "worm's-eye view, extreme low angle, camera near floor looking upward, towering figure, foreshortened scythe sweeping into foreground, strong diagonal perspective, standing firmly, looking down toward viewer, asymmetrical full-length composition, 1girl, solo, adult woman, silver white long hair, crimson eyes, pale skin, pointed elf ears, two curved black horns, red and white rose crown, purple butterfly ornament, black lace veil, high-neck black lace blouse, black corset, layered crimson-lined gothic gown, waist roses, silver chains, ornate black scythe, masterpiece, best quality, very aesthetic, delicate anime lineart, refined painterly shading, fine lace embroidery, coherent anatomy, graceful hands, soft directional lighting, restrained crimson black silver palette, simple pale background, clear silhouette"
+  },
+  "seconds": 2123.56,
+  "load_seconds": 39.66,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.1273
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 62.7387
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.48,0.45)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.4829,
+          "cy": 0.4509
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0629,
+          "clipped_white": 0.0003,
+          "clipped_black": 0.0004
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-01T16:50:34+00:00",
+  "backend": "diffusers",
+  "prompt_report": {
+    "mode": "chunked",
+    "tokens": [
+      {
+        "positive": 164,
+        "negative": 132
+      },
+      {
+        "positive": 164,
+        "negative": 132
+      }
+    ],
+    "windows": 3,
+    "context_tokens": 231,
+    "max_content_tokens": 300,
+    "encoding_seconds": 32.69,
+    "generation_seconds": 2111.96,
+    "peak_rss_mib": 14966.6
+  }
+}
