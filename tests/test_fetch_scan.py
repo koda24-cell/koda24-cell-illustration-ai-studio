@@ -145,3 +145,8 @@ def test_large_file_scanned_in_chunks(monkeypatch, tmp_path):
 
     monkeypatch.setattr(scan, "_run_clamscan", detect)
     assert scan.clamscan([p])["status"] == "QUARANTINED_DETECTION"
+
+
+def test_scan_conservative_default_threshold():
+    assert scan.CHUNK_THRESHOLD <= 1024**3
+    assert scan.CHUNK_SIZE + scan.CHUNK_OVERLAP < 2*1024**3

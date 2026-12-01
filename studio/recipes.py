@@ -46,6 +46,12 @@ def expand(recipe: dict[str, Any]) -> list[dict[str, Any]]:
         # Each candidate is an independent job. Optional repairs are explicit,
         # not guessed from a global image score. Keep every intermediate stage.
         initial = {}
+        if r.get("conditioning") is not None:
+            if base_ref or any(r.get(k) for k in ("controlnet","ip_adapter","pose_reference","control_image","character_ref")):
+                raise StudioError("BAD_INPUT", "conditioning profile cannot mix with legacy conditioning or existing base")
+            from .conditioning import profile
+            guides, initial = profile(r["conditioning"])
+            st.extend(guides)
         if r.get("pose_reference"):
             if base_ref:
                 raise StudioError("BAD_INPUT", "pose_reference requires a new base generation")

@@ -60,9 +60,9 @@ def require_clamav() -> dict[str, Any]:
     return info
 
 
-# ClamAV は 1 ファイル約 4GB を超えると全体を検査できない（上限超過を「検査済み」と誤認しない）。
-CHUNK_THRESHOLD = int(os.environ.get("STUDIO_SCAN_CHUNK_THRESHOLD", str(3 * 1024**3)))
-CHUNK_SIZE = int(os.environ.get("STUDIO_SCAN_CHUNK_SIZE", str(1024**3)))
+# 実ラン46367475583で2.5GBファイルがMaxFileSizeで停止。1GiB超を保守的に分割し、検査を省略しない。
+CHUNK_THRESHOLD = min(1024**3, max(1, int(os.environ.get("STUDIO_SCAN_CHUNK_THRESHOLD", str(1024**3)))))
+CHUNK_SIZE = min(1024**3, max(1, int(os.environ.get("STUDIO_SCAN_CHUNK_SIZE", str(1024**3)))))
 CHUNK_OVERLAP = 4 * 1024 * 1024
 CLAM_LIMITS = ["--max-filesize=4000M", "--max-scansize=4000M", "--alert-exceeds-max=yes"]
 
@@ -98,7 +98,7 @@ def _chunks(path: Path, workdir: Path):
 
 def clamscan(paths: list[Path], log_path: Path | None = None) -> dict[str, Any]:
     """clamscan を実行。exit 0=感染なし, 1=検出, 2=エラー。0 以外は全て失敗扱い。
-    約3GB超のファイルは 1GB（4MB重なり）単位の分割片をすべて検査する（method=chunked として記録）。"""
+    1GiB超のファイルは 1GiB（4MB重なり）単位の分割片をすべて検査する（method=chunked として記録）。"""
     info = require_clamav()
     small = [p for p in paths if not (p.is_file() and p.stat().st_size > CHUNK_THRESHOLD)]
     large = [p for p in paths if p not in small]
@@ -127,7 +127,7 @@ def clamscan(paths: list[Path], log_path: Path | None = None) -> dict[str, Any]:
         shutil.rmtree(wd, ignore_errors=True)
         methods.append({"path": str(p), "method": "chunked", "chunks": n, "chunk_size": CHUNK_SIZE,
                         "overlap": CHUNK_OVERLAP,
-                        "note": "ClamAV の1ファイル上限(約4GB)のため分割検査。分割片をまたぐシグネチャは重なり分のみ考慮"})
+                        "note": "ClamAV の実測ファイル上限対策として分割検査。分割片をまたぐシグネチャは重なり分のみ考慮"})
     result = {
         "scanner": "clamscan",
         "scanner_version": info.get("version_string"),

@@ -212,10 +212,12 @@ class DiffusersBackend:
                 raise StudioError("BAD_INPUT", "invalid image encoder subfolder")
             enc_dir = enc_dir / sub
         import torch
-        from transformers import CLIPVisionModelWithProjection
-        pipe.image_encoder = CLIPVisionModelWithProjection.from_pretrained(
+        from transformers import CLIPVisionModelWithProjection, CLIPImageProcessor
+        encoder = CLIPVisionModelWithProjection.from_pretrained(
             str(enc_dir), local_files_only=True, use_safetensors=True, torch_dtype=torch.float32)
-        pipe.load_ip_adapter(str(path.parent), subfolder="", weight_name=path.name, image_encoder_folder=None)
+        size = int(encoder.config.image_size)
+        pipe.register_modules(image_encoder=encoder, feature_extractor=CLIPImageProcessor(size={"shortest_edge":size}, crop_size={"height":size,"width":size}))
+        pipe.load_ip_adapter(str(path.parent), subfolder="", weight_name=path.name, image_encoder_folder=None, local_files_only=True)
         pipe.set_ip_adapter_scale(float(ip.get("scale", 0.6)))
         self._ip_loaded = key
 
@@ -243,9 +245,22 @@ class DiffusersBackend:
         import torch
         from diffusers import AutoPipelineForImage2Image, AutoPipelineForInpainting
 
+        # IP-Adapter cannot convert SlicedAttnProcessor (requires slice_size).
+        # Use SDPA for this stage, including when the preceding stage used slicing.
+        if params.get("ip_adapter") and params.get("attention_slicing"):
+            params = {**params, "attention_slicing": False}
         base = self._load_base(params)
         self._apply_loras(base, params.get("loras") or [])
-        cn = params.get("controlnet")
+        from ..conditioning import controls
+        cn = controls(params.get("controlnet"))
+        ip = params.get("ip_adapter")
+        ip_key = (ip["id"],ip.get("image_encoder")) if ip else None
+        if self._ip_loaded is not None and self._ip_loaded != ip_key:
+            base.unload_ip_adapter()
+            self._ip_loaded = None
+        if ip:
+            self._ip_adapter(base, ip)
+        self._controlnets = {k:v for k,v in self._controlnets.items() if k in {c["id"] for c in cn}}
         if cn:
             from diffusers import (StableDiffusionControlNetImg2ImgPipeline, StableDiffusionControlNetInpaintPipeline,
                                    StableDiffusionControlNetPipeline, StableDiffusionXLControlNetImg2ImgPipeline,
@@ -256,7 +271,8 @@ class DiffusersBackend:
                 "img2img": StableDiffusionXLControlNetImg2ImgPipeline if xl else StableDiffusionControlNetImg2ImgPipeline,
                 "inpaint": StableDiffusionXLControlNetInpaintPipeline if xl else StableDiffusionControlNetInpaintPipeline,
             }[op]
-            pipe = cls.from_pipe(base, controlnet=self._controlnet(cn["id"]))
+            nets = [self._controlnet(c["id"]) for c in cn]
+            pipe = cls.from_pipe(base, controlnet=nets[0] if len(nets)==1 else nets)
         elif op == "txt2img":
             pipe = base
         elif op == "img2img":
@@ -264,8 +280,6 @@ class DiffusersBackend:
         else:
             pipe = AutoPipelineForInpainting.from_pipe(base)
         self._scheduler(pipe, params.get("scheduler"))
-        if params.get("ip_adapter"):
-            self._ip_adapter(pipe, params["ip_adapter"])
         if cn and getattr(self, "_dtype", None) is not None:
             pipe.controlnet.to(self._dtype)
 
@@ -274,7 +288,9 @@ class DiffusersBackend:
                                   num_inference_steps=int(params.get("steps", 20)),
                                   guidance_scale=float(params.get("cfg", 7.0)), generator=g)
         if params.get("guidance_rescale") is not None:
-            kw["guidance_rescale"] = float(params["guidance_rescale"])
+            import inspect
+            if "guidance_rescale" in inspect.signature(pipe.__call__).parameters:
+                kw["guidance_rescale"] = float(params["guidance_rescale"])
         if params.get("clip_skip"):
             kw["clip_skip"] = int(params["clip_skip"])
         if op == "txt2img":
@@ -286,12 +302,15 @@ class DiffusersBackend:
             kw["mask_image"] = inputs["mask"].convert("L")
             kw.update(width=inputs["init"].width, height=inputs["init"].height)
         if cn:
-            ctrl = inputs["control"].convert("RGB")
+            images = [inputs["control" if i==0 else f"control_{i}"].convert("RGB") for i in range(len(cn))]
+            ctrl = images[0] if len(images)==1 else images
             if op == "txt2img":
                 kw["image"] = ctrl
             else:
                 kw["control_image"] = ctrl
-            kw["controlnet_conditioning_scale"] = float(cn.get("scale", 0.8))
+            for key, field, default in (("controlnet_conditioning_scale","scale",.8),("control_guidance_start","start",0),("control_guidance_end","end",1)):
+                values = [float(c.get(field,default)) for c in cn]
+                kw[key] = values[0] if len(values)==1 else values
         if params.get("ip_adapter"):
             kw["ip_adapter_image"] = inputs["ip_image"].convert("RGB")
         with torch.inference_mode():

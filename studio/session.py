@@ -162,8 +162,9 @@ class Session:
         """非公開（public_ok=false 且つ派生物公開不可）の入力を返す。サイト掲載判定に使う。"""
         out = []
         p = jobspec.stage_params(self.job, stage)
-        refs = [stage.get("init"), stage.get("candidate"), stage.get("background"), (p.get("controlnet") or {}).get("image"),
-                (p.get("ip_adapter") or {}).get("image")]
+        from .conditioning import controls
+        refs = [stage.get("init"), stage.get("candidate"), stage.get("background"),
+                (p.get("ip_adapter") or {}).get("image")] + [c["image"] for c in controls(p.get("controlnet"))]
         if isinstance(stage.get("mask"), str):
             refs.append(stage["mask"])
         for r in refs:
@@ -281,14 +282,15 @@ class Session:
         elif op == "hires_upscale":
             inputs["init"] = imageops.upscale_lanczos(inputs["init"], float(stage.get("scale", 1.5)))
             op = "img2img"
-        if params.get("controlnet"):
-            src = self.resolve_image(params["controlnet"]["image"], "control")
-            pre = params["controlnet"].get("preprocess")
+        from .conditioning import controls
+        for i, control in enumerate(controls(params.get("controlnet"))):
+            src = self.resolve_image(control["image"], "control")
+            pre = control.get("preprocess")
             if pre == "lineart":
                 src = imageops.lineart_xdog(src)
             elif pre == "canny":
                 src = imageops.canny_like(src)
-            inputs["control"] = src
+            inputs["control" if i == 0 else f"control_{i}"] = src
         if params.get("ip_adapter"):
             inputs["ip_image"] = self.resolve_image(params["ip_adapter"]["image"], "reference")
         if op in ("img2img", "inpaint"):
@@ -428,9 +430,13 @@ class Session:
                 mask = self.resolve_image(mask, "mask").convert("L").resize(src.size, Image.Resampling.NEAREST)
             out, gate = select_repair(src, candidate, mask, self._refs)
         elif op == "pose_reference":
-            from .pose_reference import render_pose
+            from .pose_reference import render_pose, render_depth
             p = jobspec.stage_params(self.job, stage)
-            out, meta = render_pose(stage.get("pose"), stage.get("camera"),
+            guide_type = stage.get("guide_type","pose")
+            if guide_type not in ("pose","depth"):
+                raise StudioError("BAD_INPUT","invalid guide_type")
+            renderer = render_depth if guide_type == "depth" else render_pose
+            out, meta = renderer(stage.get("pose"), stage.get("camera"),
                                     int(p["width"]), int(p["height"]))
             dump_json(self.dir / "stages" / stage["name"] / "pose.json", meta)
         elif op == "remove_bg":

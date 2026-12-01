@@ -105,3 +105,7 @@
 - `evaluation.vision_review`：既登録SmolVLM2による任意の5項目の参考評価。低差は不明。自動採否・姿勢推定・顔同一性判定ではない。実モデル未検証。
 
 - `quality_select` / `guard_repairs`: 指定マスク外の保護、統計的悪化時に原画像を保持、判断履歴の表示（CI待ち）。視覚AIの参考評価も確認サイトに表示する。意味的改善を保証しない。
+
+- `conditioning` プロファイル: pose/depth/outline/pose_depth と任意IP-Adapter参照。簡易3D深度マップ、最大2制御、区間/強度設定。CI待ち、実推論未検証。
+
+- OpenPose・Depth Small・Canny Small: [CPU検証成功](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46371598033)（個別、256px・2step）。IP-AdapterとViT-Hは安全検査成功、推論はattention slicingの互換性修正後に再試験。複合制御は推論失敗・原因未確定。実用解像度での品質検証は別途必要。
