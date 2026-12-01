@@ -63,7 +63,7 @@
   "status": "running",
   "stages": {
     "illustration": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -129,25 +129,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/illustration/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, heavy grain, mosaic, repetitive texture, overly saturated colors",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 20261711,
-        "prompt": "waist up, three-quarter front view, shoulder line tilted, torso slightly twisted relative to pelvis, one hand gripping a long scythe diagonally across the lower foreground, relaxed other hand near waist, chin gently lowered, calm confident gaze, natural elbow flexion, delicate flowing hair, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset over high-neck lace blouse, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, fully clothed, delicate detailed anime illustration, thin expressive lineart, soft layered shading, subtle skin tones, intricate lace and hair strands, best quality, simple light muted background"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -160,5 +142,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 26.38
+  "elapsed_total_min": 26.41
 }
