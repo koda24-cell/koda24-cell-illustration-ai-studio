@@ -1,0 +1,48 @@
+{
+  "job_id": "fashion-design-study-01-20261202",
+  "title": "衣装デザイン比較 01 ゴシック礼服",
+  "backend": "diffusers",
+  "time_budget_minutes": 160,
+  "publish": false,
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "scheduler": "euler",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "seed": 20261202,
+    "negative_prompt": "nsfw, nude, nudity, naked, underwear, exposed torso, worst quality, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text, heavy grain"
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "adult woman, fully dressed, black gothic high-neck embroidered gown, fitted sleeves, rose brooch, silver hair, red eyes, elegant anime fashion illustration, full length standing, neutral pose, fine lineart, soft shading, plain light background",
+      "seed": 20261202
+    }
+  ]
+}
