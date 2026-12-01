@@ -1,0 +1,57 @@
+{
+  "job_id": "reaper-long-v7-01-low-monument-20261202",
+  "title": "リーパーV7 強い煽り・大鎌を構える",
+  "backend": "diffusers",
+  "time_budget_minutes": 150,
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 1
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "scheduler": "euler",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "seed": 2026120201,
+    "negative_prompt": "nsfw, nude, nudity, naked, underwear, lingerie, exposed torso, cleavage, erotic pose, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, extra fingers, fused fingers, missing fingers, blurry face, distorted face, plastic skin, oversaturated colors, harsh outlines, inconsistent shadows, messy lineart, broken perspective, duplicate body, incoherent costume, excessive effects, cluttered background"
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "worm's-eye view, extreme low angle, camera near floor looking upward, towering figure, foreshortened scythe sweeping into foreground, strong diagonal perspective, standing firmly, looking down toward viewer, asymmetrical full-length composition, 1girl, solo, adult woman, silver white long hair, crimson eyes, pale skin, pointed elf ears, two curved black horns, red and white rose crown, purple butterfly ornament, black lace veil, high-neck black lace blouse, black corset, layered crimson-lined gothic gown, waist roses, silver chains, ornate black scythe, masterpiece, best quality, very aesthetic, delicate anime lineart, refined painterly shading, fine lace embroidery, coherent anatomy, graceful hands, soft directional lighting, restrained crimson black silver palette, simple pale background, clear silhouette",
+      "seed": 2026120201
+    }
+  ]
+}
