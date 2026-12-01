@@ -63,7 +63,7 @@
   "status": "running",
   "stages": {
     "illustration": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -129,25 +129,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/illustration/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, nude, nudity, naked, underwear, lingerie, exposed torso, cleavage, erotic pose, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, extra fingers, fused fingers, missing fingers, blurry face, distorted face, plastic skin, oversaturated colors, harsh outlines, inconsistent shadows, messy lineart, broken perspective, duplicate body, incoherent costume, excessive effects, cluttered background",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 2026120110,
-        "prompt": "masterpiece, best quality, very aesthetic, refined anime illustration, delicate fine lineart, subtle painterly shading, controlled soft light, elegant dark fantasy character design, intricate details, harmonious restrained crimson black and silver palette, close-up side profile, head and shoulders portrait, looking off frame to the left, one hand near scythe grip at frame edge, graceful neck and pointed ear, soft side lighting, flowing hair framing face, blade mostly outside frame, 1girl, solo, adult woman, fully clothed gothic reaper, delicate pale face, crimson eyes, wispy long silver white hair, pointed elf ears, two curved black horns, red white and black rose crown, purple butterfly hair ornament, black lace veil, high-neck black lace blouse, fitted black corset, long lace sleeves, layered black gothic gown with crimson lining, waist roses, silver chains, ornate single black scythe with silver filigree and red gemstone, natural anatomy, graceful hands, coherent garment folds, fine hair strands, lace embroidery, luminous eyes, subtle contact shadows, carefully drawn metal ornaments, readable silhouette, simple pale neutral background, character-focused, no lettering"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -160,5 +142,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 28.77
+  "elapsed_total_min": 28.8
 }
