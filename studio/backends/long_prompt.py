@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 import resource
+import sys
 import time
 
 from ..util import StudioError
@@ -83,7 +84,7 @@ def encode_sdxl(pipe, groups, report, negative_is_none, clip_skip=None):
 
 
 def emit(event, report):
-    print("STUDIO_PROMPT " + json.dumps({"event": event, **report}, ensure_ascii=False), flush=True)
+    print("STUDIO_PROMPT " + json.dumps({"event": event, **report}, ensure_ascii=False), file=sys.stderr, flush=True)
 
 
 def progress_callback(report, started):
