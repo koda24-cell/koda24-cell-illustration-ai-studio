@@ -1,0 +1,86 @@
+{
+  "run_id": "reaper-v8-02-kaf-overhead-20261202-20261201-220648",
+  "job": {
+    "job_id": "reaper-v8-02-kaf-overhead-20261202",
+    "title": "リーパーV8 花譜系・強い俯瞰",
+    "backend": "diffusers",
+    "time_budget_minutes": 150.0,
+    "publish": true,
+    "assign_to": {
+      "project": "kotama-no-bouken",
+      "targets": [
+        "reaper_standing"
+      ]
+    },
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 1
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 2026120203
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, dutch angle, from above, dappled sunlight, falling petals, wind, refraction, perspective, white theme, cinematic, bloom, depth of field, half-closed eyes, looking afar, adult woman, solo, long silver white hair, crimson eyes, pointed elf ears, two curved black horns, red and white rose crown, purple butterfly ornament, black lace veil, high-neck black lace blouse, black corset, long sleeves, layered black gothic gown with crimson lining, waist roses, silver chains, ornate black scythe, high angle, camera looking steeply downward, kneeling on one knee, single scythe diagonally across stone floor, gaze upward toward viewer, layered fabric spreading around her, rose petals",
+        "seed": 2026120203,
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-01T22:06:48+00:00",
+  "status": "running",
+  "stages": {
+    "illustration": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "illustration",
+      "base_seed": 2026120203,
+      "sec_per_candidate": 2066.642565727234,
+      "n_done": 1
+    }
+  },
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-01T22:06:48+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46755416884",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 34.97
+}
