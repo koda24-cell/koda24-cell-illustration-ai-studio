@@ -1,0 +1,88 @@
+{
+  "run_id": "reaper-pose-v5-01-guard-20261201-20261201-005015",
+  "job_id": "reaper-pose-v5-01-guard-20261201",
+  "title": "リーパー V5 1/5 斜め前の戦闘構え",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 33.5
+  },
+  "created_at": "2026-12-01T00:50:15+00:00",
+  "finished_at": "2026-12-01T01:16:41+00:00",
+  "elapsed_min": 26.45,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "illustration": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, heavy grain, mosaic, repetitive texture, overly saturated colors",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261711,
+          "prompt": "waist up, three-quarter front view, shoulder line tilted, torso slightly twisted relative to pelvis, one hand gripping a long scythe diagonally across the lower foreground, relaxed other hand near waist, chin gently lowered, calm confident gaze, natural elbow flexion, delicate flowing hair, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset over high-neck lace blouse, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, fully clothed, delicate detailed anime illustration, thin expressive lineart, soft layered shading, subtle skin tones, intricate lace and hair strands, best quality, simple light muted background"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46548052501"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 33.5,
+    "generations": 1,
+    "first_generation_seconds": 1543.11,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
