@@ -62,7 +62,7 @@
   "status": "running",
   "stages": {
     "illustration": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -128,25 +128,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/illustration/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, nudity, low quality, bad anatomy, bad hands, extra fingers, watermark, text, blurry, duplicate limbs, distorted fingers, distorted face, inconsistent eyes, broken perspective, floating objects, excessive saturation, harsh contrast, banding, jpeg artifacts, noisy lines, malformed clothing, disjointed accessories, crowded composition, overly sharp highlights, wrong shadows, distorted feet, deformed joints, repetitive patterns, cropped head, cropped feet, extra sword, bent blade, black armor, oversized gems, chibi, photorealistic, 3d render",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 20261210,
-        "prompt": "front three quarter view, feet planted apart, both hands resting on the pommel of the sword standing vertically in front, blade tip on ground, face fully visible, quiet confident stance, masterpiece, best quality, refined anime JRPG character concept art, solo adult male knight, handsome youthful face, sharp sapphire blue eyes, tousled layered pale blond hair with swept feathered locks, composed noble expression, tall athletic proportions, elegant polished white silver plate armor, fine restrained gold trim, sculpted overlapping breastplate, small blue gemstone in winged gold chest crest, high navy collar, asymmetrical layered pauldrons, engraved star and laurel emblem, articulated silver gauntlets, dark leather waist belts with gold buckles, layered hip armor, silver greaves and armored boots, long ivory tabard with gold heraldic embroidery, flowing white cape with deep navy lining and gold borders, braided gold shoulder cords, tasteful tassels, one long straight silver greatsword, wing shaped gilded crossguard, central faceted blue sapphire, navy wrapped grip, clean delicate linework, precise metal reflections, soft cel shading, controlled highlights, harmonious ivory gold navy palette, clear silhouette, full body head to toe, plain off-white background, subtle ground shadow, no scenery"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -159,5 +141,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 29.03
+  "elapsed_total_min": 29.06
 }
