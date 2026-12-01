@@ -64,12 +64,90 @@
   "stages": {
     "illustration": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 832,
+            "height": 1216,
+            "steps": 24,
+            "cfg": 4.5,
+            "scheduler": "euler",
+            "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, heavy grain, mosaic, repetitive texture, overly saturated colors",
+            "denoise": 0.5,
+            "model": "obsession-illustrious-xl-v-pred-v1-1",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "v_prediction",
+            "zero_terminal_snr": true,
+            "guidance_rescale": 0.7,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 20261715,
+            "prompt": "waist up, near-frontal portrait, subtle contrapposto, ribcage slightly turned relative to hips, one shoulder gently lowered, natural soft S curve through torso, relaxed fingers near waist, one ornate scythe held diagonally behind body, quietly commanding expression, elegant restrained silhouette, delicate detailing, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset over high-neck lace blouse, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, fully clothed, delicate detailed anime illustration, thin expressive lineart, soft layered shading, subtle skin tones, intricate lace and hair strands, best quality, simple light muted background"
+          },
+          "candidates": [
+            {
+              "image": "stages/illustration/r00_c0.png",
+              "score": 1.0,
+              "seconds": 2448.223750591278
+            }
+          ],
+          "best": "stages/illustration/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "illustration",
       "base_seed": 20261715,
       "sec_per_candidate": 2448.223750591278,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, heavy grain, mosaic, repetitive texture, overly saturated colors",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261715,
+          "prompt": "waist up, near-frontal portrait, subtle contrapposto, ribcage slightly turned relative to hips, one shoulder gently lowered, natural soft S curve through torso, relaxed fingers near waist, one ornate scythe held diagonally behind body, quietly commanding expression, elegant restrained silhouette, delicate detailing, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset over high-neck lace blouse, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, fully clothed, delicate detailed anime illustration, thin expressive lineart, soft layered shading, subtle skin tones, intricate lace and hair strands, best quality, simple light muted background"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/illustration/r00_c0.png",
+      "next_params": {
+        "width": 832,
+        "height": 1216,
+        "steps": 24,
+        "cfg": 4.5,
+        "scheduler": "euler",
+        "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, heavy grain, mosaic, repetitive texture, overly saturated colors",
+        "denoise": 0.5,
+        "model": "obsession-illustrious-xl-v-pred-v1-1",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "v_prediction",
+        "zero_terminal_snr": true,
+        "guidance_rescale": 0.7,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 20261715,
+        "prompt": "waist up, near-frontal portrait, subtle contrapposto, ribcage slightly turned relative to hips, one shoulder gently lowered, natural soft S curve through torso, relaxed fingers near waist, one ornate scythe held diagonally behind body, quietly commanding expression, elegant restrained silhouette, delicate detailing, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset over high-neck lace blouse, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, fully clothed, delicate detailed anime illustration, thin expressive lineart, soft layered shading, subtle skin tones, intricate lace and hair strands, best quality, simple light muted background"
+      }
     }
   },
   "errors_recovered": 0,
@@ -82,5 +160,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 41.71
+  "elapsed_total_min": 42.09
 }
