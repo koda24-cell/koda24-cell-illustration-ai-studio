@@ -39,7 +39,7 @@ def collect(runs_dir: Path, al: Allowlist) -> dict[str, Any]:
                     cands.append({"image": c["image"] if publishable else None, "score": c.get("score"),
                                   "params": meta.get("params"), "seconds": meta.get("seconds"),
                                   "evaluation": meta.get("evaluation"), "vision_review": meta.get("vision_review"),
-                                  "quality_gate": meta.get("quality_gate"), "created_at": meta.get("created_at")})
+                                  "quality_gate": meta.get("quality_gate"), "prompt_report": meta.get("prompt_report"), "created_at": meta.get("created_at")})
                 rounds.append({"round": rr.get("round"), "best": rr.get("best"), "best_score": rr.get("best_score"),
                                "changes": rr.get("next_changes", []), "vs_first": rr.get("vs_first"),
                                "candidates": cands})
@@ -184,7 +184,7 @@ ${s.private_note?`<p class="mute">${esc(s.private_note)}</p>`:''}
 <table><tr><th>プロンプト</th><td>${esc(p.prompt)}</td></tr><tr><th>ネガティブ</th><td>${esc(p.negative_prompt)}</td></tr>
 <tr><th>モデル</th><td>${esc(p.model)}</td></tr><tr><th>LoRA</th><td>${esc((p.loras||[]).map(l=>l.id+':'+l.weight).join(', '))}</td></tr>
 <tr><th>シード</th><td>${esc(p.seed)}</td></tr><tr><th>設定</th><td>${esc(['steps','cfg','scheduler','width','height','denoise'].map(k=>k+'='+p[k]).join(' '))}</td></tr>
-<tr><th>生成時間</th><td>${best.seconds??'—'} 秒</td></tr></table>
+<tr><th>生成時間</th><td>${best.seconds??'—'} 秒</td></tr>${best.prompt_report?`<tr><th>プロンプト処理</th><td>${esc(best.prompt_report.mode)} · ${best.prompt_report.windows} CLIP窓 · ${esc(JSON.stringify(best.prompt_report.tokens))} · encode ${best.prompt_report.encoding_seconds??'—'}s · peak RSS ${best.prompt_report.peak_rss_mib??'—'} MiB</td></tr>`:''} </table>
 ${btn('設定をコピー',JSON.stringify(p,null,1))}
 <details><summary>評価結果</summary>${evalTable(best.evaluation)}${best.vision_review?`<h4>視覚AI参考評価</h4><pre>${esc(JSON.stringify(best.vision_review,null,2))}</pre>`:``}${best.quality_gate?`<h4>修正比較</h4><p>${esc(best.quality_gate.decision)} · ${esc(best.quality_gate.reason)}</p><pre>${esc(JSON.stringify(best.quality_gate.comparison||{},null,2))}</pre>`:``}</details></div></div>
 ${s.comparison?`<h4>改善前後</h4><div class="cmp"><img src="${img(r.run_id,s.comparison)}" alt="比較"></div>`:''}
