@@ -1,0 +1,88 @@
+{
+  "run_id": "reaper-long-v6-06-reach-20261201-20261201-091305",
+  "job_id": "reaper-long-v6-06-reach-20261201",
+  "title": "リーパー長文V6 6/10 近景・手を伸ばす",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 34.5
+  },
+  "created_at": "2026-12-01T09:13:05+00:00",
+  "finished_at": "2026-12-01T09:49:27+00:00",
+  "elapsed_min": 36.38,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "illustration": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, nude, nudity, naked, underwear, lingerie, exposed torso, cleavage, erotic pose, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, extra fingers, fused fingers, missing fingers, blurry face, distorted face, plastic skin, oversaturated colors, harsh outlines, inconsistent shadows, messy lineart, broken perspective, duplicate body, incoherent costume, excessive effects, cluttered background",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 2026120106,
+          "prompt": "masterpiece, best quality, very aesthetic, refined anime illustration, delicate fine lineart, subtle painterly shading, controlled soft light, elegant dark fantasy character design, intricate details, harmonious restrained crimson black and silver palette, close perspective, waist-up portrait, dynamic foreshortened free hand reaching toward camera, other hand grips one scythe, blade partly outside frame, direct crimson gaze, off-center framing, delicate expressive fingers, 1girl, solo, adult woman, fully clothed gothic reaper, delicate pale face, crimson eyes, wispy long silver white hair, pointed elf ears, two curved black horns, red white and black rose crown, purple butterfly hair ornament, black lace veil, high-neck black lace blouse, fitted black corset, long lace sleeves, layered black gothic gown with crimson lining, waist roses, silver chains, ornate single black scythe with silver filigree and red gemstone, natural anatomy, graceful hands, coherent garment folds, fine hair strands, lace embroidery, luminous eyes, subtle contact shadows, carefully drawn metal ornaments, readable silhouette, simple pale neutral background, character-focused, no lettering"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46613768691"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 34.5,
+    "generations": 1,
+    "first_generation_seconds": 2130.77,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
