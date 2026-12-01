@@ -243,6 +243,7 @@ class DiffusersBackend:
         import torch
         from diffusers import AutoPipelineForImage2Image, AutoPipelineForInpainting
 
+        self.last_prompt_report = None
         base = self._load_base(params)
         self._apply_loras(base, params.get("loras") or [])
         cn = params.get("controlnet")
@@ -294,8 +295,28 @@ class DiffusersBackend:
             kw["controlnet_conditioning_scale"] = float(cn.get("scale", 0.8))
         if params.get("ip_adapter"):
             kw["ip_adapter_image"] = inputs["ip_image"].convert("RGB")
+        from .long_prompt import plan, encode_sdxl, emit, progress_callback
+        import resource
+        groups, report = plan(pipe, kw["prompt"], kw["negative_prompt"], self._arch == "sdxl")
+        self.last_prompt_report = report
+        emit("plan", report)
+        started = time.monotonic()
+        if report["mode"] == "chunked":
+            # Native CLIP uses a separate pooled vector and two concatenated hidden states.
+            # Keep the short path untouched and never silently fall back to truncation.
+            negative_is_none = kw["negative_prompt"] is None
+            kw.update(encode_sdxl(pipe, groups, report, negative_is_none, kw.get("clip_skip")))
+            kw.pop("prompt")
+            kw.pop("negative_prompt")
+            kw.pop("clip_skip", None)
+            report["encoding_seconds"] = round(time.monotonic() - started, 2)
+            emit("encoded", report)
+            kw["callback_on_step_end"] = progress_callback(report, time.monotonic())
         with torch.inference_mode():
             img = pipe(**kw).images[0]
+        report["generation_seconds"] = round(time.monotonic() - started, 2)
+        report["peak_rss_mib"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)
+        emit("complete", report)
         del pipe
         import gc
         gc.collect()

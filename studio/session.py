@@ -335,6 +335,9 @@ class Session:
                         "params": used, "seconds": round(secs, 2), "load_seconds": round(load_secs, 2),
                         "evaluation": evaluation, "created_at": now_iso(),
                         "backend": self.job["backend"]}
+                prompt_report = getattr(self.backend, "last_prompt_report", None)
+                if prompt_report is not None:
+                    meta["prompt_report"] = copy.deepcopy(prompt_report)
                 _save_png(img, self.dir / rel, {"params": used, "op": stage["op"]})
                 spec = self.job["evaluation"].get("vision_review")
                 if spec:
