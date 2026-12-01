@@ -1,0 +1,83 @@
+{
+  "run_id": "fashion-design-study-05-20261202-20261201-161257",
+  "job_id": "fashion-design-study-05-20261202",
+  "title": "衣装デザイン比較 05 スポーツ衣装",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 59.1
+  },
+  "created_at": "2026-12-01T16:12:57+00:00",
+  "finished_at": "2026-12-01T16:41:43+00:00",
+  "elapsed_min": 28.78,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "illustration": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, nude, nudity, naked, underwear, exposed torso, worst quality, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text, heavy grain",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 20261202,
+          "prompt": "adult woman, fully dressed, athletic tennis polo shirt, pleated tennis skirt, sneakers, silver hair, red eyes, elegant anime fashion illustration, full length standing, neutral pose, fine lineart, soft shading, plain light background"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": false,
+  "assign_to": {},
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46687653917"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 59.0,
+    "generations": 1,
+    "first_generation_seconds": 1648.45,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
