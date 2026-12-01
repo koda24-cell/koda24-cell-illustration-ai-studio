@@ -1,0 +1,56 @@
+{
+  "job_id": "knight-long-turn-20261201",
+  "title": "騎士・長文 振り返り",
+  "backend": "diffusers",
+  "time_budget_minutes": 150,
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "knight_standing"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 1
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "scheduler": "euler",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "seed": 20261213,
+    "negative_prompt": "nsfw, nudity, low quality, bad anatomy, bad hands, extra fingers, watermark, text, blurry, duplicate limbs, distorted fingers, distorted face, inconsistent eyes, broken perspective, floating objects, excessive saturation, harsh contrast, banding, jpeg artifacts, noisy lines, malformed clothing, disjointed accessories, crowded composition, overly sharp highlights, wrong shadows, distorted feet, deformed joints, repetitive patterns, cropped head, cropped feet, extra sword, bent blade, black armor, oversized gems, chibi, photorealistic, 3d render"
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "three quarter rear view, head turning back toward viewer, face visible in profile, cape sweeping sideways showing navy lining, sword held low at side, natural torso twist, masterpiece, best quality, refined anime JRPG character concept art, solo adult male knight, handsome youthful face, sharp sapphire blue eyes, tousled layered pale blond hair with swept feathered locks, composed noble expression, tall athletic proportions, elegant polished white silver plate armor, fine restrained gold trim, sculpted overlapping breastplate, small blue gemstone in winged gold chest crest, high navy collar, asymmetrical layered pauldrons, engraved star and laurel emblem, articulated silver gauntlets, dark leather waist belts with gold buckles, layered hip armor, silver greaves and armored boots, long ivory tabard with gold heraldic embroidery, flowing white cape with deep navy lining and gold borders, braided gold shoulder cords, tasteful tassels, one long straight silver greatsword, wing shaped gilded crossguard, central faceted blue sapphire, navy wrapped grip, clean delicate linework, precise metal reflections, soft cel shading, controlled highlights, harmonious ivory gold navy palette, clear silhouette, full body head to toe, plain off-white background, subtle ground shadow, no scenery",
+      "seed": 20261213
+    }
+  ]
+}
