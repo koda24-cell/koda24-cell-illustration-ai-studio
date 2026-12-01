@@ -1,0 +1,82 @@
+{
+  "run_id": "reaper-pose-v5-05-poise-20261201-20261201-004937",
+  "stage": "illustration",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, heavy grain, mosaic, repetitive texture, overly saturated colors",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 20261715,
+    "prompt": "waist up, near-frontal portrait, subtle contrapposto, ribcage slightly turned relative to hips, one shoulder gently lowered, natural soft S curve through torso, relaxed fingers near waist, one ornate scythe held diagonally behind body, quietly commanding expression, elegant restrained silhouette, delicate detailing, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset over high-neck lace blouse, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, fully clothed, delicate detailed anime illustration, thin expressive lineart, soft layered shading, subtle skin tones, intricate lace and hair strands, best quality, simple light muted background"
+  },
+  "seconds": 2448.22,
+  "load_seconds": 53.74,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.0848
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 58.26
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.62,0.49)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.6169,
+          "cy": 0.4914
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0322,
+          "clipped_white": 0.0,
+          "clipped_black": 0.0
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-01T01:31:19+00:00",
+  "backend": "diffusers"
+}

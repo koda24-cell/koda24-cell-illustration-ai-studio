@@ -1,0 +1,86 @@
+{
+  "run_id": "reaper-pose-v5-05-poise-20261201-20261201-004937",
+  "job": {
+    "job_id": "reaper-pose-v5-05-poise-20261201",
+    "title": "リーパー V5 5/5 静かな正面とひねり",
+    "backend": "diffusers",
+    "time_budget_minutes": 160.0,
+    "publish": true,
+    "assign_to": {
+      "project": "kotama-no-bouken",
+      "targets": [
+        "reaper_standing"
+      ]
+    },
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 3
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, heavy grain, mosaic, repetitive texture, overly saturated colors",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 20261715
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "waist up, near-frontal portrait, subtle contrapposto, ribcage slightly turned relative to hips, one shoulder gently lowered, natural soft S curve through torso, relaxed fingers near waist, one ornate scythe held diagonally behind body, quietly commanding expression, elegant restrained silhouette, delicate detailing, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset over high-neck lace blouse, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, fully clothed, delicate detailed anime illustration, thin expressive lineart, soft layered shading, subtle skin tones, intricate lace and hair strands, best quality, simple light muted background",
+        "seed": 20261715,
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-01T00:49:37+00:00",
+  "status": "running",
+  "stages": {
+    "illustration": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "illustration",
+      "base_seed": 20261715,
+      "sec_per_candidate": 2448.223750591278,
+      "n_done": 1
+    }
+  },
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-01T00:49:37+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46548052501",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 41.71
+}
