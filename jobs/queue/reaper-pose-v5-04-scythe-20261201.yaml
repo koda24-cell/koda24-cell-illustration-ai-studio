@@ -1,0 +1,105 @@
+{
+  "job_id": "reaper-pose-v5-04-scythe-20261201",
+  "title": "リーパー V5 4/5 大鎌が映える煽り",
+  "backend": "diffusers",
+  "time_budget_minutes": 160,
+  "publish": true,
+  "assign_to": {
+    "project": "kotama-no-bouken",
+    "targets": [
+      "reaper_standing"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "scheduler": "euler",
+    "attention_slicing": true,
+    "channels_last": true,
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "seed": 20261714,
+    "negative_prompt": "nsfw, worst quality, low quality, lowres, bad anatomy, bad hands, jpeg artifacts, watermark, signature, text, extra limbs, extra horns, multiple girls, asymmetrical eyes, malformed weapon, closed eyes, full body, stiff pose, symmetrical pose, standing at attention, nude, nudity, naked, underwear, exposed torso, duplicate weapon, disconnected fingers, deformed fingers, awkward joints, heavy grain, mosaic, repetitive texture, overly saturated colors"
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "guide",
+      "op": "pose_reference",
+      "pose": {
+        "preset": "guard",
+        "joints": {
+          "r_elbow": [
+            -0.43,
+            -0.08,
+            1.42
+          ],
+          "r_wrist": [
+            -0.37,
+            -0.16,
+            1.69
+          ],
+          "l_elbow": [
+            0.33,
+            -0.1,
+            1.14
+          ],
+          "l_wrist": [
+            0.15,
+            -0.25,
+            1.03
+          ]
+        }
+      },
+      "camera": {
+        "azimuth": 26,
+        "elevation": -17,
+        "projection": "perspective",
+        "distance": 2.55,
+        "focal_mm": 42,
+        "target": [
+          0,
+          0,
+          1.22
+        ]
+      },
+      "width": 832,
+      "height": 1216
+    },
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "waist up, moderate low angle three-quarter view, one elbow lifted outward, scythe held above and to the side, blade arcing across open negative space rather than hiding face, slight forward torso lean, believable grip, elegant confident gaze, sleeves and veil flowing naturally, 1girl, solo, adult, delicate pale face, crimson eyes, wispy silver hair, elf ears, curved black horns, red white black roses, purple butterfly hairpin, black lace veil, fitted black corset over high-neck lace blouse, long lace sleeves, crimson-lined gothic gown, waist roses, silver chains, ornate scythe, fully clothed, delicate detailed anime illustration, thin expressive lineart, soft layered shading, subtle skin tones, intricate lace and hair strands, best quality, simple light muted background",
+      "seed": 20261714,
+      "controlnet": {
+        "id": "controlnet-openpose-sdxl-xinsir",
+        "image": "stage:guide",
+        "scale": 0.32
+      }
+    }
+  ]
+}
