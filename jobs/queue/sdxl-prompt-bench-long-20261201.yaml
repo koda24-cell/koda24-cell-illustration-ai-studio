@@ -1,0 +1,50 @@
+{
+  "job_id": "sdxl-prompt-bench-long-20261201",
+  "title": "SDXL長文比較 長文",
+  "backend": "diffusers",
+  "time_budget_minutes": 150,
+  "publish": true,
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 1
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "scheduler": "euler",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 832,
+    "height": 1216,
+    "steps": 20,
+    "cfg": 4.5,
+    "seed": 20261201,
+    "negative_prompt": "nsfw, nudity, low quality, bad anatomy, bad hands, extra fingers, watermark, text, blurry, duplicate limbs, distorted fingers, distorted face, inconsistent eyes, broken perspective, floating objects, excessive saturation, harsh contrast, banding, jpeg artifacts, noisy lines, malformed clothing, disjointed accessories, crowded composition, overly sharp highlights, wrong shadows, duplicated books, uneven window frames, smeared details, illegible symbols, unnatural skin tones, distorted feet, deformed joints, repetitive patterns"
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "adult adventurer, fully clothed, blue coat, brown boots, silver hair, green eyes, standing in a quiet library, delicate anime illustration, fine lineart, soft shading, high quality, intricate carved wooden shelves, warm afternoon light from a tall arched window, floating dust particles, neat stacks of books on an oak table, blue enamel brooch, golden embroidery around the cuffs, subtle reflections on polished brass, a small closed red book held in the left hand, gentle expression, layered fabric folds, clear silhouette, muted harmonious colors, carefully drawn fingers, natural perspective, detailed background, restrained highlights",
+      "seed": 20261201
+    }
+  ]
+}
