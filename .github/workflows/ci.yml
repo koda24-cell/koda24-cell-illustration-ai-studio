@@ -83,6 +83,39 @@ jobs:
           cat q/eicar.json
           test "$rc" = "1" && grep -q QUARANTINED_DETECTION q/eicar.json
           echo "ClamAV gate OK"
+      - name: Verify pinned Reaper source (read-only, no generation)
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/gemini-edit-bundle-20261202'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reaper-source" reaper-source-report
+          src="$RUNNER_TEMP/reaper-source/original.png"
+          curl --fail --silent --show-error --location --max-time 60 --max-filesize 1000000 'https://raw.githubusercontent.com/koda24-cell/kotama-no-bouken/9cad21ca300f743d4179e853e3c8e55c2a8e340b/assets/characters/%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88131.3.png' -o "$src"
+          python -m studio scan "$src" --log reaper-source-report/scan.log > reaper-source-report/scan.json
+          python - "$src" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          from PIL import Image
+          p=Path(sys.argv[1]); data=p.read_bytes()
+          blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          assert len(data)==562514 and blob=='5054737fe9f0c6280a68b9be0b462e253d1eac5a'
+          scan=json.loads(Path('reaper-source-report/scan.json').read_text())
+          assert scan['status']=='SAFETY_CHECK_OK'
+          with Image.open(p, formats=['PNG']) as im:
+              im.verify()
+          with Image.open(p, formats=['PNG']) as im:
+              assert im.width*im.height <= 4194304 and getattr(im,'n_frames',1)==1
+              im.load()
+              report={'source_commit':'9cad21ca300f743d4179e853e3c8e55c2a8e340b','git_blob':blob,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'format':im.format,'size':list(im.size),'mode':im.mode,'profile_present':bool(im.info.get('icc_profile')),'source_scan':'SAFETY_CHECK_OK','edit_status':'WAITING_FOR_NATIVE_GEMINI_OUTPUT','approval':'NOT_APPROVED'}
+          Path('reaper-source-report/source.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report))
+          PY
+      - name: Save source verification metadata only
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/gemini-edit-bundle-20261202'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reaper-source-report
+          path: reaper-source-report/
+          retention-days: 14
       - name: Fix cache permissions
         if: always()
         run: sudo chmod -R a+rX /var/lib/clamav || true
