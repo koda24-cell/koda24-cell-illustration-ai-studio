@@ -1,0 +1,83 @@
+{
+  "run_id": "cleric-kaf-v1-01-standing-20261202-20261202-000324",
+  "job_id": "cleric-kaf-v1-01-standing-20261202",
+  "title": "機装神官V1 正面・全身立ち絵",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 45.5
+  },
+  "created_at": "2026-12-02T00:03:24+00:00",
+  "finished_at": "2026-12-02T00:22:08+00:00",
+  "elapsed_min": 18.75,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "illustration": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 2026120241,
+          "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, full body, standing, three-quarter front view, weapon resting beside her, relaxed hand, white background, soft directional light, subtle contact shadow, clean silhouette, white theme, adult woman, solo, long ash silver hair, delicate pale face, pale rose eyes, half-closed eyes, closed mouth, black nun veil, white forehead band, white wimple, white clerical mantle, black cross on chest, long black clerical robe, angular layered hem, asymmetric gothic armor, ornate mechanical gauntlets, articulated black armored greaves, pointed armored boots, single oversized fictional black ceremonial gun, religious science fantasy, monochrome black white and warm gray, fine hair strands, crisp angular fabric folds, restrained metallic highlights"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": true,
+  "assign_to": {},
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46774970205"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 45.5,
+    "generations": 1,
+    "first_generation_seconds": 1068.94,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
