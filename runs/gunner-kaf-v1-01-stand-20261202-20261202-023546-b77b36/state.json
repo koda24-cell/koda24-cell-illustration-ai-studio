@@ -1,0 +1,70 @@
+{
+  "run_id": "gunner-kaf-v1-01-stand-20261202-20261202-023546-b77b36",
+  "job": {
+    "job_id": "gunner-kaf-v1-01-stand-20261202",
+    "title": "ガンナーV1 静かな立ち姿・振り返り",
+    "backend": "diffusers",
+    "time_budget_minutes": 149.99999999081666,
+    "publish": true,
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 1
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 2026120261
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "very awa, 1boy, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, full body, standing, contrapposto, looking back over shoulder, one foot forward, both arms lowered apart holding pistols, cape sweeping sideways in the wind, three-quarter rear view, calm expression, adult androgynous young man, solo, slender elegant silhouette, pale ash blond short layered bob, long side swept bangs covering one eye, loose hair strands, delicate face, high collar charcoal black shoulder cape, long flowing slate blue lining, ivory gathered blouse, puff sleeves tied at elbows, fitted dark waistcoat, slim charcoal trousers, diagonal leather belts, ornate antique brass buckles, twin thigh holsters, brown fingerless gloves, tall worn brown leather boots with folded cuffs and gold filigree, two elegant fictional antique fantasy pistols with dark long barrels and engraved brass decoration, restrained muted earth tones, warm ivory and desaturated blue gray, delicate fine linework, subtle painterly shading, crisp fabric folds, restrained metallic highlights, white theme, soft reflected light, pale minimal background, character concept illustration",
+        "seed": 2026120261,
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-02T02:35:49+00:00",
+  "status": "running",
+  "stages": {},
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-02T02:35:49+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46795728633",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 0.0
+}
