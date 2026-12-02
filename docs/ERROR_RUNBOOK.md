@@ -27,3 +27,9 @@ Actions のジョブ自体が 6 時間で強制終了された場合も、15 分
 - 成功例の物理RAM 15983 MiB、生成プロセス peak RSS 約15000 MiB、swap 15359 MiB。OOM/ランナー消失が仮説であり、並列数や長文が原因と断定しない。
 - ホスト側の診断ラッパーが開始・5分毎・終了の数値だけを studio-runs の diagnostics/<run>/<attempt>/<key>/ に追記し、ローカル診断Artifactも保存。Docker OOMKilled / cgroup oom_kill はOOMの証拠、137だけならSIGKILL_UNCONFIRMED。ランナー全損の場合は最終heartbeatまでしか保証できない。
 - 最初の候補前のstate checkpointを追加。診断の失敗は制作を中止させない。モデル・画質・並列数・費用設定は変更しない。実機動作はPR検証待ち。
+
+## 品質優先の復旧（2026-12-02）
+- 対象は固定seed・単一txt2img・1候補1ラウンド・ControlNet/IP-Adapterなし。初回は従来通り。OOM例外/137/明示OOM証拠の場合だけ新しいプロセスで再試行。137はOOM確定ではない。
+- 1回目同条件、2回目attention slicing、3回目さらに縮小（832×1216なら768×1152）。元プロンプト、seed、モデル、FP32、stepsを維持。ジョブのmax_error_retries（最大3）に従う。未完了候補のPNGが存在すれば自動再生成しない。既存の複数ステージや再開は従来経路。残り予算45分未満では追加再試行しない。全ランナー消失時は外部再実行が必要（自動化未実装）。
+- 追加swapは16GiBを優先、/mntの空き10GiBを残せない場合は12GiB以下。VAE tilingは従来から有効。Attention slicingは速度低下・微小な数値差の可能性。長文を切り捨てない。
+- PR #32 の長文実装と実制作で使ったstderr修正も統合候補に含める。実生成の成功率改善・再試行実機は未検証。

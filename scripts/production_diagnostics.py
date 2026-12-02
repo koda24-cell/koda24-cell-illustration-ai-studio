@@ -146,7 +146,8 @@ def run(command):
         return last
     def save(event, rc=None):
         nonlocal seq
-        record = {"event": event, "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        record = {"production_run_id": os.environ.get("STUDIO_DIAG_RUN_ID", ""),
+                  "recovery_tier": os.environ.get("STUDIO_RECOVERY_TIER", "0"), "event": event, "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                   "elapsed_seconds": round(time.monotonic() - started, 1),
                   "sample": last, "min_host_available_kib": min_available,
                   "max_cgroup_bytes": max_cgroup, "cgroup_oom_kill_seen": oom_seen}

@@ -179,7 +179,7 @@ jobs:
           if [ -n "$RESUME" ]; then
             python3 scripts/production_diagnostics.py bash scripts/in_image.sh python -m studio run --resume "$RESUME" "${args[@]}" | tee run_out.json
           else
-            python3 scripts/production_diagnostics.py bash scripts/in_image.sh python -m studio run "${{ steps.job.outputs.job }}" "${args[@]}" | tee run_out.json
+            python3 scripts/production_recovery.py "${{ steps.job.outputs.job }}" "$TB" | tee run_out.json
           fi
           rc=${PIPESTATUS[0]}
           echo "exit=$rc" >> "$GITHUB_OUTPUT"

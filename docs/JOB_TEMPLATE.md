@@ -72,3 +72,6 @@ python -m studio rerun runs/<run_id>/stages/<stage>/r02_c1.json --job-id reuse-1
 
 ## 品質優先テンプレート
 `jobs/templates/quality-character.yaml` は自動改善付きの候補生成と任意の修正工程を組み合わせる雛形。キューには置いていない。修正マスクは実画像を確認して指定し、不要な修正や Hires は有効化しない。詳細は [QUALITY_PIPELINE.md](QUALITY_PIPELINE.md)。
+
+### SDXL 長文プロンプト
+既存の `prompt` と `negative_prompt` をそのまま指定する。最大300内容トークン/各CLIP tokenizer。短文は従来経路、75超は自動分割。上限超過はエラー。Actionsログの `STUDIO_PROMPT` で事前トークン数、分割窓数、生成中の実測ベースETA、実時間・peak RSSを確認できる。長文はCPU時間・RAMが増える場合があり、ETAはdenoiseのみでVAEデコード・保存を含まない。絵柄一致・長文の全指示の視覚反映は未検証。
