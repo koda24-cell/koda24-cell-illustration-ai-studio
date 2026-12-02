@@ -104,7 +104,7 @@ def prepare(folder,out,fixture=False):
                 e=al.require_image(i,role)
                 if not e.public_ok or not e.derivatives_public_ok:
                     raise ValueError("Explicit public derivative permission required")
-            paths,_=allowed_paths(ids,work)
+            paths,input_scan=allowed_paths(ids,work)
             if any(sha256_file(p)!=q["files"][n] for p,n in zip(paths,NAMES)):
                 raise ValueError("Bundle is not the registered input")
         result=work/"result"
@@ -113,6 +113,7 @@ def prepare(folder,out,fixture=False):
             scan=clamscan(list(result.glob("*.png")))
             if scan["status"]!="SAFETY_CHECK_OK":
                 raise ValueError("BLOCKED_UNSCANNED")
+            report["input_scan"]=input_scan
             report["output_scan"]=scan
         shutil.copyfile(folder/"edit_request.json",result/"edit_request.json")
         report["request"]=q
