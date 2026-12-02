@@ -1,0 +1,101 @@
+{
+  "run_id": "knight-greatshield-v1-05-protect-20261202-20261202-043900-0c6f0e",
+  "stage": "illustration",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 2026120285,
+    "prompt": "very awa, 1boy, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, full body, one knee lowered, enormous shield planted against ground, left shoulder leaning into shield, right hand holding sword outward beside shield, protective stance, stable grounded silhouette, adult handsome masculine knight, solo, tall broad shoulders, athletic build, long flowing golden blond hair, blue eyes, stern noble face, blackened steel full plate armor, polished silver edges, engraved gothic filigree, articulated gauntlets and leg armor, deep burgundy embroidered cape, one enormous elongated pointed tower shield in left hand, shield nearly body height, black steel shield face, thick bright silver rim, ornate symmetrical gothic relief, small crimson gemstone accents, one straight longsword in right hand, physically convincing grip, weighted armor, flowing hair and cloth, precise delicate linework, subtle painterly shading, crisp metal reflections, restrained muted black silver burgundy palette, isolated full body, pure white background, entire shield and boots visible, character concept illustration"
+  },
+  "seconds": 2095.02,
+  "load_seconds": 28.99,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.1617
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 85.4987
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.51,0.50)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.5139,
+          "cy": 0.4988
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0714,
+          "clipped_white": 0.0009,
+          "clipped_black": 0.0
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-02T05:14:39+00:00",
+  "backend": "diffusers",
+  "prompt_report": {
+    "mode": "chunked",
+    "tokens": [
+      {
+        "positive": 228,
+        "negative": 23
+      },
+      {
+        "positive": 228,
+        "negative": 23
+      }
+    ],
+    "windows": 4,
+    "context_tokens": 308,
+    "max_content_tokens": 300,
+    "encoding_seconds": 30.47,
+    "generation_seconds": 2085.95,
+    "peak_rss_mib": 15034.9
+  }
+}
