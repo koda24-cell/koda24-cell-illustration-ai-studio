@@ -1,0 +1,53 @@
+{
+  "job_id": "lava-golem-standing-v1-20261202",
+  "title": "溶岩ゴーレムV1 戦闘立ち絵",
+  "backend": "diffusers",
+  "time_budget_minutes": 149.99999998948334,
+  "publish": true,
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 1
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, human, human face, clothing, armor, robot, scenery, multiple monsters, cropped limbs, text",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 2026120291
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "very awa, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, solo monster, gigantic volcanic lava rock golem, nonhuman elemental creature, full body, powerful low wide battle stance, one enormous open rocky hand thrust toward viewer with dramatic foreshortening, other hand clenched into massive fist, thick short legs planted firmly, extremely broad hunched shoulders, small angular head embedded between shoulders, fierce glowing yellow eyes, luminous diamond rune on forehead, jagged layered dark brown basalt boulders forming entire body, irregular angular fractured rock plates, vivid incandescent orange molten magma flowing through deep cracks between rocks, bright yellow white molten core in chest and palms, sharp volcanic crystal-like rock spikes on back, swirling ribbons of fire, few floating rock fragments, warm reflected orange light along rough stone edges, rich painterly mineral textures, precise faceted rock planes, deep warm shadows, strong readable silhouette, Japanese fantasy RPG enemy battle sprite, detailed hand-painted illustration, no human features, isolated on pure white background, entire monster visible including feet and hands, no environment",
+      "seed": 2026120291,
+      "model": "obsession-illustrious-xl-v-pred-v1-1"
+    }
+  ]
+}
