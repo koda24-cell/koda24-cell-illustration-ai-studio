@@ -1,0 +1,50 @@
+{
+  "job_id": "adult-character-pose-study-05-20261202",
+  "title": "キャラクターポーズ研究 05 歩行",
+  "backend": "diffusers",
+  "time_budget_minutes": 159.99999998815,
+  "publish": false,
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, nude, nudity, naked, lingerie, transparent clothing, sexualized pose, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 20261204
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "fully dressed adult woman, beautiful anime character, mature face, chestnut hair, warm expression, walking along a garden path, side profile, full body, eye-level camera, natural body proportions, elegant detailed anime illustration, soft daylight, fine expressive lineart, painterly shading, simple scenic background",
+      "seed": 20261204,
+      "model": "obsession-illustrious-xl-v-pred-v1-1"
+    }
+  ]
+}
