@@ -54,7 +54,7 @@
     ]
   },
   "created_at": "2026-12-02T00:03:27+00:00",
-  "status": "running",
+  "status": "completed",
   "stages": {
     "illustration": {
       "status": "done",
@@ -133,8 +133,10 @@
       "started_at": "2026-12-02T00:03:27+00:00",
       "resumed": false,
       "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46774970205",
-      "runtime": "docker"
+      "runtime": "docker",
+      "ended_at": "2026-12-02T00:39:15+00:00"
     }
   ],
-  "elapsed_total_min": 35.79
+  "elapsed_total_min": 35.81,
+  "finished_at": "2026-12-02T00:39:15+00:00"
 }
