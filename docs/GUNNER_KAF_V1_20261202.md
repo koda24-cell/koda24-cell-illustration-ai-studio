@@ -1,0 +1,3 @@
+# Gunner V1 — four independent pose studies
+
+User supplied visual reference in chat (not uploaded to public Git). Reuse exact successful cleric V2 generation parameters, Kaf tag prefix (change 1girl to 1boy), original negative, text-only long prompts, independent seeds. Androgynous adult male is an interpretation of reference, not a fixed user canon. Four variants: standing, sprint, leap, lunge. Preserve muted ivory, charcoal, slate blue, leather and brass, two ornate fictional antique pistols, full-body silhouette. No ControlNet, IP-Adapter, additional models, paid resources, game promotion, or automatic approval. Prior cleric run 46784356797 had 3 successes and 1 failure; current run results require actual checks.
