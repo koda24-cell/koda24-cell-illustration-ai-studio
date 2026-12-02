@@ -1,0 +1,83 @@
+{
+  "run_id": "gunner-kaf-v1-01-stand-20261202-20261202-023546-b77b36",
+  "job_id": "gunner-kaf-v1-01-stand-20261202",
+  "title": "ガンナーV1 静かな立ち姿・振り返り",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 33.9
+  },
+  "created_at": "2026-12-02T02:35:49+00:00",
+  "finished_at": "2026-12-02T03:12:28+00:00",
+  "elapsed_min": 36.68,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "illustration": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 2026120261,
+          "prompt": "very awa, 1boy, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, full body, standing, contrapposto, looking back over shoulder, one foot forward, both arms lowered apart holding pistols, cape sweeping sideways in the wind, three-quarter rear view, calm expression, adult androgynous young man, solo, slender elegant silhouette, pale ash blond short layered bob, long side swept bangs covering one eye, loose hair strands, delicate face, high collar charcoal black shoulder cape, long flowing slate blue lining, ivory gathered blouse, puff sleeves tied at elbows, fitted dark waistcoat, slim charcoal trousers, diagonal leather belts, ornate antique brass buckles, twin thigh holsters, brown fingerless gloves, tall worn brown leather boots with folded cuffs and gold filigree, two elegant fictional antique fantasy pistols with dark long barrels and engraved brass decoration, restrained muted earth tones, warm ivory and desaturated blue gray, delicate fine linework, subtle painterly shading, crisp fabric folds, restrained metallic highlights, white theme, soft reflected light, pale minimal background, character concept illustration"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": true,
+  "assign_to": {},
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46795728633"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 33.9,
+    "generations": 1,
+    "first_generation_seconds": 2140.0,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
