@@ -21,3 +21,9 @@
 | `SECRET_MISSING` / `AUTH` | Secret 未設定・拒否 | 停止 | Secrets を設定（値をログに出さない） |
 
 Actions のジョブ自体が 6 時間で強制終了された場合も、15 分ごとの途中保存までは `studio-runs` に残ります。
+
+## 生成途中のランナー消失・強制終了（2026-12-02 診断強化案）
+- 4実行（V6/V7/V8/神官V1）20候補中6失敗。全6件は検証成功後の production step が in_progress のまま job failure、後続保存・post step 未開始。ログ取得 BlobNotFound、studio-runs の該当成果なし。原因確定不可。
+- 成功例の物理RAM 15983 MiB、生成プロセス peak RSS 約15000 MiB、swap 15359 MiB。OOM/ランナー消失が仮説であり、並列数や長文が原因と断定しない。
+- ホスト側の診断ラッパーが開始・5分毎・終了の数値だけを studio-runs の diagnostics/<run>/<attempt>/<key>/ に追記し、ローカル診断Artifactも保存。Docker OOMKilled / cgroup oom_kill はOOMの証拠、137だけならSIGKILL_UNCONFIRMED。ランナー全損の場合は最終heartbeatまでしか保証できない。
+- 最初の候補前のstate checkpointを追加。診断の失敗は制作を中止させない。モデル・画質・並列数・費用設定は変更しない。実機動作はPR検証待ち。

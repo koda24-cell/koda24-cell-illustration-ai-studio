@@ -197,6 +197,7 @@ class Session:
 
         final_status = "completed"
         try:
+            self.save_state(force_ckpt=True)  # retain initial state before first candidate
             for stage in self.job["stages"]:
                 ss = self.state["stages"].setdefault(stage["name"], {"status": "pending", "rounds": []})
                 if ss["status"] == "done":
