@@ -1,0 +1,152 @@
+{
+  "job": {
+    "operations": [
+      {
+        "name": "doc_open",
+        "arguments": {
+          "path": "before.png"
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "id": "layer.new.layer",
+          "params": {
+            "name": "Color accent"
+          }
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "id": "select.all",
+          "params": {}
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "id": "edit.fill",
+          "params": {
+            "color": "#5ae09d"
+          }
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "id": "select.rect",
+          "params": {
+            "x": 16,
+            "y": 12,
+            "width": 32,
+            "height": 24,
+            "ellipse": true
+          }
+        }
+      },
+      {
+        "name": "command_run",
+        "arguments": {
+          "id": "layer.layerMask.revealSelection",
+          "params": {}
+        }
+      },
+      {
+        "name": "doc_inspect",
+        "arguments": {}
+      },
+      {
+        "name": "doc_save",
+        "arguments": {
+          "path": "editable.pcraft"
+        }
+      },
+      {
+        "name": "doc_export",
+        "arguments": {
+          "path": "after.png"
+        }
+      },
+      {
+        "name": "doc_open",
+        "arguments": {
+          "path": "editable.pcraft"
+        }
+      },
+      {
+        "name": "doc_inspect",
+        "arguments": {}
+      },
+      {
+        "name": "doc_export",
+        "arguments": {
+          "path": "reopened.png"
+        }
+      },
+      {
+        "name": "doc_open",
+        "arguments": {
+          "path": "editable.pcraft"
+        }
+      },
+      {
+        "name": "doc_save",
+        "arguments": {
+          "path": "format.psd"
+        }
+      },
+      {
+        "name": "doc_open",
+        "arguments": {
+          "path": "format.psd"
+        }
+      },
+      {
+        "name": "doc_export",
+        "arguments": {
+          "path": "format-psd.png"
+        }
+      },
+      {
+        "name": "doc_open",
+        "arguments": {
+          "path": "editable.pcraft"
+        }
+      },
+      {
+        "name": "doc_save",
+        "arguments": {
+          "path": "format.psb"
+        }
+      },
+      {
+        "name": "doc_open",
+        "arguments": {
+          "path": "format.psb"
+        }
+      },
+      {
+        "name": "doc_export",
+        "arguments": {
+          "path": "format-psb.png"
+        }
+      }
+    ]
+  },
+  "stages": {
+    "edit": {
+      "status": "done",
+      "stop_reason": "native roundtrip",
+      "best": {
+        "image": "after.png"
+      },
+      "comparison": "comparison.png",
+      "rounds": [
+        {
+          "candidates": []
+        }
+      ]
+    }
+  }
+}
