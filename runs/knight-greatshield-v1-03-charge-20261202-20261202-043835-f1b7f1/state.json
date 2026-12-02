@@ -1,0 +1,70 @@
+{
+  "run_id": "knight-greatshield-v1-03-charge-20261202-20261202-043835-f1b7f1",
+  "job": {
+    "job_id": "knight-greatshield-v1-03-charge-20261202",
+    "title": "大盾騎士V1 突進",
+    "backend": "diffusers",
+    "time_budget_minutes": 149.99999999081666,
+    "publish": true,
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 1
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 2026120283
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "very awa, 1boy, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, full body, charging forward with massive shield angled ahead, torso leaning strongly forward, long running stride, rear foot lifted, right hand carrying sword behind, cape streaming backward, three-quarter side view, adult handsome masculine knight, solo, tall broad shoulders, athletic build, long flowing golden blond hair, blue eyes, stern noble face, blackened steel full plate armor, polished silver edges, engraved gothic filigree, articulated gauntlets and leg armor, deep burgundy embroidered cape, one enormous elongated pointed tower shield in left hand, shield nearly body height, black steel shield face, thick bright silver rim, ornate symmetrical gothic relief, small crimson gemstone accents, one straight longsword in right hand, physically convincing grip, weighted armor, flowing hair and cloth, precise delicate linework, subtle painterly shading, crisp metal reflections, restrained muted black silver burgundy palette, isolated full body, pure white background, entire shield and boots visible, character concept illustration",
+        "seed": 2026120283,
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-02T04:38:37+00:00",
+  "status": "running",
+  "stages": {},
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-02T04:38:37+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46810947421",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 0.0
+}
