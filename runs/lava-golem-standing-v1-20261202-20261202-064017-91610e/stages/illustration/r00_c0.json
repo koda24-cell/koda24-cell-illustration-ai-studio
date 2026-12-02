@@ -1,0 +1,101 @@
+{
+  "run_id": "lava-golem-standing-v1-20261202-20261202-064017-91610e",
+  "stage": "illustration",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, human, human face, clothing, armor, robot, scenery, multiple monsters, cropped limbs, text",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 2026120291,
+    "prompt": "very awa, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, solo monster, gigantic volcanic lava rock golem, nonhuman elemental creature, full body, powerful low wide battle stance, one enormous open rocky hand thrust toward viewer with dramatic foreshortening, other hand clenched into massive fist, thick short legs planted firmly, extremely broad hunched shoulders, small angular head embedded between shoulders, fierce glowing yellow eyes, luminous diamond rune on forehead, jagged layered dark brown basalt boulders forming entire body, irregular angular fractured rock plates, vivid incandescent orange molten magma flowing through deep cracks between rocks, bright yellow white molten core in chest and palms, sharp volcanic crystal-like rock spikes on back, swirling ribbons of fire, few floating rock fragments, warm reflected orange light along rough stone edges, rich painterly mineral textures, precise faceted rock planes, deep warm shadows, strong readable silhouette, Japanese fantasy RPG enemy battle sprite, detailed hand-painted illustration, no human features, isolated on pure white background, entire monster visible including feet and hands, no environment"
+  },
+  "seconds": 2298.79,
+  "load_seconds": 38.88,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.1565
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 89.8271
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.51,0.53)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.5112,
+          "cy": 0.5325
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0781,
+          "clipped_white": 0.0471,
+          "clipped_black": 0.0
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-02T07:19:31+00:00",
+  "backend": "diffusers",
+  "prompt_report": {
+    "mode": "chunked",
+    "tokens": [
+      {
+        "positive": 241,
+        "negative": 44
+      },
+      {
+        "positive": 241,
+        "negative": 44
+      }
+    ],
+    "windows": 4,
+    "context_tokens": 308,
+    "max_content_tokens": 300,
+    "encoding_seconds": 69.8,
+    "generation_seconds": 2280.25,
+    "peak_rss_mib": 15092.6
+  }
+}
