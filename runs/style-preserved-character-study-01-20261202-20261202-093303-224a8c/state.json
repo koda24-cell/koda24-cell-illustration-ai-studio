@@ -58,12 +58,90 @@
   "stages": {
     "illustration": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 832,
+            "height": 1216,
+            "steps": 24,
+            "cfg": 4.5,
+            "scheduler": "euler",
+            "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
+            "denoise": 0.5,
+            "model": "obsession-illustrious-xl-v-pred-v1-1",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "v_prediction",
+            "zero_terminal_snr": true,
+            "guidance_rescale": 0.7,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 2026120241,
+            "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, adult woman, solo, fully dressed, beautiful face, full-figured adult build, full body, standing, three-quarter front view, relaxed hands, white background, soft directional light, subtle contact shadow, clean silhouette, fine hair strands, crisp angular fabric folds, restrained highlights, detailed fashion design"
+          },
+          "candidates": [
+            {
+              "image": "stages/illustration/r00_c0.png",
+              "score": 1.0,
+              "seconds": 2446.5425083637238
+            }
+          ],
+          "best": "stages/illustration/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "illustration",
       "base_seed": 2026120241,
       "sec_per_candidate": 2446.5425083637238,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 2026120241,
+          "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, adult woman, solo, fully dressed, beautiful face, full-figured adult build, full body, standing, three-quarter front view, relaxed hands, white background, soft directional light, subtle contact shadow, clean silhouette, fine hair strands, crisp angular fabric folds, restrained highlights, detailed fashion design"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/illustration/r00_c0.png",
+      "next_params": {
+        "width": 832,
+        "height": 1216,
+        "steps": 24,
+        "cfg": 4.5,
+        "scheduler": "euler",
+        "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
+        "denoise": 0.5,
+        "model": "obsession-illustrious-xl-v-pred-v1-1",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "v_prediction",
+        "zero_terminal_snr": true,
+        "guidance_rescale": 0.7,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 2026120241,
+        "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, adult woman, solo, fully dressed, beautiful face, full-figured adult build, full body, standing, three-quarter front view, relaxed hands, white background, soft directional light, subtle contact shadow, clean silhouette, fine hair strands, crisp angular fabric folds, restrained highlights, detailed fashion design"
+      }
     }
   },
   "errors_recovered": 0,
@@ -76,5 +154,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 41.54
+  "elapsed_total_min": 41.68
 }
