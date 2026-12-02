@@ -1,0 +1,53 @@
+{
+  "version": "photocraft-cli 0.23.1 (45066c482, 2026-11-12)",
+  "mcp": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {
+      "resources": {},
+      "tools": {}
+    },
+    "serverInfo": {
+      "name": "photocraft",
+      "version": "0.23.1"
+    },
+    "instructions": "PhotoCraft image editor. Start with doc_new/doc_open, discover ids and parameter docs with command_list, edit with command_run or command_batch (one history step per command). Inspect with doc_inspect and render_preview; doc_save writes native .pcraft or exports by extension. File paths are relative to the read/write roots granted at launch. ui_inspect/ui_screenshot and other ui_* tools require bridge mode. Read photocraft://document and photocraft://commands for live JSON state."
+  },
+  "seconds": 0.63,
+  "quality": null,
+  "engine": "photocraft",
+  "outputs": {
+    "editable.pcraft": {
+      "sha256": "aecbe464a6bb4038538d51c05fc97e58b369103a5979448267b29b6322bd08dd",
+      "bytes": 3970383
+    },
+    "after.png": {
+      "sha256": "ec9179f353852512e74f80605c17653a352e3e929dbbc75ca9aed71a916a21f9",
+      "bytes": 1410113,
+      "size": [
+        832,
+        1216
+      ],
+      "mode": "RGB"
+    },
+    "reopened.png": {
+      "sha256": "ec9179f353852512e74f80605c17653a352e3e929dbbc75ca9aed71a916a21f9",
+      "bytes": 1410113,
+      "size": [
+        832,
+        1216
+      ],
+      "mode": "RGB"
+    }
+  },
+  "source": {
+    "run_id": "gunner-kaf-v1-04-lunge-20261202-20261202-023522-db5b1a",
+    "stage": "illustration",
+    "actions_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46795728633",
+    "sha256": "f0944ed01403e47901ac0b69952852efc7f135498e9d1bcdf7623734b6d0721c",
+    "scan": "SAFETY_CHECK_OK"
+  },
+  "native_roundtrip": true,
+  "actions_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46801723844",
+  "approval": "pending",
+  "editable": "editable.pcraft"
+}
