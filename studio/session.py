@@ -197,6 +197,7 @@ class Session:
 
         final_status = "completed"
         try:
+            self.save_state(force_ckpt=True)  # retain initial state before first candidate
             for stage in self.job["stages"]:
                 ss = self.state["stages"].setdefault(stage["name"], {"status": "pending", "rounds": []})
                 if ss["status"] == "done":
@@ -237,6 +238,13 @@ class Session:
         """最大3回まで復旧・再試行。致命的エラーは即停止。"""
         limit = int(self.job["limits"]["max_error_retries"])
         params = copy.deepcopy(params)
+        from .recovery import eligible, params_for_tier
+        host_recovery = os.environ.get("STUDIO_HOST_RECOVERY") == "1" and eligible(self.job)
+        if host_recovery:
+            tier = int(os.environ.get("STUDIO_RECOVERY_TIER", "0"))
+            params = params_for_tier(params, tier)
+            self.log("recovery_tier", tier=tier, width=params.get("width"), height=params.get("height"),
+                     attention_slicing=params.get("attention_slicing", False))
         while True:
             try:
                 return self.backend.run(op, params, inputs), params
@@ -247,6 +255,8 @@ class Session:
                 append_jsonl(self.dir / "errors.jsonl", rec)
                 if info["fatal"]:
                     raise exc if isinstance(exc, StudioError) else StudioError(info["code"], info["analysis"])
+                if host_recovery and info["code"] == "OOM":
+                    raise StudioError("OOM", "memory allocation failed; fresh-process recovery") from exc
                 if self.state["errors_recovered"] >= limit:
                     raise StudioError("RETRY_EXHAUSTED",
                                       f"再試行上限（{limit}回）に達しました。最後のエラー: {info['analysis']}")
@@ -335,6 +345,9 @@ class Session:
                         "params": used, "seconds": round(secs, 2), "load_seconds": round(load_secs, 2),
                         "evaluation": evaluation, "created_at": now_iso(),
                         "backend": self.job["backend"]}
+                prompt_report = getattr(self.backend, "last_prompt_report", None)
+                if prompt_report is not None:
+                    meta["prompt_report"] = copy.deepcopy(prompt_report)
                 _save_png(img, self.dir / rel, {"params": used, "op": stage["op"]})
                 spec = self.job["evaluation"].get("vision_review")
                 if spec:

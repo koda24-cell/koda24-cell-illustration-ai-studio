@@ -122,7 +122,10 @@ def cmd_scan(a) -> int:
 def cmd_job_validate(a) -> int:
     job = jobspec.load_job(a.job)
     v = jobspec.validate_against_allowlist(job, Allowlist.load())
-    _print({"ok": True, "job_id": job["job_id"], "stages": [s["name"] for s in job["stages"]], **v})
+    from .recovery import eligible
+    _print({"ok": True, "job_id": job["job_id"], "stages": [s["name"] for s in job["stages"]],
+            "time_budget_minutes": job["time_budget_minutes"], "host_recovery": eligible(job),
+            "max_error_retries": job["limits"]["max_error_retries"], **v})
     return 0
 
 

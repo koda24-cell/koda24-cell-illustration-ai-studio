@@ -168,6 +168,8 @@ jobs:
         id: run
         env:
           STUDIO_INPUT_KEY: ${{ secrets.STUDIO_INPUT_KEY }}
+          STUDIO_DIAG_TOKEN: ${{ github.token }}
+          STUDIO_DIAG_JOB: ${{ inputs.job || inputs.resume_run_id }}
           RESUME: ${{ inputs.resume_run_id }}
           TB: ${{ inputs.time_budget }}
         run: |
@@ -175,14 +177,26 @@ jobs:
           args=()
           [ -n "$TB" ] && args+=(--time-budget "$TB")
           if [ -n "$RESUME" ]; then
-            bash scripts/in_image.sh python -m studio run --resume "$RESUME" "${args[@]}" | tee run_out.json
+            python3 scripts/production_diagnostics.py bash scripts/in_image.sh python -m studio run --resume "$RESUME" "${args[@]}" | tee run_out.json
           else
-            bash scripts/in_image.sh python -m studio run "${{ steps.job.outputs.job }}" "${args[@]}" | tee run_out.json
+            python3 scripts/production_recovery.py "${{ steps.job.outputs.job }}" "$TB" | tee run_out.json
           fi
           rc=${PIPESTATUS[0]}
           echo "exit=$rc" >> "$GITHUB_OUTPUT"
+          diag_key=$(find .studio-diagnostics -mindepth 1 -maxdepth 1 -type d -printf "%f\\n" 2>/dev/null | head -n 1)
+          echo "diag_key=$diag_key" >> "$GITHUB_OUTPUT"
           echo "run_id=$(jq -r .run_id run_out.json 2>/dev/null)" >> "$GITHUB_OUTPUT"
           echo "status=$(jq -r .status run_out.json 2>/dev/null)" >> "$GITHUB_OUTPUT"
+      - name: Preserve local production diagnostics
+        continue-on-error: true
+        if: always() && steps.run.outputs.diag_key != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.run.outputs.diag_key }}
+          path: .studio-diagnostics/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Final save to studio-runs (with timings)
         if: always() && steps.run.outputs.run_id != '' && steps.run.outputs.run_id != 'null'
         env:

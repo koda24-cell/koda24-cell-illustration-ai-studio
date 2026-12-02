@@ -7,10 +7,15 @@ ws="${GITHUB_WORKSPACE:-$PWD}"
 envs=()
 for n in GITHUB_TOKEN GITHUB_REPOSITORY GITHUB_OUTPUT_IN GITHUB_RUN_ID GITHUB_SERVER_URL \
          CIVITAI_API_TOKEN HF_TOKEN STUDIO_INPUT_KEY STUDIO_RUNS_REPO STUDIO_RUNS_DIR STUDIO_LEDGER_FILE \
-         STUDIO_CHECKPOINT_CMD STUDIO_CHECKPOINT_INTERVAL_SEC STUDIO_ACTIONS_RUN_URL STUDIO_RUNTIME HF_HUB_OFFLINE; do
+         STUDIO_CHECKPOINT_CMD STUDIO_CHECKPOINT_INTERVAL_SEC STUDIO_ACTIONS_RUN_URL STUDIO_RUNTIME HF_HUB_OFFLINE \
+         STUDIO_HOST_RECOVERY STUDIO_RECOVERY_TIER; do
   [ -n "${!n:-}" ] && envs+=(-e "$n")
 done
-exec docker run --rm --init -v "$ws:/work" -w /work \
+lifecycle=(--rm)
+if [ -n "${STUDIO_DIAG_CONTAINER:-}" ]; then
+  lifecycle=(--name "$STUDIO_DIAG_CONTAINER")
+fi
+exec docker run "${lifecycle[@]}" --init -v "$ws:/work" -w /work \
   -e STUDIO_CACHE=/work/.cache/studio -e GITHUB_OUTPUT=/work/.gh_output \
   -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
   "${envs[@]}" "$img" "$@"
