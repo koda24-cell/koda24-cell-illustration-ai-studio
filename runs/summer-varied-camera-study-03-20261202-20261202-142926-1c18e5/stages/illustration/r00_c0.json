@@ -1,0 +1,101 @@
+{
+  "run_id": "summer-varied-camera-study-03-20261202-20261202-142926-1c18e5",
+  "stage": "illustration",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 2026120303,
+    "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, adult woman, solo, beautiful face, dark brown braided hair, warm brown skin, hazel eyes, opaque turquoise sporty two-piece swimwear, dynamic medium shot, diagonal side composition, passing a volleyball, focused expression, beach court, soft directional light, clean silhouette, fine hair strands, restrained highlights, expressive detailed anime illustration, nonsexual summer fashion illustration"
+  },
+  "seconds": 2460.45,
+  "load_seconds": 44.79,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.1382
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 68.8361
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.51,0.41)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.5133,
+          "cy": 0.4101
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0556,
+          "clipped_white": 0.0,
+          "clipped_black": 0.0
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-02T15:11:52+00:00",
+  "backend": "diffusers",
+  "prompt_report": {
+    "mode": "chunked",
+    "tokens": [
+      {
+        "positive": 114,
+        "negative": 39
+      },
+      {
+        "positive": 114,
+        "negative": 39
+      }
+    ],
+    "windows": 2,
+    "context_tokens": 154,
+    "max_content_tokens": 300,
+    "encoding_seconds": 33.16,
+    "generation_seconds": 2448.7,
+    "peak_rss_mib": 15001.8
+  }
+}
