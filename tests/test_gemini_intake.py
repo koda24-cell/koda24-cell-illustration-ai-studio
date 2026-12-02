@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class GeminiIntakeTests(unittest.TestCase):
     def illustration(self):
         return dict(schema=1, request_id="fixture-1", mode="illustration",
-                    model="explicit-test-id", prompt="original geometric emblem",
+                    model="obsession-illustrious-xl-v-pred-v1-1", prompt="original geometric emblem",
                     negative_prompt="", width=832, height=1216, seed=42)
 
     def test_single_private_draft(self):
@@ -16,7 +16,12 @@ class GeminiIntakeTests(unittest.TestCase):
         self.assertFalse(job["publish"])
         self.assertEqual(job["limits"]["candidates_per_round"], 1)
         self.assertEqual(job["stages"][0]["op"], "txt2img")
-        self.assertEqual(job["defaults"]["model"], "explicit-test-id")
+        self.assertEqual(job["defaults"]["model"], "obsession-illustrious-xl-v-pred-v1-1")
+        self.assertEqual(job["defaults"]["prediction_type"], "v_prediction")
+        from studio.allowlist import Allowlist
+        from studio.jobspec import normalize, validate_against_allowlist
+        result = validate_against_allowlist(normalize(job), Allowlist.load())
+        self.assertIn(job["defaults"]["model"], result["models"])
 
     def test_forbidden_input(self):
         for changes in ({"model":"auto"}, {"model":"https://example.org/model"}, {"width":2048},

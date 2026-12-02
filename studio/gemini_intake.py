@@ -31,8 +31,8 @@ def compile_request(plan, template=None):
         raise ValueError("Invalid request ID")
     if mode == "illustration":
         model = plan["model"]
-        if not isinstance(model, str) or not ID.fullmatch(model) or model == "auto":
-            raise ValueError("Explicit permitted model ID required")
+        if model != "obsession-illustrious-xl-v-pred-v1-1":
+            raise ValueError("Initial bridge supports only the user-approved Obsession checkpoint")
         for k in ("prompt", "negative_prompt"):
             v = plan[k]
             if not isinstance(v, str) or len(v) > 4000 or any(ord(c) < 32 for c in v):
@@ -48,7 +48,8 @@ def compile_request(plan, template=None):
             "limits": {"max_rounds": 1, "candidates_per_round": 1, "patience": 1,
                        "target_score": 0.8, "max_error_retries": 0},
             "defaults": {"model": model, "width": w, "height": h, "steps": 20, "cfg": 7,
-                         "scheduler": "euler_a", "seed": seed, "negative_prompt": plan["negative_prompt"]},
+                         "scheduler": "euler_a", "prediction_type": "v_prediction", "zero_terminal_snr": True,
+                         "guidance_rescale": 0.7, "seed": seed, "negative_prompt": plan["negative_prompt"]},
             "evaluation": {"references": [], "metrics": ["color", "composition", "artifacts"]},
             "improve": {"enabled": False},
             "stages": [{"name": "base", "op": "txt2img", "prompt": plan["prompt"], "seed": seed}],

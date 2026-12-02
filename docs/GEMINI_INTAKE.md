@@ -3,9 +3,9 @@
 
 ## イラスト
 ```json
-{"schema":1,"request_id":"original-emblem-01","mode":"illustration","model":"USER_APPROVED_MODEL_ID","prompt":"original geometric emblem","negative_prompt":"low quality","width":832,"height":1216,"seed":42}
+{"schema":1,"request_id":"original-emblem-01","mode":"illustration","model":"obsession-illustrious-xl-v-pred-v1-1","prompt":"original geometric emblem","negative_prompt":"low quality","width":832,"height":1216,"seed":42}
 ```
-モデル ID は実際のユーザー指定済み許可リスト ID に置換する。1件1候補、最大90分、非掲載、txt2img のみ。実行時には既存の allowlist と jobspec を使用。未知フィールド、任意URL、auto、範囲外の解像度を拒否。300トークン上限などモデル固有条件は既存実行側で判定する。参考画像、LoRA、ControlNet/IP-Adapter はこの初期段階では扱わない。
+初期版は既存のユーザー指定済み Obsession v-pred のみ対応し、v_prediction / zero_terminal_snr / guidance_rescale を設定する。1件1候補、最大90分、非掲載、txt2img のみ。実行時には既存の allowlist と jobspec を使用。未知フィールド、任意URL、auto、範囲外の解像度を拒否。300トークン上限などモデル固有条件は既存実行側で判定する。参考画像、LoRA、ControlNet/IP-Adapter はこの初期段階では扱わない。
 
 ## PhotoCraft 公開合成素材
 ```json
