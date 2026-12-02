@@ -1,0 +1,26 @@
+{
+  "run": 46796749513,
+  "source_commit": "c25cca95ad6d621a22954f18a44d7e33cae3be0c",
+  "artifact": 15564413304,
+  "artifact_sha256": "b4879c936d1e2328da5f9e7d35f86e0b9de718a9ab84ed258912713d803c60da",
+  "tests_passed": 79,
+  "size": [
+    256,
+    256
+  ],
+  "protected_pixels": 48631,
+  "protected_pixels_changed": 0,
+  "candidate_changes_outside_mask": 774,
+  "changed_pixels": 16905,
+  "approval": "NOT_APPROVED",
+  "fixture": true,
+  "publish": false,
+  "files": {
+    "candidate.png": "af86eba5873df8274865f498da8e308b2e777ebe37a743c9de46088829b9e072",
+    "changes.png": "8f70baf32d8ad212fe4eb14861c1438290f7b312310bbb668df3842714071cf0",
+    "comparison.png": "11c09f00f63b86672dd834b0823f60499e5fcad4db0788f9760771d8cc0678f5",
+    "edited.png": "2275e85f1f55339ab55219a05a665feb98748a16037aadc63f0144dfa19e2f1e",
+    "mask.png": "f0185714b3fdd9bca349a361fbb477443d5dd817794b621d44260bf8d40ea93a",
+    "original.png": "d53e19237f4a01548393c0a7f9c9683a355540503baad1da4ef5ee610e4d9cae"
+  }
+}
