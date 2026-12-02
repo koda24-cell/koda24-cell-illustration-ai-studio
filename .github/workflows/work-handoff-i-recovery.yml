@@ -1,0 +1,46 @@
+name: work-handoff-i-recovery
+# One-shot retry of the failed PR request only. Do not repeat production.
+on:
+  push:
+    branches: [experiment/work-inline-gunner-i-20261202]
+    paths: [.github/workflows/work-handoff-i-recovery.yml]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+concurrency:
+  group: work-handoff-i-recovery-46821622347
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.run_attempt == 1 && github.repository == 'koda24-cell/koda24-cell-illustration-ai-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: '46821622347'
+      ARTIFACT_ID: '15577687159'
+      HANDOFF_BRANCH: experiment/work-gunner-i-46821622347
+      MANIFEST_BLOB: f1e9661f20769ae13c502e258c8de8cfbe444c49
+    steps:
+      - name: Verify existing handoff and retry PR creation only
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          manifest_path="docs/experiments/work-handoff-i-$SOURCE_RUN.json"
+          gh api --method GET "repos/$repo/contents/$manifest_path" -f ref="$HANDOFF_BRANCH" > manifest-response.json
+          jq -e --arg sha "$MANIFEST_BLOB" '.sha == $sha' manifest-response.json >/dev/null
+          jq -r '.content' manifest-response.json | base64 --decode > manifest.json
+          jq -e '.workflow_run_id == 46821622347 and .artifact_id == 15577687159 and .source_commit == "c5f28c22d603130979da43f93d47f4ad890e9a4d" and .source_blob_sha1 == "88654d4a90744715a6652e30e02491d381e9766d" and .private_inputs == false' manifest.json >/dev/null
+          gh api "repos/$repo/actions/artifacts/$ARTIFACT_ID" > artifact.json
+          jq -e '.expired == false and .workflow_run.id == 46821622347 and .digest == "sha256:a0e41a422085ae88085c0063984ce5849bd68e2043f2367747c1fd656712ff6a"' artifact.json >/dev/null
+          existing=$(gh api --method GET "repos/$repo/pulls" -f state=all -f head="koda24-cell:$HANDOFF_BRANCH" --jq 'length')
+          if [ "$existing" != 0 ]; then
+            echo "::notice::Existing PR for the handoff branch; no duplicate created."
+            exit 0
+          fi
+          echo "Existing image and handoff verified; no production rerun."
+          pr_url=$(gh api --method POST "repos/$repo/pulls" -f title='[Work Images Smoke 20261202] Actions Inline Gunner I' -f head="$HANDOFF_BRANCH" -f base=main -F draft=true -f body="Recovery of the original Actions handoff after the owner enabled PR creation. Source production run $SOURCE_RUN, artifact $ARTIFACT_ID. Recovery workflow run $GITHUB_RUN_ID. Existing manifest is unchanged. No new image generation by Actions. Follow the I recovery instructions. No paid API, automatic approval, merge, or public derivative." --jq .html_url)
+          echo "WORK_HANDOFF_PR=$pr_url"
+          echo "Source run $SOURCE_RUN / recovery run $GITHUB_RUN_ID: $pr_url" >> "$GITHUB_STEP_SUMMARY"
