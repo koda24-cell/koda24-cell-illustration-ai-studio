@@ -1,0 +1,48 @@
+{
+  "job_id": "adult-character-pose-study-03-20261202",
+  "title": "キャラクターポーズ研究 03 手を振る",
+  "backend": "diffusers",
+  "time_budget_minutes": 160,
+  "publish": false,
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "scheduler": "euler",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "seed": 20261204,
+    "negative_prompt": "nsfw, nude, nudity, naked, lingerie, transparent clothing, sexualized pose, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text"
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "fully dressed adult woman, beautiful anime character, mature face, chestnut hair, warm expression, friendly wave, slightly elevated camera, three-quarter view, medium full shot, natural body proportions, elegant detailed anime illustration, soft daylight, fine expressive lineart, painterly shading, simple scenic background",
+      "seed": 20261204
+    }
+  ]
+}
