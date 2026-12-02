@@ -27,6 +27,8 @@ jobs:
       - run: pip install -r requirements/base.txt
       - name: Unit tests
         run: python -m pytest -q
+      - name: Generate protected edit fixture (no model or external inputs)
+        run: python -m studio.edit_guard --fixture --output ci-edit-guard
       - name: Allowlist check (must be valid; empty is OK)
         run: python -m studio allowlist-check
       - name: Free-runner / no-paid-API lint
@@ -48,6 +50,7 @@ jobs:
           path: |
             ci-runs/
             _site/
+            ci-edit-guard/
           retention-days: 14
 
   clamav-gate:
