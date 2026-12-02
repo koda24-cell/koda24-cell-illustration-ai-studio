@@ -1,0 +1,53 @@
+{
+  "version": "photocraft-cli 0.23.1 (45066c482, 2026-11-12)",
+  "mcp": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {
+      "resources": {},
+      "tools": {}
+    },
+    "serverInfo": {
+      "name": "photocraft",
+      "version": "0.23.1"
+    },
+    "instructions": "PhotoCraft image editor. Start with doc_new/doc_open, discover ids and parameter docs with command_list, edit with command_run or command_batch (one history step per command). Inspect with doc_inspect and render_preview; doc_save writes native .pcraft or exports by extension. File paths are relative to the read/write roots granted at launch. ui_inspect/ui_screenshot and other ui_* tools require bridge mode. Read photocraft://document and photocraft://commands for live JSON state."
+  },
+  "seconds": 0.36,
+  "quality": null,
+  "engine": "photocraft",
+  "outputs": {
+    "editable.pcraft": {
+      "sha256": "2a5dad0e608c648cd96e8f5909914ddec2c37cfe77266daa4cc50c32f00d90d7",
+      "bytes": 3938703
+    },
+    "after.png": {
+      "sha256": "e6ea6c8f7fe03c0dcb5845587eade7e1c03c9431842855e6e8f29399ffb5d28c",
+      "bytes": 1210695,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "reopened.png": {
+      "sha256": "e6ea6c8f7fe03c0dcb5845587eade7e1c03c9431842855e6e8f29399ffb5d28c",
+      "bytes": 1210695,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    }
+  },
+  "source": {
+    "run_id": "lava-golem-standing-v1-20261202-20261202-064017-91610e",
+    "stage": "illustration",
+    "actions_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46825980771",
+    "sha256": "6bd30f46526e819e9d6c84978e772a5a68b77c8524786239d34e0dd678b4d8c4",
+    "scan": "SAFETY_CHECK_OK"
+  },
+  "native_roundtrip": true,
+  "actions_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46831836785",
+  "approval": "pending",
+  "editable": "editable.pcraft"
+}
