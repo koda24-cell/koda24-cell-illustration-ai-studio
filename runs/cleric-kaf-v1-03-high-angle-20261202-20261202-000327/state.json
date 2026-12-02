@@ -1,0 +1,80 @@
+{
+  "run_id": "cleric-kaf-v1-03-high-angle-20261202-20261202-000327",
+  "job": {
+    "job_id": "cleric-kaf-v1-03-high-angle-20261202",
+    "title": "機装神官V1 俯瞰・祈り",
+    "backend": "diffusers",
+    "time_budget_minutes": 150.0,
+    "publish": true,
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 1
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 2026120243
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, from above, high angle, perspective, one knee bent, head tilted up, one hand near cross pendant, weapon resting at her side, spreading robe folds, dappled sunlight, refraction, depth of field, white theme, stone floor, adult woman, solo, long ash silver hair, delicate pale face, pale rose eyes, half-closed eyes, closed mouth, black nun veil, white forehead band, white wimple, white clerical mantle, black cross on chest, long black clerical robe, angular layered hem, asymmetric gothic armor, ornate mechanical gauntlets, articulated black armored greaves, pointed armored boots, single oversized fictional black ceremonial gun, religious science fantasy, monochrome black white and warm gray, fine hair strands, crisp angular fabric folds, restrained metallic highlights",
+        "seed": 2026120243,
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-02T00:03:27+00:00",
+  "status": "running",
+  "stages": {
+    "illustration": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "illustration",
+      "base_seed": 2026120243,
+      "sec_per_candidate": 2103.9133174419403,
+      "n_done": 1
+    }
+  },
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-02T00:03:27+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46774970205",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 35.52
+}
