@@ -26,6 +26,7 @@ jobs:
       contents: write
       packages: read
       actions: write
+      pull-requests: write
     concurrency:
       group: studio-${{ inputs.resume_run_id || github.run_id }}-${{ inputs.job }}
       cancel-in-progress: false
@@ -232,11 +233,34 @@ jobs:
                   print(f"| (mark) {m.get('mark')} | {m.get('seconds','')} |")
           EOF
       - uses: actions/upload-artifact@v4
+        id: production_artifact
         if: always() && steps.run.outputs.run_id != '' && steps.run.outputs.run_id != 'null'
         with:
           name: run-${{ steps.run.outputs.run_id }}-${{ github.run_id }}
           path: runs-branch/runs/${{ steps.run.outputs.run_id }}
           retention-days: 30
+      - name: Request Work edit from this production run (I only)
+        if: success() && github.ref == 'refs/heads/experiment/work-inline-gunner-i-20261202' && inputs.job == 'jobs/queue/work-inline-gunner-i-20261202.yaml' && steps.run.outputs.status == 'completed' && steps.run.outputs.exit == '0' && github.run_attempt == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ steps.run.outputs.run_id }}
+          ARTIFACT_ID: ${{ steps.production_artifact.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.production_artifact.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          [[ "$RID" =~ ^work-inline-gunner-i-20261202-[0-9A-Za-z_-]+$ ]]
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          source_commit=$(git -C runs-branch rev-parse HEAD)
+          source_blob=$(git -C runs-branch rev-parse "HEAD:runs/$RID/stages/illustration/r00_c0.png")
+          bash scripts/in_image.sh python scripts/work_handoff_i.py "$RID" "$ARTIFACT_ID" "$ARTIFACT_DIGEST" "$source_commit" "$source_blob" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" "$GITHUB_RUN_ATTEMPT" > work-handoff-i.json
+          handoff_branch="experiment/work-gunner-i-$GITHUB_RUN_ID"
+          # GitHub's own API and ephemeral GITHUB_TOKEN only; create-only.
+          # A repository policy denial is a real blocker, not permission to bypass it.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$handoff_branch" -f sha=a799b190e6b93ccd60491bb361d1d84fa98de807 --silent
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/docs/experiments/work-handoff-i-$GITHUB_RUN_ID.json" -f message="Record production run $GITHUB_RUN_ID handoff" -f branch="$handoff_branch" -f content="$(base64 -w0 work-handoff-i.json)" --silent
+          pr_url=$(gh api --method POST "repos/$GITHUB_REPOSITORY/pulls" -f title='[Work Images Smoke 20261202] Actions Inline Gunner I' -f head="$handoff_branch" -f base=main -F draft=true -f body="Actions-originated one-shot Work reference edit. Source workflow run $GITHUB_RUN_ID; exact artifact and PNG digests in PR manifest. Follow the I task specification. No paid API, no merge, no public derivative." --jq .html_url)
+          echo "Work handoff PR (request created; execution not yet verified): $pr_url" >> "$GITHUB_STEP_SUMMARY"
+          echo "WORK_HANDOFF_PR=$pr_url"
       - name: Hand off to next job (time budget exhausted → resume)
         if: steps.run.outputs.status == 'time_budget_exhausted'
         env:
