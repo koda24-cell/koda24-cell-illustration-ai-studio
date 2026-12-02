@@ -54,7 +54,7 @@
   "status": "running",
   "stages": {
     "illustration": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -120,25 +120,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/illustration/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, nude, nudity, naked, lingerie, transparent clothing, sexualized pose, low quality, lowres, bad anatomy, bad hands, extra limbs, watermark, text",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 20261204,
-        "prompt": "fully dressed adult woman, beautiful anime character, mature face, chestnut hair, warm expression, walking and looking back toward the viewer, three-quarter view, full body, natural body proportions, elegant detailed anime illustration, soft daylight, fine expressive lineart, painterly shading, simple scenic background"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -151,5 +133,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 41.66
+  "elapsed_total_min": 41.69
 }
