@@ -18,3 +18,9 @@ original.png / edited.png / mask.png は原本バイト保存。candidate.png / 
 
 ## 検証
 既存CIに4テストと合成fixture出力を追加。実際の人物原画やGemini編集画像は使っていない。CI成功と成果物を確認後、検証記録を追記する。実画像の許可・直接受け渡し、色管理、レイヤー分割は次の工程。
+
+## 実証結果（2026-12-02）
+- CI [run 46796749513](https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/46796749513), source c25cca95ad6d621a22954f18a44d7e33cae3be0c, completed/success。79件の既存＋新規テスト合格。ClamAVゲートもCI成功。合成画像そのものは外部ダウンロードなしで自作生成。
+- ZIP artifact 15564413304, 1438306 bytes, SHA256 b4879c936d1e2328da5f9e7d35f86e0b9de718a9ab84ed258912713d803c60da。実取得してZIP CRC・6PNGのSHA256・実画素を照合。比較画像の目視確認も実施。作業環境の独立ClamAV再スキャンは未実施。
+- 256x256、保護48631画素、保護領域変更0、元候補の保護領域変更774画素を遮断、許可領域16905画素変更。白マスクの画素は編集候補と完全一致、黒マスクは元RGBAと完全一致。ソフトマスクは単体テストで確認（合成デモはハードマスク）。
+- 技術fixtureの出力はArtifact（2026-12-16期限）。恒久PNG保存・サイト掲載は未実施。ソースと以下のSHA台帳を保存、再生成可能。実Gemini画像の直接転送・登録画像での実運用・PSDレイヤー変換は未検証。未承認。
