@@ -1,0 +1,15 @@
+# Imperial G: event delivery recovery (2026-12-02)
+ 
+PR #43 was opened and the matching enabled automation was verified, but its recorded run still pointed to the earlier E test. This does not establish why delivery was missing or delayed.
+ 
+The original WORK_IMPERIAL_REFERENCE_G_20261202.md remains the source of all input, security, visual, reference-binding and output requirements. This supplement adds only a recovery entry and duplicate-prevention protocol for G. It supersedes the exact-event-only restriction only for an explicit user-authorized manual task run against PR #43. It does not assert that manual recovery proves automatic event delivery.
+ 
+## Shared single-attempt claim (both event and manual recovery)
+1. Confirm exact repository, PR #43, exact G title, original source commit and PNG blob. Read the original specification and applicable current AGENTS files. Do not process other PRs on manual invocation.
+2. Private destination: koda24-cell/2d-animation-studio, branch experiment/work-imperial-reference-g-20261202, based on feature/animation-toolkit-phase1; branch may already exist solely as setup. Verify private visibility and write access. Check experiments/work-imperial-reference-g-20261202/ for claim.json, manifest.json, generated.png and other prior result files. A branch alone is not a completed attempt.
+3. Before any image-generation attempt, atomically create (never update) experiments/work-imperial-reference-g-20261202/claim.json on that branch via GitHub Contents API create-only semantics, without an existing blob SHA. Record job_id imperial-reference-g-20261202, trigger event/manual_recovery, PR #43, pinned input commit/blob, attempt identifier and UTC timestamp. Only a successful, verified create wins. Existing claim, conflicting write or ambiguous write response: stop without generating; inspect the recorded claim and report. Never delete a claim or retry generation automatically. This is an at-most-once attempt guard, not a guarantee of successful generation.
+4. Winning worker follows the original steps 2–6, including actual source bytes, current ClamAV, visual review, native reference binding evidence and one image maximum. Save manifest/handoff even on a blocked result if possible. A manual recovery manifest must mark event_received unknown/not established and trigger manual_recovery. Do not mark source/visual/binding/output steps true without evidence.
+5. Save results directly to the private branch, no game changes, no merge, no public images, no paid API. Do not keep Actions runners waiting. Any retry after an abandoned claim requires a new explicitly authorized variant, not overwriting this attempt.
+ 
+## Status
+Recovery protocol and task configuration can be checked independently from actual execution. Work reference binding and image generation remain unverified until the worker reports concrete evidence. No webhook replay, undocumented endpoint, or fabricated delivery event is used.
