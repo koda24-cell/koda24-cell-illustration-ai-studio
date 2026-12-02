@@ -1,7 +1,7 @@
 name: ArtCraft CPU
 on:
   push:
-    branches: [gpt/artcraft-smolvlm, main]
+    branches: [gpt/artcraft-smolvlm, main, feature/gemini-production-intake-20261202]
     paths:
       - .github/workflows/artcraft.yml
       - studio/artcraft.py
@@ -12,6 +12,8 @@ on:
       - allowlist/models.yaml
       - config/artcraft.json
       - jobs/artcraft/**
+      - jobs/drafts/gemini-photocraft-smoke.json
+      - studio/gemini_intake.py
   workflow_dispatch:
     inputs:
       resume_run_id:
@@ -42,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: ${{ fromJSON(inputs.resume_run_id != '' && format('[{0}{1}{0}]', '"', inputs.engine) || github.event_name == 'workflow_run' && '["photocraft"]' || '["photocraft","vectorcraft"]') }}
+        engine: ${{ fromJSON(inputs.resume_run_id != '' && format('[{0}{1}{0}]', '"', inputs.engine) || (github.event_name == 'workflow_run' || github.ref == 'refs/heads/feature/gemini-production-intake-20261202') && '["photocraft"]' || '["photocraft","vectorcraft"]') }}
     env:
       ENGINE: ${{ matrix.engine }}
       ARTCRAFT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -133,13 +135,13 @@ jobs:
           sudo chown -R "$(id -u):$(id -g)" artcraft-results
       - name: Restore approved visual model cache
         id: visual-cache
-        if: steps.runtime.outputs.image != '' && github.event_name != 'workflow_run'
+        if: steps.runtime.outputs.image != '' && github.event_name != 'workflow_run' && github.ref != 'refs/heads/feature/gemini-production-intake-20261202'
         uses: actions/cache/restore@v4
         with:
           path: artcraft-vision-cache/models
           key: artcraft-vision-linux-${{ hashFiles('allowlist/models.yaml') }}
       - name: Stage approved visual model
-        if: steps.runtime.outputs.image != '' && github.event_name != 'workflow_run'
+        if: steps.runtime.outputs.image != '' && github.event_name != 'workflow_run' && github.ref != 'refs/heads/feature/gemini-production-intake-20261202'
         run: |
           mkdir -p artcraft-vision-cache
           docker run --rm -e STUDIO_CACHE=/vision-cache -v "$PWD:/work:ro" \
@@ -152,11 +154,16 @@ jobs:
             '
           sudo chown -R "$(id -u):$(id -g)" artcraft-vision-cache
       - name: Save scanned model cache
-        if: steps.runtime.outputs.image != '' && github.event_name != 'workflow_run' && steps.visual-cache.outputs.cache-hit != 'true'
+        if: steps.runtime.outputs.image != '' && github.event_name != 'workflow_run' && github.ref != 'refs/heads/feature/gemini-production-intake-20261202' && steps.visual-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: artcraft-vision-cache/models
           key: artcraft-vision-linux-${{ hashFiles('allowlist/models.yaml') }}
+      - name: Compile public synthetic request into existing PhotoCraft job
+        if: steps.runtime.outputs.image != '' && github.ref == 'refs/heads/feature/gemini-production-intake-20261202'
+        run: |
+          mkdir -p artcraft-evidence
+          python3 -m studio.gemini_intake jobs/drafts/gemini-photocraft-smoke.json --out-dir artcraft-evidence/compiled
       - name: Execute MCP batch offline
         if: steps.runtime.outputs.image != ''
         env:
@@ -165,6 +172,7 @@ jobs:
           mkdir -p artcraft-results artcraft-vision-cache
           job="jobs/artcraft/$ENGINE.json"
           if [ "$ARTCRAFT_EVENT" = workflow_run ]; then job=jobs/artcraft/handoff.json; fi
+          if [ "$GITHUB_REF" = refs/heads/feature/gemini-production-intake-20261202 ]; then job=artcraft-evidence/compiled/job.json; fi
           resume=()
           if [ -f artcraft-results/output/quality.json ]; then resume=(--resume); fi
           for attempt in 0 1 2 3; do
@@ -237,7 +245,7 @@ jobs:
 
   save-review:
     needs: edit
-    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    if: (github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/feature/gemini-production-intake-20261202' && github.event_name == 'push')) && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

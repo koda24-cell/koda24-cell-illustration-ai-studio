@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "request_id": "gemini-photocraft-public-fixture-01",
+  "mode": "photocraft_fixture",
+  "color": "#5ae09d",
+  "rect": [
+    16,
+    12,
+    32,
+    24
+  ]
+}
