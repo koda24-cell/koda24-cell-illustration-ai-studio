@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "EXAMPLE-001",
+  "domain": "ui",
+  "goal": "具体的な目的へ置換",
+  "rationale": "根拠・代替案・決定を記載",
+  "non_goals": "対象外を明示",
+  "risk": "影響・承認の要否",
+  "rollback": "復元方法",
+  "scope": [
+    "css/example.css"
+  ],
+  "requirements": [
+    {
+      "id": "EXAMPLE-001-001",
+      "acceptance": "観測可能な合格条件へ置換",
+      "check": "browser-smoke",
+      "test_ref": "既存または新規テストのパスとケースID"
+    }
+  ]
+}
