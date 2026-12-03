@@ -1,0 +1,11 @@
+job_id: kotama-studio-entry-smoke-20261203
+title: コタマ制作経路の自己診断
+backend: procedural
+time_budget_minutes: 5
+publish: false
+limits: {max_rounds: 1, candidates_per_round: 1, patience: 1, target_score: 1}
+defaults: {width: 96, height: 96, steps: 8, seed: 42}
+evaluation: {metrics: [artifacts]}
+improve: {enabled: false, tune: []}
+stages:
+  - {name: smoke, op: txt2img, prompt: "synthetic test pattern"}
