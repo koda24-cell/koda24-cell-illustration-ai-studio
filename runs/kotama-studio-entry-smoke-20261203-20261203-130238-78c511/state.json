@@ -44,7 +44,7 @@
   "status": "running",
   "stages": {
     "smoke": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -94,17 +94,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/smoke/r00_c0.png",
-      "next_params": {
-        "width": 96,
-        "height": 96,
-        "steps": 8,
-        "cfg": 7.0,
-        "scheduler": "euler_a",
-        "negative_prompt": "",
-        "denoise": 0.5,
-        "seed": 42,
-        "prompt": "synthetic test pattern"
-      }
+      "stop_reason": "target_reached"
     }
   },
   "errors_recovered": 0,
@@ -117,5 +107,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 0.18
+  "elapsed_total_min": 0.2
 }
