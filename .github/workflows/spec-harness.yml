@@ -1,0 +1,62 @@
+name: Specification harness (pilot)
+on:
+  pull_request:
+    branches: [development]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: spec-harness-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  spec-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          sparse-checkout: |
+            tools/spec-harness
+            docs/specs
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+      - name: Validate specification and scope
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          python -B - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, subprocess
+          paths = subprocess.check_output(['git','diff','--name-only','-z',os.environ['BASE']+'...HEAD']).split(b'\0')
+          relevant = any(p.startswith((b'docs/specs/', b'tools/spec-harness/')) or p == b'.github/workflows/spec-harness.yml' for p in paths)
+          print('relevant='+str(relevant).lower())
+          PY
+          if [[ "$HEAD_REF" == spec/* ]]; then
+            python -B tools/spec-harness/harness.py pr-check --base "$BASE" --strict
+          elif grep -qx 'relevant=true' "$GITHUB_OUTPUT"; then
+            python -B tools/spec-harness/harness.py pr-check --base "$BASE"
+          else
+            echo 'LEGACY: no spec/harness changes; existing QA remains applicable'
+          fi
+      - name: Unit tests
+        id: unit
+        if: steps.scope.outputs.relevant == 'true'
+        run: python -B -m unittest discover -s tools/spec-harness -v
+      - name: Record actual step outcomes
+        if: always() && (steps.scope.outputs.relevant == 'true' || startsWith(github.head_ref, 'spec/') || steps.scope.outcome == 'failure')
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          SCOPE_OUTCOME: ${{ steps.scope.outcome }}
+          UNIT_OUTCOME: ${{ steps.unit.outcome }}
+        run: python -B tools/spec-harness/ci_evidence.py
+      - name: Upload execution record
+        if: always() && (steps.scope.outputs.relevant == 'true' || startsWith(github.head_ref, 'spec/') || steps.scope.outcome == 'failure')
+        uses: actions/upload-artifact@v4
+        with:
+          name: spec-ci-record
+          path: ${{ runner.temp }}/spec-ci-record.json
+          retention-days: 7
+          if-no-files-found: error

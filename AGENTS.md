@@ -73,3 +73,6 @@ GitHub Actions の無料標準ランナー（CPU）だけで、AI イラスト�
 ## ArtCraft
 - PhotoCraft・VectorCraft の作業は `docs/ARTCRAFT.md` と `jobs/artcraft/` を参照する。操作は実行時に取得した公式 MCP スキーマに合わせる。
 - 検証ワークフローには公開可能なテスト素材を使用する。実行ログ、編集可能なファイル、エクスポート結果を確認して検証状態を更新する。
+
+## 仕様先行開発（MUST）
+新規重要案件は制作前に [仕様先行ガイド](docs/SPEC_FIRST.md) を参照し、developmentからspec/ブランチを作成、機械可読spec.jsonだけを先にコミットする。既存の制作YAML・許可リスト・費用ガード・安全検査・承認を維持。

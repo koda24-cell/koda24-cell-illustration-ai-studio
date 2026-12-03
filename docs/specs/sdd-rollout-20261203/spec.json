@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "SDD-ROLLOUT",
+  "domain": "harness",
+  "goal": "共通仕様先行ハーネスを新設developmentへ導入",
+  "rationale": "ユーザーの仕様先行環境改善依頼。既存の共通CLIを再利用。既存mainと制作ブランチを変更しないためdevelopmentをmainの確認済みSHAから新設する。",
+  "non_goals": "制作ジョブ起動、素材・モデル・専門QA変更、未マージ作業の統合、main変更、管理設定",
+  "risk": "段階導入。既存制作ブランチは後日移行。追加課金なし。",
+  "rollback": "本PRをrevert",
+  "scope": [
+    "AGENTS.md",
+    "docs/SPEC_FIRST.md",
+    "tools/spec-harness/harness.py",
+    "tools/spec-harness/spec.template.json",
+    "tools/spec-harness/test_harness.py",
+    "tools/spec-harness/test_strict.py",
+    "tools/spec-harness/ci_evidence.py",
+    ".github/workflows/spec-harness.yml"
+  ],
+  "requirements": [
+    {
+      "id": "SDD-ROLLOUT-001",
+      "acceptance": "仕様先行と差分範囲の検査・単体テストが成立する",
+      "check": "harness-tests",
+      "test_ref": "tools/spec-harness/test_strict.py; test_harness.py"
+    },
+    {
+      "id": "SDD-ROLLOUT-002",
+      "acceptance": "既存分野ルールを維持し、仕様入口と検査を追加する",
+      "check": "domain-qa",
+      "test_ref": ".github/workflows/spec-harness.yml とPR差分"
+    }
+  ]
+}
