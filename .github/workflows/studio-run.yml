@@ -59,17 +59,7 @@ jobs:
           else
             git fetch --no-tags origin '+refs/heads/development:refs/remotes/origin/development'
           fi
-          python3 -B tools/spec-harness/harness.py pr-check --base origin/development --strict
-          case "$JOB_IN" in
-            jobs/*.yaml|jobs/*.yml) ;;
-            *) echo "::error::spec/ production requires a tracked job YAML"; exit 1 ;;
-          esac
-          test -f "$JOB_IN" && test ! -L "$JOB_IN"
-          changed=$(git --literal-pathspecs diff --no-renames --name-only --diff-filter=AM origin/development...HEAD -- "$JOB_IN")
-          if [ "$changed" != "$JOB_IN" ]; then
-            echo "::error::Production job must be added or changed within the validated spec branch"
-            exit 1
-          fi
+          python3 -B tools/spec-harness/production_preflight.py --base origin/development --head "$GITHUB_SHA" --job "$JOB_IN"
           echo "Spec-first production preflight PASS: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
       - name: Resolve pinned image
         id: img
