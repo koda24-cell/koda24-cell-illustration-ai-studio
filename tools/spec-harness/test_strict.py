@@ -60,3 +60,25 @@ class StrictTests(unittest.TestCase):
         self.path.unlink()
         self.commit('delete spec')
         self.assertNotEqual(self.check().returncode, 0)
+
+    def test_production_job_scope(self):
+        spec = json.loads(json.dumps(SPEC))
+        spec['scope'] = ['jobs/queue/*.yaml']
+        self.path.write_text(json.dumps(spec), encoding='utf-8')
+        self.commit('spec first')
+        job = 'jobs/queue/demo.yaml'
+        p = self.root / job
+        p.parent.mkdir(parents=True)
+        p.write_text('job_id: demo\n', encoding='utf-8')
+        self.commit('production instruction')
+        self.assertEqual(self.check().returncode, 0)
+        diff = self.git('--literal-pathspecs', 'diff', '--no-renames',
+                        '--name-only', '--diff-filter=AM', self.base + '...HEAD', '--', job)
+        self.assertEqual(diff, job)
+        self.assertEqual(self.git('--literal-pathspecs', 'diff', '--no-renames',
+                        '--name-only', '--diff-filter=AM', self.base + '...HEAD', '--',
+                        'jobs/queue/absent.yaml'), '')
+        other = self.root / 'jobs' / 'unrelated.yaml'
+        other.write_text('job_id: outside\n', encoding='utf-8')
+        self.commit('unrelated production')
+        self.assertNotEqual(self.check().returncode, 0)
