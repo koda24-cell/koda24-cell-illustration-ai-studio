@@ -1,0 +1,57 @@
+{
+  "run_id": "kotama-studio-entry-smoke-20261203-20261203-130238-78c511",
+  "job": {
+    "job_id": "kotama-studio-entry-smoke-20261203",
+    "title": "コタマ制作経路の自己診断",
+    "backend": "procedural",
+    "time_budget_minutes": 4.999999989983333,
+    "publish": false,
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 1,
+      "target_score": 1,
+      "max_error_retries": 3
+    },
+    "defaults": {
+      "width": 96,
+      "height": 96,
+      "steps": 8,
+      "cfg": 7.0,
+      "scheduler": "euler_a",
+      "negative_prompt": "",
+      "denoise": 0.5,
+      "seed": 42
+    },
+    "evaluation": {
+      "metrics": [
+        "artifacts"
+      ]
+    },
+    "improve": {
+      "enabled": false,
+      "tune": []
+    },
+    "stages": [
+      {
+        "name": "smoke",
+        "op": "txt2img",
+        "prompt": "synthetic test pattern"
+      }
+    ]
+  },
+  "created_at": "2026-12-03T13:02:42+00:00",
+  "status": "running",
+  "stages": {},
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-03T13:02:42+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/47111342565",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 0.0
+}
