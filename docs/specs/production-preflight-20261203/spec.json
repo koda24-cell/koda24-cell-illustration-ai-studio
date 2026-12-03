@@ -3,14 +3,15 @@
   "id": "PRODUCTION-PREFLIGHT",
   "domain": "harness",
   "goal": "重要な新規イラスト制作を仕様未確認のまま起動しない",
-  "rationale": "2026-12-03 ユーザー指示：細分化せず必須を進める。共通spec-gateを既存の手動・push共通制作入口へ再利用し、重いDocker起動より先に検査する。",
+  "rationale": "2026-12-03 ユーザー指示：細分化せず必須を進める。共通spec-gateを既存の手動・push共通制作入口へ再利用し、重いDocker起動より先に検査する。 12/03追加：テストと実制作が同じ入口を実行するよう、既存CLIの薄い接続を共用し、実際の拒否動作を再現する。",
   "non_goals": "既存制作の停止、旧ブランチ一括移行、再開処理の変更、モデル生成、main変更、管理者権限変更、独自検査基盤追加",
   "risk": "spec/の新規実行だけを対象にする。既存ブランチとresumeは従来どおり。検査失敗は生成前停止。developmentのマージ後、そこから作る新規spec/ブランチで有効。",
   "rollback": "本PRをrevert",
   "scope": [
     ".github/workflows/studio-run.yml",
     "docs/SPEC_FIRST.md",
-    "tools/spec-harness/test_strict.py"
+    "tools/spec-harness/test_strict.py",
+    "tools/spec-harness/production_preflight.py"
   ],
   "requirements": [
     {
@@ -24,6 +25,12 @@
       "acceptance": "正常・仕様欠落・同時コミット・範囲外を既存テストで検出し、旧ブランチ・resumeは変更しない。",
       "check": "harness-tests",
       "test_ref": "tools/spec-harness/test_strict.py"
+    },
+    {
+      "id": "PRODUCTION-PREFLIGHT-003",
+      "acceptance": "CIが実制作と同じpreflightコマンドを隔離Git環境で実行。正しい仕様とjobだけを許可し、仕様なし・後追い・範囲外・未変更job・不正パス・SHA不一致・変更された作業コピーを拒否。Docker/model/既存制作結果は使わない。",
+      "check": "harness-tests",
+      "test_ref": "tools/spec-harness/test_strict.py:ProductionPreflightTests"
     }
   ]
 }
