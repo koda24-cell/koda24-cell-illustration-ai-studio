@@ -3,3 +3,5 @@
 {"t": "2026-12-04T14:44:00+00:00", "event": "candidate_start", "stage": "illustration", "round": 0, "candidate": 0, "mem_available_mb": 14799, "swap_free_mb": 19455, "vmhwm_mb": 226, "vmrss_mb": 226}
 {"t": "2026-12-04T14:44:00+00:00", "event": "recovery_tier", "tier": 0, "width": 832, "height": 1216, "attention_slicing": false}
 {"t": "2026-12-04T14:44:36+00:00", "event": "retry", "count": 1, "code": "NETWORK_OR_OFFLINE", "mitigation": null}
+{"t": "2026-12-04T14:44:55+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 19.22, "stderr": "changes\nhint: (e.g., 'git pull ...') before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\nTo https://github.com/koda24-cell/koda24-cell-illustration-ai-studio.git\n ! [remote rejected] HEAD -> studio-runs (cannot lock ref 'refs/heads/studio-runs': is at faf35f31ee582e910fac2c4d6096a6585a9ae124 but expected 8fc70084013371744f3619408a8bc0fdb3d5d7c6)\nerror: failed to push some refs to 'https://github.com/koda24-cell/koda24-cell-illustration-ai-studio.git'\n"}
+{"t": "2026-12-04T14:44:55+00:00", "event": "session_end", "status": "failed"}
