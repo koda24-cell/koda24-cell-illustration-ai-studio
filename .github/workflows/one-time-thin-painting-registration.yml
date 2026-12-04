@@ -1,0 +1,59 @@
+name: one-time-thin-painting-registration
+on:
+  push:
+    branches: [gpt/register-thin-painting-20261204]
+    paths: [.github/workflows/one-time-thin-painting-registration.yml]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a799b190e6b93ccd60491bb361d1d84fa98de807
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements/base.txt
+      - name: Budget guard
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m studio budget-check --minutes 10
+      - name: Obtain official metadata and prepare approved entries
+        env:
+          CIVITAI_API_TOKEN: ${{ secrets.CIVITAI_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          python -m studio allowlist-draft --url 'https://civitai.com/models/140272?modelVersionId=1240288' --id hassaku-xl-illustrious-v1-3-style-a --kind checkpoint --instruction '2026-12-04 user approved additional model for thin painting illustration preset' --append
+          python -m studio allowlist-draft --url 'https://civitai.com/models/176554?modelVersionId=959419' --id usnr-style-sdxl-illustrious-xl --kind lycoris --instruction '2026-12-04 user approved additional thin painting style adapter' --append
+          python -m studio allowlist-check
+          python -m studio ledger-sync
+          python - <<'PY'
+          import yaml
+          a=yaml.safe_load(open('allowlist/models.yaml'))['models']
+          for m in a:
+              if m['id'] in ('hassaku-xl-illustrious-v1-3-style-a','usnr-style-sdxl-illustrious-xl'):
+                  assert m['format']=='SafeTensor' and m['sha256'] and m['civitai']['file_id']
+                  print(m['id'],m['filename'],m['license'])
+          PY
+      - name: Prepare registration branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          br="allowlist/thin-painting-${{ github.run_id }}"
+          git checkout -b "$br"
+          git add allowlist/models.yaml catalog/model_ledger.yaml
+          git -c user.name=studio-bot -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Register two user-approved thin painting models"
+          git push origin "$br"
+          gh pr create --base main --head "$br" --title "Add Hassaku XL and USNR STYLE (thin painting)" --body "User approved these exact model versions. Review licenses and compatibility before merge. Existing Obsession is unchanged. No image generation has been started." || echo "::warning::Open a PR from $br manually."
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: model-registration-metadata
+          path: |
+            allowlist/models.yaml
+            catalog/model_ledger.yaml
+          retention-days: 7
