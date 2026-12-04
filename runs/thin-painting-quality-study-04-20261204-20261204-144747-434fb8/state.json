@@ -1,0 +1,75 @@
+{
+  "run_id": "thin-painting-quality-study-04-20261204-20261204-144747-434fb8",
+  "job": {
+    "job_id": "thin-painting-quality-study-04-20261204",
+    "title": "薄塗り品質プロンプト比較 4 / Hassaku XL (Ikena) + USNR STYLE (EWIGKEIT0)",
+    "backend": "diffusers",
+    "time_budget_minutes": 149.99999998848332,
+    "publish": false,
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 1
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 6,
+      "scheduler": "euler_a",
+      "negative_prompt": "lowres, worst quality, low quality, low score, bad score, blurry, text, ugly, too many fingers, mutated fingers, bad eyes, bad pupils, signature, patreon, worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
+      "denoise": 0.5,
+      "model": "hassaku-xl-illustrious-v1-3-style-a",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "epsilon",
+      "zero_terminal_snr": false,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 2026120304,
+      "loras": [
+        {
+          "id": "usnr-style-sdxl-illustrious-xl",
+          "weight": 0.6
+        }
+      ]
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "best quality, amazing quality, very aesthetic, absurdres, cinematic lighting, backlit, backlighting, depth of field, soft colors, usnr, 1girl, adult woman, solo, beautiful face, black shoulder-length wavy hair, gray eyes, cheerful face, opaque yellow gingham bikini, knee-up candid walking composition, eye-level side view, carrying a beach bag, seaside boardwalk, soft directional light, clean silhouette, fine hair strands, restrained highlights, expressive detailed anime illustration, nonsexual summer fashion illustration",
+        "seed": 2026120304,
+        "model": "hassaku-xl-illustrious-v1-3-style-a"
+      }
+    ]
+  },
+  "created_at": "2026-12-04T14:47:49+00:00",
+  "status": "running",
+  "stages": {},
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-04T14:47:49+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/47356084851",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 0.0
+}
