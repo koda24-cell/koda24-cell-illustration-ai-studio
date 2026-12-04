@@ -57,7 +57,7 @@
   "status": "running",
   "stages": {
     "illustration": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -123,25 +123,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/illustration/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 2026120455,
-        "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, yumi (senran kagura), solo, silver white hair, blue eyes, refined expression, white and navy winter festival kimono, holding a paper lantern, close three-quarter portrait, looking back with a gentle smile, warm lantern light contrasting cool snow, cinematic bokeh, soft directional light, clean silhouette, fine hair strands, restrained highlights, expressive detailed anime illustration, nonsexual character fan art"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -154,5 +136,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 41.42
+  "elapsed_total_min": 41.45
 }
