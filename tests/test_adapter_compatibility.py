@@ -39,3 +39,25 @@ def test_resnet_hybrid_alias():
     root = SimpleNamespace(named_modules=lambda: [("up_blocks.2.resnets.0.conv2",module)])
     index = aliases(SimpleNamespace(unet=root))
     assert index["lora_unet_output_blocks_2_resnets_0_out_layers_3"] == [("unet.up_blocks.2.resnets.0.conv2",module)]
+
+
+def test_lokr_flattened_or_spatial_factors():
+    torch = pytest.importorskip("torch")
+    a=torch.tensor([[1.,2.]])
+    b=torch.tensor([[3.],[4.]])
+    spatial=b[:, :, None, None]
+    assert torch.equal(delta({"lokr_w1":a,"lokr_w2":spatial},(2,2),"lokr"),torch.kron(a,b))
+    w2a=torch.ones((2,1))
+    w2b=torch.arange(9.).reshape(1,1,3,3)
+    expected=torch.kron(a[:,:,None,None],w2a[:,:,None,None]*w2b)
+    assert torch.equal(delta({"lokr_w1":a,"lokr_w2_a":w2a,"lokr_w2_b":w2b},(2,2,3,3),"lokr"),expected)
+
+
+def test_lokr_tucker():
+    torch=pytest.importorskip("torch")
+    a=torch.ones((1,1))
+    left=torch.tensor([[1.,2.]])
+    right=torch.tensor([[3.,4.]])
+    core=torch.arange(9.).reshape(1,1,3,3)
+    expected=torch.einsum("ijhw,ip,jq->pqhw",core,left,right)
+    assert torch.equal(delta({"lokr_w1":a,"lokr_t2":core,"lokr_w2_a":left,"lokr_w2_b":right},(2,2,3,3),"lokr"),expected)

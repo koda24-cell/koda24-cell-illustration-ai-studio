@@ -92,12 +92,34 @@ def delta(group, shape, fmt):
         return t[k]
     def factor(stem, spatial=False):
         if stem in t:
-            return take(stem), None
+            v = take(stem)
+            return v, None
         a, b = take(stem+"_a"), take(stem+"_b")
-        return a @ b, a.shape[1]
+        if a.ndim != 2 or b.ndim < 2:
+            fail("Unsupported factor dimensions")
+        if a.shape[1] != b.shape[0]:
+            fail(f"Factor rank mismatch: {tuple(a.shape)} x {tuple(b.shape)}")
+        product = a @ b.reshape(b.shape[0], -1)
+        return product.reshape(a.shape[0], *b.shape[1:]), a.shape[1]
     if fmt == "lokr":
         a, r1 = factor("lokr_w1")
-        b, r2 = factor("lokr_w2")
+        if "lokr_t2" in t:
+            core, left, right = take("lokr_t2"), take("lokr_w2_a"), take("lokr_w2_b")
+            if core.ndim != 4 or left.ndim != 2 or right.ndim != 2:
+                fail("Unsupported LoKr Tucker dimensions")
+            if tuple(core.shape[:2]) != (left.shape[0], right.shape[0]):
+                fail("LoKr Tucker rank mismatch")
+            b = torch.einsum("ijhw,ip,jq->pqhw", core, left, right)
+            r2 = left.shape[0]
+        else:
+            b, r2 = factor("lokr_w2")
+        # A linear target can be encoded as a 1x1 convolution. Only remove
+        # singleton spatial axes, never reshape unrelated channel dimensions.
+        if len(shape) == 2:
+            if a.ndim == 4 and a.shape[2:] == (1, 1):
+                a = a[:, :, 0, 0]
+            if b.ndim == 4 and b.shape[2:] == (1, 1):
+                b = b[:, :, 0, 0]
         if a.ndim != 2 or b.ndim not in (2, 4):
             fail("Unsupported LoKr factor dimensions")
         if len(shape) == 4:
@@ -151,15 +173,22 @@ def merge_verified(pipe, path, fmt, weight):
     for stem, group in groups.items():
         candidates = index.get(stem, [])
         matches = []
+        reasons = []
         for name, module in candidates:
             try:
                 d = delta(group, module.weight.shape, fmt)
                 del d
                 matches.append((name, module))
-            except (StudioError, KeyError, RuntimeError, ValueError):
-                continue
+            except (StudioError, KeyError, RuntimeError, ValueError) as exc:
+                if isinstance(exc, RuntimeError) and "out of memory" in str(exc).lower():
+                    raise
+                reasons.append(f"{name} target={tuple(module.weight.shape)}: {str(exc)[:240]}")
         if len(matches) != 1 or matches[0][0] in seen:
+            fields = {key: tuple(value.shape) for key, value in sorted(group.items())}
             missing.append(stem)
+            if len(missing) <= 4:
+                print(f"ADAPTER_MAPPING_DETAIL {stem} fields={fields} "
+                      f"matches={[n for n, _ in matches]} reasons={reasons[:3]}", flush=True)
             continue
         name, module = matches[0]
         seen.add(name)

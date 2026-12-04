@@ -4,3 +4,6 @@ The normal Diffusers LoRA/LoCon route is unchanged. LoKr and LoHa common full/fa
 A homogeneous adapter batch runs a load-only preflight before parallel generation. Mixed jobs retain independent runtime checks. Use python -m studio adapter-preflight JOB for manual checks after models-verify. A passing load-only test is not proof of image quality. Real-model validation is pending. No safety scan bypass, new model or new dependency is introduced.
 
 Reference: https://huggingface.co/docs/diffusers/main/using-diffusers/loading_adapters ; https://github.com/KohakuBlueleaf/LyCORIS/blob/main/lycoris/modules/lokr.py
+
+## Follow-up to run 47359657802
+852/876 groups mapped; 24 CLIP-L MLP groups rejected. Exact factor dimensions and rejected target reason now appear in ADAPTER_MAPPING_DETAIL. Added documented Tucker reconstruction and explicit singleton 1x1 spatial handling; this is not evidence that the remaining 24 are fixed. Arbitrary transposition, padding and partial load are prohibited. Full real model preflight required.
