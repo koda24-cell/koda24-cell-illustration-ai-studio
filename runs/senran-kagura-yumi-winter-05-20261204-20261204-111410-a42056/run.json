@@ -1,0 +1,83 @@
+{
+  "run_id": "senran-kagura-yumi-winter-05-20261204-20261204-111410-a42056",
+  "job_id": "senran-kagura-yumi-winter-05-20261204",
+  "title": "閃乱カグラ 雪泉 05 夜の雪祭り",
+  "status": "completed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 60.0
+  },
+  "created_at": "2026-12-04T11:14:13+00:00",
+  "finished_at": "2026-12-04T11:55:41+00:00",
+  "elapsed_min": 41.5,
+  "models": [
+    {
+      "id": "obsession-illustrious-xl-v-pred-v1-1",
+      "kind": "checkpoint",
+      "sha256": "104b9362d2ab82797b6b26a7eed043b5fd042bec5ba00cccaf3d8ee08bb29b93",
+      "name": "Obsession (Illustrious-XL)",
+      "url": "https://civitai.com/models/820208?modelVersionId=1494740"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    }
+  ],
+  "errors_recovered": 0,
+  "fatal_error": null,
+  "stages": {
+    "illustration": {
+      "status": "done",
+      "stop_reason": "single_pass",
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 2026120455,
+          "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, yumi (senran kagura), solo, silver white hair, blue eyes, refined expression, white and navy winter festival kimono, holding a paper lantern, close three-quarter portrait, looking back with a gentle smile, warm lantern light contrasting cool snow, cinematic bokeh, soft directional light, clean silhouette, fine hair strands, restrained highlights, expressive detailed anime illustration, nonsexual character fan art"
+        }
+      },
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": false,
+  "assign_to": {},
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/47322850954"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 60.0,
+    "generations": 1,
+    "first_generation_seconds": 2391.32,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
