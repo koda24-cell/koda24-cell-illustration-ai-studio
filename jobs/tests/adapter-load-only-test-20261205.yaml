@@ -1,0 +1,56 @@
+{
+  "job_id": "adapter-load-only-test-20261205",
+  "title": "SDXL adapter load-only compatibility test",
+  "backend": "diffusers",
+  "time_budget_minutes": 30,
+  "publish": false,
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 1
+  },
+  "defaults": {
+    "model": "hassaku-xl-illustrious-v1-3-style-a",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "epsilon",
+    "zero_terminal_snr": false,
+    "dtype": "float32",
+    "scheduler": "euler_a",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 6,
+    "seed": 2026120301,
+    "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
+    "loras": [
+      {
+        "id": "usnr-style-sdxl-illustrious-xl",
+        "weight": 0.6
+      }
+    ]
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "A watercolor painting of a mountain landscape, soft light",
+      "seed": 2026120301
+    }
+  ]
+}
