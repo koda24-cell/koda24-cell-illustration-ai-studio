@@ -160,14 +160,17 @@ class DiffusersBackend:
         from .lycoris_local import adapter_format, merge_verified
         want = {l["id"]: float(l.get("weight", 0.8)) for l in loras or []}
         merged = getattr(self, "_merged_lycoris", {})
+        pending = []
         for lid in want:
             if lid in merged or lid in self._loaded_loras:
                 continue
             e = self.al.require_model(lid, {"lora", "lycoris"})
             (path,) = fetch.verify_cached(e)
+            with safe_open(str(path), framework="pt", device="cpu") as f:
+                pending.append((lid, path, adapter_format(f.keys())))
+        # Merge LyCORIS into the unwrapped base before PEFT injects normal LoRA.
+        for lid, path, fmt in sorted(pending, key=lambda x: x[2] == "lora"):
             try:
-                with safe_open(str(path), framework="pt", device="cpu") as f:
-                    fmt = adapter_format(f.keys())
                 if fmt in ("lokr", "loha"):
                     if self._arch != "sdxl":
                         raise StudioError("ADAPTER_INCOMPATIBLE", f"{fmt}: SDXL only")

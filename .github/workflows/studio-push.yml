@@ -40,13 +40,9 @@ jobs:
         env:
           JOBS: ${{ steps.d.outputs.jobs }}
         run: |
+          python3 -c "import yaml" || python3 -m pip install --user pyyaml
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
-          try:
-              import yaml
-          except ImportError:
-              print("job=")
-              raise SystemExit(0)
+          import json, os, yaml
           files=json.loads(os.environ["JOBS"])
           signatures=[]
           for f in files:

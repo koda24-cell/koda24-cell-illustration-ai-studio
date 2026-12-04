@@ -30,3 +30,12 @@ def test_loha_small_tensor():
     b=torch.tensor([[3.,4.]])
     group={"hada_w1_a":a,"hada_w1_b":b,"hada_w2_a":a,"hada_w2_b":b,"alpha":torch.tensor(1.)}
     assert torch.equal(delta(group,(2,2),"loha"),(a@b)**2)
+
+
+def test_resnet_hybrid_alias():
+    from types import SimpleNamespace
+    from studio.backends.lycoris_local import aliases
+    module = SimpleNamespace(weight=SimpleNamespace(ndim=4))
+    root = SimpleNamespace(named_modules=lambda: [("up_blocks.2.resnets.0.conv2",module)])
+    index = aliases(SimpleNamespace(unet=root))
+    assert index["lora_unet_output_blocks_2_resnets_0_out_layers_3"] == [("unet.up_blocks.2.resnets.0.conv2",module)]
