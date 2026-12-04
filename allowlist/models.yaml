@@ -156,8 +156,7 @@ models:
     repo_path: model.safetensors
     sha256: b9bfd456c9472c0acd5719d6e514c4b859891af205ee1a736552fd3497b8b0c3
     size_bytes: 2029990624
-  added_by_user_instruction: ユーザーがこのチャットで HuggingFaceTB/SmolVLM2-500M-Video-Instruct
-    を無料CPUの評価候補として明示指定
+  added_by_user_instruction: ユーザーがこのチャットで HuggingFaceTB/SmolVLM2-500M-Video-Instruct を無料CPUの評価候補として明示指定
   added_at: '2026-11-28'
 - id: controlnet-openpose-sdxl-xinsir
   kind: controlnet
@@ -180,8 +179,8 @@ models:
     repo_path: diffusion_pytorch_model.safetensors
     sha256: b8524e557a7df60d081f5d4a0eb109967d107df217943bf88c2d99b9ebcc06c5
     size_bytes: 2502139104
-  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
-    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth, Canny, IP-Adapter Plus and compatible CLIP
+    Vision encoder: そこも今回は許可するので導入して'
   added_at: '2026-11-30'
 - id: controlnet-depth-sdxl-small
   kind: controlnet
@@ -204,8 +203,8 @@ models:
     repo_path: diffusion_pytorch_model.safetensors
     sha256: a8e62b40b28f8a444a778c9d4afd11183778cec03916afe07a959d0601053b85
     size_bytes: 640459467
-  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
-    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth, Canny, IP-Adapter Plus and compatible CLIP
+    Vision encoder: そこも今回は許可するので導入して'
   added_at: '2026-11-30'
 - id: controlnet-canny-sdxl-small
   kind: controlnet
@@ -228,8 +227,8 @@ models:
     repo_path: diffusion_pytorch_model.safetensors
     sha256: 97b75ce51fae5cfc4d5ea98445292d482d911b241b9a82fd8260dbaa2269031a
     size_bytes: 640459467
-  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
-    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth, Canny, IP-Adapter Plus and compatible CLIP
+    Vision encoder: そこも今回は許可するので導入して'
   added_at: '2026-11-30'
 - id: ip-adapter-plus-sdxl-vit-h
   kind: ip_adapter
@@ -248,8 +247,8 @@ models:
     repo_path: sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors
     sha256: 3f5062b8400c94b7159665b21ba5c62acdcd7682262743d7f2aefedef00e6581
     size_bytes: 847517512
-  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
-    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth, Canny, IP-Adapter Plus and compatible CLIP
+    Vision encoder: そこも今回は許可するので導入して'
   added_at: '2026-11-30'
   image_encoder: ip-adapter-vit-h-encoder
 - id: ip-adapter-vit-h-encoder
@@ -273,7 +272,69 @@ models:
     repo_path: models/image_encoder/model.safetensors
     sha256: 6ca9667da1ca9e0b0f75e46bb030f7e011f44f86cbfb8d5a36590fcd7507b030
     size_bytes: 2528373448
-  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth,
-    Canny, IP-Adapter Plus and compatible CLIP Vision encoder: そこも今回は許可するので導入して'
+  added_by_user_instruction: '2026-11-30 ChatGPT: user authorized OpenPose, Depth, Canny, IP-Adapter Plus and compatible CLIP
+    Vision encoder: そこも今回は許可するので導入して'
   added_at: '2026-11-30'
   model_subfolder: models/image_encoder
+- id: hassaku-xl-illustrious-v1-3-style-a
+  kind: checkpoint
+  source: civitai
+  url: https://civitai.com/models/140272?modelVersionId=1240288
+  civitai:
+    model_id: 140272
+    version_id: 1240288
+    file_id: 1147687
+  name: Hassaku XL (Illustrious)
+  version_name: v1.3 - Style A
+  author: Ikena
+  base_model: Illustrious
+  filename: hassakuIllustriousV1_3_Style_A.safetensors
+  sha256: 79408e8b5a794bdb4b0786e05d4a77e3610b1a242226ed063fb45d6075ae4d60
+  size_bytes: 6938045946
+  format: SafeTensor
+  trained_words: []
+  license:
+    allowCommercialUse:
+    - RentCivit
+    - Rent
+    - Image
+    allowNoCredit: false
+    allowDerivatives: true
+    allowDifferentLicense: false
+    note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+  civitai_scan:
+    pickle: Success
+    virus: Success
+  added_by_user_instruction: 2026-12-04 user approved additional model for thin painting illustration preset
+  added_at: '2026-12-04'
+- id: usnr-style-sdxl-illustrious-xl
+  kind: lycoris
+  source: civitai
+  url: https://civitai.com/models/176554?modelVersionId=959419
+  civitai:
+    model_id: 176554
+    version_id: 959419
+    file_id: 866111
+  name: 薄塗り / USNR STYLE
+  version_name: SDXL_Illustrious-XL
+  author: EWIGKEIT0
+  base_model: Illustrious
+  filename: USNR STYLE_XL_lokr.safetensors
+  sha256: 67f65fb190c12f5b98d9088c169be818206156c0ab1b78c529b13b6df3f6708e
+  size_bytes: 223654656
+  format: SafeTensor
+  trained_words:
+  - usnr
+  license:
+    allowCommercialUse:
+    - RentCivit
+    - Rent
+    allowNoCredit: false
+    allowDerivatives: true
+    allowDifferentLicense: true
+    note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+  civitai_scan:
+    pickle: Success
+    virus: Success
+  added_by_user_instruction: 2026-12-04 user approved additional thin painting style adapter
+  added_at: '2026-12-04'
