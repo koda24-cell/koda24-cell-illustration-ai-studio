@@ -1,1 +1,5 @@
 {"t": "2026-12-04T14:44:30+00:00", "event": "session_start", "resumed": false, "remaining_min": 150.0}
+{"t": "2026-12-04T14:45:11+00:00", "event": "checkpoint", "exit_code": 1, "seconds": 41.3, "stderr": "c6)\nerror: failed to push some refs to 'https://github.com/koda24-cell/koda24-cell-illustration-ai-studio.git'\nTo https://github.com/koda24-cell/koda24-cell-illustration-ai-studio.git\n ! [remote rejected] HEAD -> studio-runs (cannot lock ref 'refs/heads/studio-runs': is at dc0d822f96a526963eb3b32068a32149549752d6 but expected faf35f31ee582e910fac2c4d6096a6585a9ae124)\nerror: failed to push some refs to 'https://github.com/koda24-cell/koda24-cell-illustration-ai-studio.git'\ncheckpoint push failed\n"}
+{"t": "2026-12-04T14:45:13+00:00", "event": "candidate_start", "stage": "illustration", "round": 0, "candidate": 0, "mem_available_mb": 14810, "swap_free_mb": 19455, "vmhwm_mb": 231, "vmrss_mb": 231}
+{"t": "2026-12-04T14:45:13+00:00", "event": "recovery_tier", "tier": 0, "width": 832, "height": 1216, "attention_slicing": false}
+{"t": "2026-12-04T14:46:05+00:00", "event": "retry", "count": 1, "code": "NETWORK_OR_OFFLINE", "mitigation": null}
