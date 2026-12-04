@@ -1,0 +1,72 @@
+{
+  "run_id": "thin-painting-quality-study-02-20261204-20261204-144926-cebbbc",
+  "job_id": "thin-painting-quality-study-02-20261204",
+  "title": "薄塗り品質プロンプト比較 2 / Hassaku XL (Ikena) + USNR STYLE (EWIGKEIT0)",
+  "status": "failed",
+  "backend": "diffusers",
+  "backend_info": {
+    "backend": "diffusers",
+    "diffusers": "0.43.0",
+    "torch": "2.15.0+cpu",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "device": "cpu",
+    "threads": 4,
+    "model_load_seconds": 35.4
+  },
+  "created_at": "2026-12-04T14:49:28+00:00",
+  "finished_at": "2026-12-04T14:50:40+00:00",
+  "elapsed_min": 1.77,
+  "models": [
+    {
+      "id": "hassaku-xl-illustrious-v1-3-style-a",
+      "kind": "checkpoint",
+      "sha256": "79408e8b5a794bdb4b0786e05d4a77e3610b1a242226ed063fb45d6075ae4d60",
+      "name": "Hassaku XL (Illustrious)",
+      "url": "https://civitai.com/models/140272?modelVersionId=1240288"
+    },
+    {
+      "id": "sdxl-base-1-0-config",
+      "kind": "pipeline_config",
+      "sha256": "6d7b93508390ab91ac5bfbe4aeb4dc2d83f7bb1b05fb069d714b5b0c75f70d44",
+      "name": "stabilityai/stable-diffusion-xl-base-1.0 (pipeline_config)",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/tree/462165984030d82259a11f4367a4eed129e94a7b"
+    },
+    {
+      "id": "usnr-style-sdxl-illustrious-xl",
+      "kind": "lycoris",
+      "sha256": "67f65fb190c12f5b98d9088c169be818206156c0ab1b78c529b13b6df3f6708e",
+      "name": "薄塗り / USNR STYLE",
+      "url": "https://civitai.com/models/176554?modelVersionId=959419"
+    }
+  ],
+  "errors_recovered": 1,
+  "fatal_error": {
+    "code": "RETRY_EXHAUSTED",
+    "fatal": false,
+    "analysis": "再試行上限（1回）に達しました。最後のエラー: 通信関連。生成中は外部取得を禁止しているため、構成ファイル不足の可能性",
+    "mitigation": null
+  },
+  "stages": {
+    "illustration": {
+      "status": "pending",
+      "stop_reason": null,
+      "best": null,
+      "comparison": null,
+      "private_inputs": []
+    }
+  },
+  "publish": false,
+  "assign_to": {},
+  "approval": "unapproved（approvals/approvals.yaml でユーザーのみ変更）",
+  "actions_runs": [
+    "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/47356084851"
+  ],
+  "runtime": "docker",
+  "timing": {
+    "model_load_seconds_total": 0,
+    "generations": 0,
+    "first_generation_seconds": null,
+    "later_generation_seconds_avg": null
+  },
+  "has_private_inputs": false
+}
