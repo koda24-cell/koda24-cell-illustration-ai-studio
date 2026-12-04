@@ -129,6 +129,21 @@ def cmd_job_validate(a) -> int:
     return 0
 
 
+def cmd_adapter_preflight(a) -> int:
+    job = jobspec.load_job(a.job)
+    al = Allowlist.load()
+    jobspec.validate_against_allowlist(job, al)
+    from .backends.diffusers_backend import DiffusersBackend
+    backend = DiffusersBackend(al, job)
+    rows = []
+    for stage in job["stages"]:
+        params = {**job["defaults"], **stage}
+        if params.get("loras"):
+            rows.append({"stage": stage["name"], **backend.preflight(params)})
+    _print({"ok": True, "adapters": rows})
+    return 0
+
+
 def cmd_run(a) -> int:
     al = Allowlist.load()
     if a.resume:
@@ -243,6 +258,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("ledger-sync"); s.set_defaults(f=cmd_ledger_sync)
     s = sub.add_parser("scan"); s.add_argument("paths", nargs="+"); s.add_argument("--log"); s.set_defaults(f=cmd_scan)
     s = sub.add_parser("job-validate"); s.add_argument("job"); s.set_defaults(f=cmd_job_validate)
+    s = sub.add_parser("adapter-preflight"); s.add_argument("job"); s.set_defaults(f=cmd_adapter_preflight)
     s = sub.add_parser("run"); s.add_argument("job", nargs="?"); s.add_argument("--run-id")
     s.add_argument("--resume"); s.add_argument("--backend"); s.add_argument("--time-budget", type=float)
     s.add_argument("--runs-dir", default=str(RUNS_DIR)); s.set_defaults(f=cmd_run)

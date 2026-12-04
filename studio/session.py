@@ -28,7 +28,7 @@ from .util import REPO_ROOT, StudioError, append_jsonl, dump_json, load_json, no
 
 FATAL_CODES = {"NOT_ALLOWED", "DEPENDENCY_MISSING", "MODEL_NOT_CACHED", "HASH_MISMATCH", "BLOCKED_UNSCANNED",
                "UNSUPPORTED_ARCH", "BAD_INPUT", "SECRET_MISSING", "DECRYPT_FAILED", "TOOL_MISSING",
-               "ALLOWLIST_INVALID", "BUDGET_EXCEEDED", "BAD_OUTPUT"}
+               "ALLOWLIST_INVALID", "BUDGET_EXCEEDED", "BAD_OUTPUT", "ADAPTER_INCOMPATIBLE"}
 RUNS_DIR = Path(os.environ.get("STUDIO_RUNS_DIR", REPO_ROOT / "runs"))
 
 
@@ -42,7 +42,11 @@ def classify_error(exc: BaseException) -> dict[str, Any]:
         return {"code": "OOM", "fatal": False, "analysis": "メモリ不足", "mitigation": "reduce_size"}
     if isinstance(exc, (ImportError, ModuleNotFoundError)):
         return {"code": "TOOL_MISSING", "fatal": True, "analysis": text, "mitigation": None}
-    if "connection" in low or "timed out" in low or "offline" in low:
+    if any(x in low for x in (".lokr_", ".hada_", "lora weight", "adapter_incompatible")):
+        return {"code": "ADAPTER_INCOMPATIBLE", "fatal": True,
+                "analysis": "Adapter weights incompatible: " + text[:500], "mitigation": None}
+    if isinstance(exc, (ConnectionError, TimeoutError)) or any(x in low for x in
+            ("connection refused", "connection reset", "connection error", "timed out", "offline mode", "offline")):
         return {"code": "NETWORK_OR_OFFLINE", "fatal": False,
                 "analysis": "通信関連。生成中は外部取得を禁止しているため、構成ファイル不足の可能性", "mitigation": None}
     return {"code": "RUNTIME", "fatal": False, "analysis": text[:500], "mitigation": None}

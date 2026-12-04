@@ -1,0 +1,6 @@
+# Adapter compatibility
+The normal Diffusers LoRA/LoCon route is unchanged. LoKr and LoHa common full/factorized forms use local verified safetensors and strictly mapped SDXL weights; unsupported variants (including unhandled Tucker/DoRA fields) stop rather than silently skip. No model file is modified. The runtime cache key includes adapter IDs and strength to avoid applying a merged weight twice or leaking it across configurations.
+
+A homogeneous adapter batch runs a load-only preflight before parallel generation. Mixed jobs retain independent runtime checks. Use python -m studio adapter-preflight JOB for manual checks after models-verify. A passing load-only test is not proof of image quality. Real-model validation is pending. No safety scan bypass, new model or new dependency is introduced.
+
+Reference: https://huggingface.co/docs/diffusers/main/using-diffusers/loading_adapters ; https://github.com/KohakuBlueleaf/LyCORIS/blob/main/lycoris/modules/lokr.py
