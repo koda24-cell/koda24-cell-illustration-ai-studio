@@ -1,0 +1,70 @@
+{
+  "run_id": "senran-kagura-yumi-winter-02-20261204-20261204-111446-1bad4c",
+  "job": {
+    "job_id": "senran-kagura-yumi-winter-02-20261204",
+    "title": "閃乱カグラ 雪泉 02 冬の街",
+    "backend": "diffusers",
+    "time_budget_minutes": 149.99999998915,
+    "publish": false,
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 2,
+      "target_score": 1.5,
+      "max_error_retries": 1
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "worst quality, bad quality, low quality, old, oldest, jpeg artifacts, watermark, unfinished, nsfw, nude, naked, nudity, lingerie, transparent clothing, sexualized pose",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 2026120452
+    },
+    "evaluation": {
+      "metrics": [
+        "composition",
+        "artifacts",
+        "consistency",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "illustration",
+        "op": "txt2img",
+        "prompt": "very awa, 1girl, sushispin, aspara, reoen, kamo kamen, isshiki \\(ffmania7\\), masterpiece, best quality, good quality, newest, yumi (senran kagura), solo, silver white hair, blue eyes, refined expression, ivory winter coat, blue scarf, gloves, holding a warm drink, candid medium portrait, eye-level diagonal composition, softly lit winter shopping street, soft directional light, clean silhouette, fine hair strands, restrained highlights, expressive detailed anime illustration, nonsexual character fan art",
+        "seed": 2026120452,
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-04T11:14:48+00:00",
+  "status": "running",
+  "stages": {},
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-04T11:14:48+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/47322850954",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 0.0
+}
