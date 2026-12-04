@@ -330,3 +330,91 @@ models:
       run: null
     results: []
     allowed: true
+  hassaku-xl-illustrious-v1-3-style-a:
+    name: Hassaku XL (Illustrious)
+    version: v1.3 - Style A
+    source_url: https://civitai.com/models/140272?modelVersionId=1240288
+    author: Ikena
+    kind: checkpoint
+    base_model: Illustrious
+    file_format: SafeTensor
+    size_bytes: 6938045946
+    sha256: 79408e8b5a794bdb4b0786e05d4a77e3610b1a242226ed063fb45d6075ae4d60
+    license:
+      commercial_use: &id004
+      - RentCivit
+      - Rent
+      - Image
+      civitai_flags:
+        allowCommercialUse: *id004
+        allowNoCredit: false
+        allowDerivatives: true
+        allowDifferentLicense: false
+        note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: &id006 []
+      content: &id007 []
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words: []
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
+  usnr-style-sdxl-illustrious-xl:
+    name: 薄塗り / USNR STYLE
+    version: SDXL_Illustrious-XL
+    source_url: https://civitai.com/models/176554?modelVersionId=959419
+    author: EWIGKEIT0
+    kind: lycoris
+    base_model: Illustrious
+    file_format: SafeTensor
+    size_bytes: 223654656
+    sha256: 67f65fb190c12f5b98d9088c169be818206156c0ab1b78c529b13b6df3f6708e
+    license:
+      commercial_use: &id005
+      - RentCivit
+      - Rent
+      civitai_flags:
+        allowCommercialUse: *id005
+        allowNoCredit: false
+        allowDerivatives: true
+        allowDifferentLicense: true
+        note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: *id006
+      content: *id007
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words:
+    - usnr
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
