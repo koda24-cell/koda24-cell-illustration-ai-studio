@@ -10,6 +10,7 @@ on:
       time_budget: {type: string, required: false, default: ""}
       chain_depth: {type: string, required: false, default: "0"}
       ref: {type: string, required: false, default: ""}
+      preflight_only: {type: boolean, required: false, default: false}
     secrets:
       CIVITAI_API_TOKEN: {required: false}
       HF_TOKEN: {required: false}
@@ -164,7 +165,11 @@ jobs:
         with:
           path: .cache/studio/models
           key: ${{ steps.job.outputs.cache_key }}
+      - name: Adapter load-only preflight
+        if: inputs.preflight_only
+        run: bash scripts/in_image.sh python -m studio adapter-preflight "${{ steps.job.outputs.job }}"
       - name: Run production session (in shared image)
+        if: ${{ !inputs.preflight_only }}
         id: run
         env:
           STUDIO_INPUT_KEY: ${{ secrets.STUDIO_INPUT_KEY }}
@@ -254,5 +259,5 @@ jobs:
             -f resume_run_id="$RID" -f time_budget="${TB:-}" -f chain_depth="$next"
           echo "引き継ぎジョブを起動しました（$next/$MAXC）: resume_run_id=$RID" >> "$GITHUB_STEP_SUMMARY"
       - name: Fail if run failed
-        if: steps.run.outputs.exit != '0'
+        if: ${{ !inputs.preflight_only && steps.run.outputs.exit != '0' }}
         run: exit 1

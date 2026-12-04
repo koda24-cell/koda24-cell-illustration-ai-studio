@@ -96,7 +96,7 @@ class DiffusersBackend:
 
         ckpt = self.al.require_model(p["model"], {"checkpoint"})
         key = (ckpt.id, p.get("vae"), p.get("pipeline_config"), p.get("dtype"), p.get("attention_slicing", False),
-               p.get("channels_last", True))
+               p.get("channels_last", True), tuple((l["id"], float(l.get("weight", 0.8))) for l in (p.get("loras") or [])))
         if self._base is not None and self._base_key == key:
             return self._base
         t0 = time.time()
@@ -135,6 +135,7 @@ class DiffusersBackend:
         }
         self._base, self._base_key, self._arch = pipe, key, arch
         self._loaded_loras, self._ip_loaded = {}, None
+        self._merged_lycoris = {}
         for emb in p.get("embeddings") or []:
             self._load_embedding(pipe, emb)
         self.load_seconds += time.time() - t0
@@ -155,20 +156,52 @@ class DiffusersBackend:
             pipe.load_textual_inversion(str(path), token=token)
 
     def _apply_loras(self, pipe, loras: list[dict[str, Any]]) -> None:
+        from safetensors import safe_open
+        from .lycoris_local import adapter_format, merge_verified
         want = {l["id"]: float(l.get("weight", 0.8)) for l in loras or []}
+        merged = getattr(self, "_merged_lycoris", {})
+        pending = []
         for lid in want:
-            if lid not in self._loaded_loras:
-                e = self.al.require_model(lid, {"lora", "lycoris"})
-                (path,) = fetch.verify_cached(e)
-                pipe.load_lora_weights(str(path.parent), weight_name=path.name, adapter_name=lid.replace(".", "_"))
-                self._loaded_loras[lid] = want[lid]
-        names = [k.replace(".", "_") for k in want]
+            if lid in merged or lid in self._loaded_loras:
+                continue
+            e = self.al.require_model(lid, {"lora", "lycoris"})
+            (path,) = fetch.verify_cached(e)
+            with safe_open(str(path), framework="pt", device="cpu") as f:
+                pending.append((lid, path, adapter_format(f.keys())))
+        # Merge LyCORIS into the unwrapped base before PEFT injects normal LoRA.
+        for lid, path, fmt in sorted(pending, key=lambda x: x[2] == "lora"):
+            try:
+                if fmt in ("lokr", "loha"):
+                    if self._arch != "sdxl":
+                        raise StudioError("ADAPTER_INCOMPATIBLE", f"{fmt}: SDXL only")
+                    count = merge_verified(pipe, path, fmt, want[lid])
+                    merged[lid] = want[lid]
+                    print(f"ADAPTER_PREFLIGHT {lid}: {fmt}, {count} modules, strength={want[lid]}", flush=True)
+                else:
+                    pipe.load_lora_weights(str(path.parent), weight_name=path.name,
+                                           adapter_name=lid.replace(".", "_"), local_files_only=True)
+                    self._loaded_loras[lid] = want[lid]
+            except StudioError:
+                self._base = None
+                raise
+            except (ValueError, KeyError, RuntimeError) as exc:
+                self._base = None
+                if "out of memory" in str(exc).lower():
+                    raise
+                raise StudioError("ADAPTER_INCOMPATIBLE", f"{lid}: {type(exc).__name__}: {str(exc)[:600]}") from exc
+        self._merged_lycoris = merged
+        normal = {k: v for k, v in want.items() if k not in merged}
+        names = [k.replace(".", "_") for k in normal]
         if names:
-            pipe.set_adapters(names, adapter_weights=list(want.values()))
+            pipe.set_adapters(names, adapter_weights=list(normal.values()))
+            pipe.enable_lora()
         elif self._loaded_loras:
             pipe.disable_lora()
-        if names:
-            pipe.enable_lora()
+
+    def preflight(self, params):
+        pipe = self._load_base(params)
+        self._apply_loras(pipe, params.get("loras") or [])
+        return {"merged": getattr(self, "_merged_lycoris", {}), "loaded": self._loaded_loras}
 
     def _controlnet(self, cn_id: str):
         if cn_id in self._controlnets:

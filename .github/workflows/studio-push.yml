@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       jobs: ${{ steps.d.outputs.jobs }}
+      preflight: ${{ steps.p.outputs.job }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -34,9 +35,39 @@ jobs:
           json=$(printf '%s\n' $files | grep -v '^$' | jq -R . | jq -cs .)
           echo "jobs=$json" >> "$GITHUB_OUTPUT"
           echo "実行する制作指示: $json" >> "$GITHUB_STEP_SUMMARY"
-  run:
+      - name: Identify homogeneous adapter batch
+        id: p
+        env:
+          JOBS: ${{ steps.d.outputs.jobs }}
+        run: |
+          python3 -c "import yaml" || python3 -m pip install --user pyyaml
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, yaml
+          files=json.loads(os.environ["JOBS"])
+          signatures=[]
+          for f in files:
+              j=yaml.safe_load(open(f))
+              stages=j.get("stages", [])
+              if j.get("recipe") or j.get("backend","diffusers")!="diffusers" or len(stages)!=1:
+                  break
+              p={**j.get("defaults",{}),**stages[0]}
+              if not p.get("loras") or not p.get("model") or p.get("model")=="auto":
+                  break
+              signatures.append(json.dumps({k:p.get(k) for k in ("model","pipeline_config","vae","dtype","loras","embeddings")},sort_keys=True))
+          print("job="+(files[0] if files and len(signatures)==len(files) and len(set(signatures))==1 else ""))
+          PY
+  preflight:
     needs: detect
-    if: needs.detect.outputs.jobs != '[]' && needs.detect.outputs.jobs != ''
+    if: needs.detect.outputs.preflight != ''
+    uses: ./.github/workflows/studio-run.yml
+    with:
+      job: ${{ needs.detect.outputs.preflight }}
+      ref: ${{ github.sha }}
+      preflight_only: true
+    secrets: inherit
+  run:
+    needs: [detect, preflight]
+    if: always() && needs.detect.result == 'success' && (needs.preflight.result == 'success' || needs.preflight.result == 'skipped') && needs.detect.outputs.jobs != '[]' && needs.detect.outputs.jobs != ''
     strategy:
       fail-fast: false
       matrix:
