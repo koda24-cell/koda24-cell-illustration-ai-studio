@@ -1,0 +1,115 @@
+{
+  "scope": "exact user-requested files; metadata only; no downloads or generation",
+  "items": [
+    {
+      "id": "usnr-style-xl-loha",
+      "filename": "USNR STYLE_XL_loha.safetensors",
+      "weight": 0.6,
+      "model_id": 176554,
+      "requested_version_id": null,
+      "matches": [],
+      "status": "NO_EXACT_FILE"
+    },
+    {
+      "id": "ponyv4-noob12-adamw",
+      "filename": "ponyv4_noob1_2_adamW.safetensors",
+      "weight": 0.45,
+      "model_id": 856285,
+      "requested_version_id": null,
+      "matches": [],
+      "status": "NO_EXACT_FILE"
+    },
+    {
+      "id": "inst-loss-middle-finger-cwhj-v01",
+      "filename": "inst_loss_middle_finger_cwhj_v0.1.safetensors",
+      "weight": 0.7,
+      "model_id": null,
+      "requested_version_id": null,
+      "status": "SOURCE_UNRESOLVED"
+    },
+    {
+      "id": "mge-v52-il",
+      "filename": "MGE_V5.2_IL.safetensors",
+      "weight": 0.6,
+      "model_id": 556479,
+      "requested_version_id": null,
+      "matches": [
+        {
+          "version_id": 1225664,
+          "file_id": 1131083
+        }
+      ],
+      "status": "DRAFTED",
+      "version_id": 1225664,
+      "file_id": 1131083,
+      "sha256": "2190655e7c542120b4c8cd7af2448787ac9f1bb08039a4f222c0ad0ef0ad4c36",
+      "base_model": "Illustrious",
+      "license": {
+        "allowCommercialUse": [
+          "RentCivit"
+        ],
+        "allowNoCredit": false,
+        "allowDerivatives": false,
+        "allowDifferentLicense": false,
+        "note": "Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。"
+      }
+    },
+    {
+      "id": "moriimee-gothic-niji-illustrious-r1",
+      "filename": "MoriiMee_Gothic_Niji_Style_Illustrious_r1.safetensors",
+      "weight": 0.6,
+      "model_id": 915918,
+      "requested_version_id": 1244133,
+      "matches": [
+        {
+          "version_id": 1244133,
+          "file_id": 1149459
+        }
+      ],
+      "status": "DRAFTED",
+      "version_id": 1244133,
+      "file_id": 1149459,
+      "sha256": "570bcb313ede3bdb6ad9ed4e0f02f047c320cdd837359384d2ef42ce65a482f9",
+      "base_model": "Illustrious",
+      "license": {
+        "allowCommercialUse": [
+          "RentCivit",
+          "Rent"
+        ],
+        "allowNoCredit": true,
+        "allowDerivatives": true,
+        "allowDifferentLicense": true,
+        "note": "Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。"
+      }
+    },
+    {
+      "id": "noobai-vpred1-masterpieces-v1",
+      "filename": "noobai_vpred_1_masterpieces_v1.safetensors",
+      "weight": 1.0,
+      "model_id": 929497,
+      "requested_version_id": 1268447,
+      "matches": [
+        {
+          "version_id": 1268447,
+          "file_id": 1173464
+        }
+      ],
+      "status": "DRAFTED",
+      "version_id": 1268447,
+      "file_id": 1173464,
+      "sha256": "feea184c0a94847f1873242340496ddcce3dff6eca6d133031afd7aa66f2765a",
+      "base_model": "NoobAI",
+      "license": {
+        "allowCommercialUse": [
+          "Image",
+          "RentCivit",
+          "Rent"
+        ],
+        "allowNoCredit": true,
+        "allowDerivatives": true,
+        "allowDifferentLicense": true,
+        "note": "Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。"
+      }
+    }
+  ]
+}
