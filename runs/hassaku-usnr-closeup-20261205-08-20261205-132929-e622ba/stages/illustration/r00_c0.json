@@ -1,0 +1,106 @@
+{
+  "run_id": "hassaku-usnr-closeup-20261205-08-20261205-132929-e622ba",
+  "stage": "illustration",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 6,
+    "scheduler": "euler_a",
+    "negative_prompt": "lowres, worst quality, low quality, low score, bad score, blurry, text, ugly, hooded eyes, too many fingers, mutated fingers, bad eyes, bad pupils, signature, patreon, watermark, bad anatomy, nude, nudity, nsfw, transparent clothing, explicit sexual content, full body, distant shot, wide shot",
+    "denoise": 0.5,
+    "model": "hassaku-xl-illustrious-v1-3-style-a",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "epsilon",
+    "zero_terminal_snr": false,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 1768302451,
+    "loras": [
+      {
+        "id": "usnr-style-sdxl-illustrious-xl",
+        "weight": 0.6
+      }
+    ],
+    "prompt": "best quality, amazing quality, very aesthetic, absurdres, cinematic lighting, backlit, backlighting, depth of field, soft colors, solo, adult woman, long black hair, looking at viewer, blush, graceful dancing pose, elegant white belly dance performance costume, opaque embroidered top, ornamental jewelry, decorative mouth veil, nightclub stage, warm golden lights, expressive eyes, upper body, waist up, medium close-up, portrait framing, closer composition, refined thin painting"
+  },
+  "seconds": 2386.7,
+  "load_seconds": 44.88,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.1165
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 58.5389
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.48,0.49)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.4837,
+          "cy": 0.4854
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0584,
+          "clipped_white": 0.0038,
+          "clipped_black": 0.0
+        }
+      },
+      "consistency": {
+        "score": null,
+        "rationale": "基準画像なし",
+        "limitations": "基準画像との配色・トーンの近さ（同一キャラの代理指標）。顔や体型の同一性は見ていない。",
+        "values": {}
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-05T14:10:59+00:00",
+  "backend": "diffusers",
+  "prompt_report": {
+    "mode": "chunked",
+    "tokens": [
+      {
+        "positive": 96,
+        "negative": 70
+      },
+      {
+        "positive": 96,
+        "negative": 70
+      }
+    ],
+    "windows": 2,
+    "context_tokens": 154,
+    "max_content_tokens": 300,
+    "encoding_seconds": 9.62,
+    "generation_seconds": 2311.54,
+    "peak_rss_mib": 15034.2
+  }
+}
