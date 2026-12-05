@@ -35,7 +35,7 @@ _CLIP_MLP_PATHS = {
 }
 
 def _clip_mlp_alias(name):
-    m = re.fullmatch(r"(?:text_model\.encoder\.layers|transformer\.resblocks)\.(\d+)\.(.+)", name)
+    m = re.fullmatch(r"(?:(?:text_model\.)?encoder\.layers|transformer\.resblocks)\.(\d+)\.(.+)", name)
     if not m:
         return None
     layer, tail = m.groups()
