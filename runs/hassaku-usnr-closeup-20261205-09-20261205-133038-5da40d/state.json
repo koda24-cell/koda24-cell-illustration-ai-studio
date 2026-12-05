@@ -63,12 +63,105 @@
   "stages": {
     "illustration": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 832,
+            "height": 1216,
+            "steps": 24,
+            "cfg": 6,
+            "scheduler": "euler_a",
+            "negative_prompt": "lowres, worst quality, low quality, low score, bad score, blurry, text, ugly, hooded eyes, too many fingers, mutated fingers, bad eyes, bad pupils, signature, patreon, watermark, bad anatomy, nude, nudity, nsfw, transparent clothing, explicit sexual content, full body, distant shot, wide shot",
+            "denoise": 0.5,
+            "model": "hassaku-xl-illustrious-v1-3-style-a",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "epsilon",
+            "zero_terminal_snr": false,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 342908167,
+            "loras": [
+              {
+                "id": "usnr-style-sdxl-illustrious-xl",
+                "weight": 0.6
+              }
+            ],
+            "prompt": "best quality, amazing quality, very aesthetic, absurdres, cinematic lighting, backlit, backlighting, depth of field, soft colors, solo, adult woman, long black hair, looking at viewer, blush, graceful dancing pose, elegant white belly dance performance costume, opaque embroidered top, ornamental jewelry, decorative mouth veil, nightclub stage, warm golden lights, expressive eyes, upper body, waist up, medium close-up, portrait framing, closer composition, refined thin painting"
+          },
+          "candidates": [
+            {
+              "image": "stages/illustration/r00_c0.png",
+              "score": 1.0,
+              "seconds": 1560.875152349472
+            }
+          ],
+          "best": "stages/illustration/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "illustration",
       "base_seed": 342908167,
       "sec_per_candidate": 1560.875152349472,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/illustration/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 6,
+          "scheduler": "euler_a",
+          "negative_prompt": "lowres, worst quality, low quality, low score, bad score, blurry, text, ugly, hooded eyes, too many fingers, mutated fingers, bad eyes, bad pupils, signature, patreon, watermark, bad anatomy, nude, nudity, nsfw, transparent clothing, explicit sexual content, full body, distant shot, wide shot",
+          "denoise": 0.5,
+          "model": "hassaku-xl-illustrious-v1-3-style-a",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "epsilon",
+          "zero_terminal_snr": false,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 342908167,
+          "loras": [
+            {
+              "id": "usnr-style-sdxl-illustrious-xl",
+              "weight": 0.6
+            }
+          ],
+          "prompt": "best quality, amazing quality, very aesthetic, absurdres, cinematic lighting, backlit, backlighting, depth of field, soft colors, solo, adult woman, long black hair, looking at viewer, blush, graceful dancing pose, elegant white belly dance performance costume, opaque embroidered top, ornamental jewelry, decorative mouth veil, nightclub stage, warm golden lights, expressive eyes, upper body, waist up, medium close-up, portrait framing, closer composition, refined thin painting"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/illustration/r00_c0.png",
+      "next_params": {
+        "width": 832,
+        "height": 1216,
+        "steps": 24,
+        "cfg": 6,
+        "scheduler": "euler_a",
+        "negative_prompt": "lowres, worst quality, low quality, low score, bad score, blurry, text, ugly, hooded eyes, too many fingers, mutated fingers, bad eyes, bad pupils, signature, patreon, watermark, bad anatomy, nude, nudity, nsfw, transparent clothing, explicit sexual content, full body, distant shot, wide shot",
+        "denoise": 0.5,
+        "model": "hassaku-xl-illustrious-v1-3-style-a",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "epsilon",
+        "zero_terminal_snr": false,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 342908167,
+        "loras": [
+          {
+            "id": "usnr-style-sdxl-illustrious-xl",
+            "weight": 0.6
+          }
+        ],
+        "prompt": "best quality, amazing quality, very aesthetic, absurdres, cinematic lighting, backlit, backlighting, depth of field, soft colors, solo, adult woman, long black hair, looking at viewer, blush, graceful dancing pose, elegant white belly dance performance costume, opaque embroidered top, ornamental jewelry, decorative mouth veil, nightclub stage, warm golden lights, expressive eyes, upper body, waist up, medium close-up, portrait framing, closer composition, refined thin painting"
+      }
     }
   },
   "errors_recovered": 0,
@@ -81,5 +174,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 27.72
+  "elapsed_total_min": 27.85
 }
