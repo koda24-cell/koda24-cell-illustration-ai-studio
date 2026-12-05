@@ -1,4 +1,5 @@
 name: lokr-clip-retest
+# Third preflight: explicit CLIP MLP aliases and real layer inventory.
 on:
   push:
     branches: [gpt/lokr-clip-retest-20261205]
