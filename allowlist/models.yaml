@@ -338,3 +338,99 @@ models:
     virus: Success
   added_by_user_instruction: 2026-12-04 user approved additional thin painting style adapter
   added_at: '2026-12-04'
+
+- id: mge-v52-il
+  kind: lora
+  source: civitai
+  url: https://civitai.com/models/556479?modelVersionId=1225664
+  civitai:
+    model_id: 556479
+    version_id: 1225664
+    file_id: 1131083
+  name: MGE Monster Girls
+  version_name: V5.2 - Illustrious
+  author: Blizzard264
+  base_model: Illustrious
+  filename: MGE_V5.2_IL.safetensors
+  sha256: 2190655e7c542120b4c8cd7af2448787ac9f1bb08039a4f222c0ad0ef0ad4c36
+  size_bytes: 513561084
+  format: SafeTensor
+  trained_words: []
+  license:
+    allowCommercialUse:
+    - RentCivit
+    allowNoCredit: false
+    allowDerivatives: false
+    allowDifferentLicense: false
+    note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+  civitai_scan:
+    pickle: Success
+    virus: Success
+  added_by_user_instruction: 2026-12-05 user explicitly requested this exact adapter
+    filename for non-explicit illustration style comparison
+  added_at: '2026-12-05'
+- id: moriimee-gothic-niji-illustrious-r1
+  kind: lora
+  source: civitai
+  url: https://civitai.com/models/915918?modelVersionId=1244133
+  civitai:
+    model_id: 915918
+    version_id: 1244133
+    file_id: 1149459
+  name: MoriiMee Gothic Niji | LoRA Style
+  version_name: V1 Ilustrious
+  author: Tentacles_Riders
+  base_model: Illustrious
+  filename: MoriiMee_Gothic_Niji_Style_Illustrious_r1.safetensors
+  sha256: 570bcb313ede3bdb6ad9ed4e0f02f047c320cdd837359384d2ef42ce65a482f9
+  size_bytes: 228464244
+  format: SafeTensor
+  trained_words:
+  - artist:moriimee
+  license:
+    allowCommercialUse:
+    - RentCivit
+    - Rent
+    allowNoCredit: true
+    allowDerivatives: true
+    allowDifferentLicense: true
+    note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+  civitai_scan:
+    pickle: Success
+    virus: Success
+  added_by_user_instruction: 2026-12-05 user explicitly requested this exact adapter
+    filename for non-explicit illustration style comparison
+  added_at: '2026-12-05'
+- id: noobai-vpred1-masterpieces-v1
+  kind: lora
+  source: civitai
+  url: https://civitai.com/models/929497?modelVersionId=1268447
+  civitai:
+    model_id: 929497
+    version_id: 1268447
+    file_id: 1173464
+  name: Aesthetic Quality Modifiers - Masterpiece
+  version_name: v1.0 [noobai-v-pred-1]
+  author: motimalu
+  base_model: NoobAI
+  filename: noobai_vpred_1_masterpieces_v1.safetensors
+  sha256: feea184c0a94847f1873242340496ddcce3dff6eca6d133031afd7aa66f2765a
+  size_bytes: 228498236
+  format: SafeTensor
+  trained_words:
+  - masterpiece, best quality, very awa, absurdres
+  license:
+    allowCommercialUse:
+    - Image
+    - RentCivit
+    - Rent
+    allowNoCredit: true
+    allowDerivatives: true
+    allowDifferentLicense: true
+    note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+  civitai_scan:
+    pickle: Success
+    virus: Success
+  added_by_user_instruction: 2026-12-05 user explicitly requested this exact adapter
+    filename for non-explicit illustration style comparison
+  added_at: '2026-12-05'

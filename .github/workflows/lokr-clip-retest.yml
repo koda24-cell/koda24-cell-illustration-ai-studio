@@ -1,8 +1,8 @@
-name: lokr-clip-retest
+name: style-stack-three-preflight
 # Fourth preflight: observed unwrapped encoder.layers layout.
 on:
   push:
-    branches: [gpt/lokr-clip-retest-20261205]
+    branches: [gpt/style-stack-preflight-20261205]
     paths: [.github/workflows/lokr-clip-retest.yml]
 permissions:
   contents: write
@@ -12,7 +12,7 @@ jobs:
   preflight:
     uses: ./.github/workflows/studio-run.yml
     with:
-      job: jobs/tests/adapter-load-only-test-20261205.yaml
+      job: jobs/tests/style-stack-three-load-test-20261205.yaml
       ref: ${{ github.sha }}
       preflight_only: true
       time_budget: "30"
