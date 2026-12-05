@@ -23,9 +23,34 @@ def adapter_format(keys):
     return "lokr" if kr else "loha" if ha else "lora"
 
 
+# Explicit CLIP feed-forward aliases for known module layouts. Never infer a
+# target by tensor shape alone, and never route CLIP-L to CLIP-G.
+_CLIP_MLP_PATHS = {
+    "mlp.c_fc": "fc1", "mlp.c_proj": "fc2",
+    "mlp.linear1": "fc1", "mlp.linear2": "fc2",
+    "mlp.0": "fc1", "mlp.2": "fc2",
+    "linear1": "fc1", "linear2": "fc2",
+    "mlp.fc1.linear": "fc1", "mlp.fc2.linear": "fc2",
+    "mlp.fc1.base_layer": "fc1", "mlp.fc2.base_layer": "fc2",
+}
+
+def _clip_mlp_alias(name):
+    m = re.fullmatch(r"(?:text_model\.encoder\.layers|transformer\.resblocks)\.(\d+)\.(.+)", name)
+    if not m:
+        return None
+    layer, tail = m.groups()
+    canonical = _CLIP_MLP_PATHS.get(tail)
+    if canonical is None and tail in ("mlp.fc1", "mlp.fc2"):
+        canonical = tail.rsplit(".", 1)[1]
+    if canonical is None:
+        return None
+    return f"text_model_encoder_layers_{layer}_mlp_{canonical}"
+
+
 def aliases(pipe):
     """Exact flattened module aliases, including legacy LDM and hybrid SDXL names."""
     result = defaultdict(list)
+    clip_fallback = defaultdict(list)
     for component, prefix in (("unet", "lora_unet_"), ("text_encoder", "lora_te1_"),
                               ("text_encoder_2", "lora_te2_")):
         root = getattr(pipe, component, None)
@@ -38,6 +63,12 @@ def aliases(pipe):
             candidates = {prefix + name.replace(".", "_"), component + "." + name}
             if component == "text_encoder":
                 candidates.add("lora_te_" + name.replace(".", "_"))
+            if component in ("text_encoder", "text_encoder_2"):
+                canonical = _clip_mlp_alias(name)
+                if canonical is not None:
+                    prefixes = (prefix, "lora_te_") if component == "text_encoder" else (prefix,)
+                    for p in prefixes:
+                        clip_fallback[p + canonical].append((component + "." + name, module))
             if component == "unet":
                 legacy = name
                 for old, new in (("conv1", "in_layers.2"), ("conv2", "out_layers.3"),
@@ -79,6 +110,11 @@ def aliases(pipe):
                         candidates.add(prefix + l)
             for alias in candidates:
                 result[alias].append((component + "." + name, module))
+    # Canonical exact names take precedence. Alternative paths remain subject
+    # to the same uniqueness and full-weight-shape validation as other aliases.
+    for alias, targets in clip_fallback.items():
+        if alias not in result:
+            result[alias].extend(targets)
     return result
 
 
@@ -187,6 +223,14 @@ def merge_verified(pipe, path, fmt, weight):
             fields = {key: tuple(value.shape) for key, value in sorted(group.items())}
             missing.append(stem)
             if len(missing) <= 4:
+                if not candidates and re.fullmatch(r"lora_te1_text_model_encoder_layers_\d+_mlp_fc[12]", stem):
+                    layer = re.search(r"_layers_(\d+)_", stem)[1]
+                    root = getattr(pipe, "text_encoder", None)
+                    if root is not None:
+                        actual = [(n, tuple(m.weight.shape)) for n, m in root.named_modules()
+                                  if re.search(r"(?:layers|resblocks)\." + layer + r"\.", n)
+                                  and getattr(m, "weight", None) is not None]
+                        print(f"CLIP_L_LAYER_LAYOUT {layer}: {actual}", flush=True)
                 print(f"ADAPTER_MAPPING_DETAIL {stem} fields={fields} "
                       f"matches={[n for n, _ in matches]} reasons={reasons[:3]}", flush=True)
             continue
