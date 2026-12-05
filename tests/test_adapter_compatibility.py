@@ -61,3 +61,42 @@ def test_lokr_tucker():
     core=torch.arange(9.).reshape(1,1,3,3)
     expected=torch.einsum("ijhw,ip,jq->pqhw",core,left,right)
     assert torch.equal(delta({"lokr_w1":a,"lokr_t2":core,"lokr_w2_a":left,"lokr_w2_b":right},(2,2,3,3),"lokr"),expected)
+
+
+def test_clip_mlp_exact_layout_aliases():
+    from types import SimpleNamespace
+    from studio.backends.lycoris_local import aliases
+    for first, second in [
+        ("mlp.fc1", "mlp.fc2"), ("mlp.c_fc", "mlp.c_proj"),
+        ("mlp.linear1", "mlp.linear2"), ("mlp.0", "mlp.2"),
+        ("linear1", "linear2"), ("mlp.fc1.base_layer", "mlp.fc2.base_layer"),
+        ("mlp.fc1.linear", "mlp.fc2.linear"),
+    ]:
+        a = SimpleNamespace(weight=SimpleNamespace(ndim=2))
+        b = SimpleNamespace(weight=SimpleNamespace(ndim=2))
+        names = [(f"text_model.encoder.layers.3.{first}", a),
+                 (f"text_model.encoder.layers.3.{second}", b)]
+        root = SimpleNamespace(named_modules=lambda: names)
+        index = aliases(SimpleNamespace(text_encoder=root, text_encoder_2=root))
+        assert index["lora_te1_text_model_encoder_layers_3_mlp_fc1"] == [("text_encoder." + names[0][0], a)]
+        assert index["lora_te1_text_model_encoder_layers_3_mlp_fc2"] == [("text_encoder." + names[1][0], b)]
+        assert index["lora_te2_text_model_encoder_layers_3_mlp_fc1"][0][0].startswith("text_encoder_2.")
+        assert not index.get("lora_te1_text_model_encoder_layers_4_mlp_fc1")
+
+
+def test_clip_mlp_ambiguity_and_exact_precedence():
+    from types import SimpleNamespace
+    from studio.backends.lycoris_local import aliases
+    a = SimpleNamespace(weight=SimpleNamespace(ndim=2))
+    b = SimpleNamespace(weight=SimpleNamespace(ndim=2))
+    names = [("text_model.encoder.layers.0.mlp.c_fc", a),
+             ("text_model.encoder.layers.0.mlp.linear1", b),
+             ("text_model.encoder.layers.1.mlp.unknown", a)]
+    root = SimpleNamespace(named_modules=lambda: names)
+    key = "lora_te1_text_model_encoder_layers_0_mlp_fc1"
+    index = aliases(SimpleNamespace(text_encoder=root))
+    assert len(index[key]) == 2  # merge_verified rejects unresolved ambiguity.
+    assert not index.get("lora_te1_text_model_encoder_layers_1_mlp_fc1")
+    names.append(("text_model.encoder.layers.0.mlp.fc1", a))
+    assert aliases(SimpleNamespace(text_encoder=root))[key] == [
+        ("text_encoder.text_model.encoder.layers.0.mlp.fc1", a)]
