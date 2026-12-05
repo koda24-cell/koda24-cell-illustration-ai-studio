@@ -418,3 +418,134 @@ models:
       run: null
     results: []
     allowed: true
+  mge-v52-il:
+    name: MGE Monster Girls
+    version: V5.2 - Illustrious
+    source_url: https://civitai.com/models/556479?modelVersionId=1225664
+    author: Blizzard264
+    kind: lora
+    base_model: Illustrious
+    file_format: SafeTensor
+    size_bytes: 513561084
+    sha256: 2190655e7c542120b4c8cd7af2448787ac9f1bb08039a4f222c0ad0ef0ad4c36
+    license:
+      commercial_use: &id008
+      - RentCivit
+      civitai_flags:
+        allowCommercialUse: *id008
+        allowNoCredit: false
+        allowDerivatives: false
+        allowDifferentLicense: false
+        note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: &id010 []
+      content: &id011 []
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words: []
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
+  moriimee-gothic-niji-illustrious-r1:
+    name: MoriiMee Gothic Niji | LoRA Style
+    version: V1 Ilustrious
+    source_url: https://civitai.com/models/915918?modelVersionId=1244133
+    author: Tentacles_Riders
+    kind: lora
+    base_model: Illustrious
+    file_format: SafeTensor
+    size_bytes: 228464244
+    sha256: 570bcb313ede3bdb6ad9ed4e0f02f047c320cdd837359384d2ef42ce65a482f9
+    license:
+      commercial_use: &id009
+      - RentCivit
+      - Rent
+      civitai_flags:
+        allowCommercialUse: *id009
+        allowNoCredit: true
+        allowDerivatives: true
+        allowDifferentLicense: true
+        note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: *id010
+      content: *id011
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words:
+    - artist:moriimee
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
+  noobai-vpred1-masterpieces-v1:
+    name: Aesthetic Quality Modifiers - Masterpiece
+    version: v1.0 [noobai-v-pred-1]
+    source_url: https://civitai.com/models/929497?modelVersionId=1268447
+    author: motimalu
+    kind: lora
+    base_model: NoobAI
+    file_format: SafeTensor
+    size_bytes: 228498236
+    sha256: feea184c0a94847f1873242340496ddcce3dff6eca6d133031afd7aa66f2765a
+    license:
+      commercial_use: &id012
+      - Image
+      - RentCivit
+      - Rent
+      civitai_flags:
+        allowCommercialUse: *id012
+        allowNoCredit: true
+        allowDerivatives: true
+        allowDifferentLicense: true
+        note: Civitai API の値。最終的な利用可否は配布ページの記載と作品の用途でユーザーが判断する。
+      notes: Civitai API の値。用途ごとの最終判断はユーザー
+    strengths:
+      styles: *id010
+      content: *id011
+      source: 未記入（配布元記載 or 実生成結果から追記）
+    recommended_settings:
+      sampler: null
+      steps: null
+      cfg: null
+      width: null
+      height: null
+      clip_skip: null
+      notes: null
+    trigger_words:
+    - masterpiece, best quality, very awa, absurdres
+    compatible_with: []
+    required_dependencies: []
+    cpu_status:
+      status: 未検証
+      seconds_per_image: null
+      resolution: null
+      run: null
+    results: []
+    allowed: true
