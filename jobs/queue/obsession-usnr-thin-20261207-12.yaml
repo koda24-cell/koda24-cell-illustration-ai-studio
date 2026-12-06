@@ -1,0 +1,57 @@
+{
+  "job_id": "obsession-usnr-thin-20261207-12",
+  "title": "Thin painting study obsession USNR 1.2",
+  "backend": "diffusers",
+  "time_budget_minutes": 120,
+  "publish": false,
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 2,
+    "target_score": 1.5,
+    "max_error_retries": 0
+  },
+  "defaults": {
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "dtype": "float32",
+    "scheduler": "euler_a",
+    "attention_slicing": false,
+    "channels_last": true,
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 5.8,
+    "seed": 184529673,
+    "negative_prompt": "lowres, worst quality, low quality, low score, bad score, blurry, text, ugly, hooded eyes, too many fingers, mutated fingers, bad eyes, bad pupils, signature, patreon, watermark, bad anatomy, nude, nudity, nsfw, transparent clothing, explicit sexual content, full body, distant shot, wide shot, thick painting, heavy shading, harsh shadows, glossy skin, 3d look, oversaturated colors, heavy lineart",
+    "loras": [
+      {
+        "id": "usnr-style-sdxl-illustrious-xl",
+        "weight": 1.2
+      }
+    ],
+    "guidance_rescale": 0.7
+  },
+  "evaluation": {
+    "metrics": [
+      "composition",
+      "artifacts",
+      "consistency",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "illustration",
+      "op": "txt2img",
+      "prompt": "usnr, thin painting, delicate refined lineart, light painterly finish, soft brushwork, translucent coloring, subtle color transitions, delicate shading, gentle highlights, airy rendering, best quality, very aesthetic, solo, adult woman, long black hair, graceful dance pose, elegant white embroidered opaque stage costume, ornamental jewelry, decorative mouth veil, warm soft stage lighting, expressive eyes, looking at viewer, waist up, medium close-up, portrait framing, depth of field, soft colors",
+      "seed": 184529673
+    }
+  ]
+}
