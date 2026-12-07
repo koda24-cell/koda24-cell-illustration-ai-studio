@@ -63,7 +63,7 @@
   "status": "running",
   "stages": {
     "illustration": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -141,31 +141,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/illustration/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 5.8,
-        "scheduler": "euler_a",
-        "negative_prompt": "lowres, worst quality, low quality, low score, bad score, blurry, text, ugly, hooded eyes, too many fingers, mutated fingers, bad eyes, bad pupils, signature, patreon, watermark, bad anatomy, nude, nudity, nsfw, transparent clothing, explicit sexual content, full body, distant shot, wide shot, thick painting, heavy shading, harsh shadows, glossy skin, 3d look, oversaturated colors, heavy lineart",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 184529673,
-        "loras": [
-          {
-            "id": "usnr-style-sdxl-illustrious-xl",
-            "weight": 1
-          }
-        ],
-        "guidance_rescale": 0.7,
-        "prompt": "usnr, thin painting, delicate refined lineart, light painterly finish, soft brushwork, translucent coloring, subtle color transitions, delicate shading, gentle highlights, airy rendering, best quality, very aesthetic, solo, adult woman, long black hair, graceful dance pose, elegant white embroidered opaque stage costume, ornamental jewelry, decorative mouth veil, warm soft stage lighting, expressive eyes, looking at viewer, waist up, medium close-up, portrait framing, depth of field, soft colors"
-      }
+      "stop_reason": "single_pass"
     }
   },
   "errors_recovered": 0,
@@ -178,5 +154,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 27.04
+  "elapsed_total_min": 27.07
 }
