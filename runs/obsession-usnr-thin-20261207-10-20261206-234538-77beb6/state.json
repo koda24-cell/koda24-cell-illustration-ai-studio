@@ -61,7 +61,17 @@
   },
   "created_at": "2026-12-06T23:45:40+00:00",
   "status": "running",
-  "stages": {},
+  "stages": {
+    "illustration": {
+      "status": "pending",
+      "rounds": [],
+      "private_inputs": [],
+      "name": "illustration",
+      "base_seed": 184529673,
+      "sec_per_candidate": 1564.8884077072144,
+      "n_done": 1
+    }
+  },
   "errors_recovered": 0,
   "elapsed_before_min": 0.0,
   "sessions": [
@@ -72,5 +82,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 0.0
+  "elapsed_total_min": 26.94
 }
