@@ -62,7 +62,7 @@
   "status": "running",
   "stages": {
     "portrait": {
-      "status": "pending",
+      "status": "done",
       "rounds": [
         {
           "round": 0,
@@ -128,25 +128,7 @@
       },
       "no_improve": 0,
       "first_best": "stages/portrait/r00_c0.png",
-      "next_params": {
-        "width": 832,
-        "height": 1216,
-        "steps": 24,
-        "cfg": 4.5,
-        "scheduler": "euler",
-        "negative_prompt": "nsfw, worst quality, low quality, bad anatomy, asymmetrical eyes, profile, three-quarter view, head tilt, foreshortening, crossed arms, hands covering face, hair covering eyes, cropped head, cropped shoulders, cropped hair, elaborate background, multiple characters, text, watermark, signature",
-        "denoise": 0.5,
-        "model": "obsession-illustrious-xl-v-pred-v1-1",
-        "pipeline_config": "sdxl-base-1-0-config",
-        "prediction_type": "v_prediction",
-        "zero_terminal_snr": true,
-        "guidance_rescale": 0.7,
-        "dtype": "float32",
-        "attention_slicing": false,
-        "channels_last": true,
-        "seed": 261211,
-        "prompt": "masterpiece, best quality, anime illustration, original adult female fantasy clockwork astrologer, waist-up character standing portrait, perfectly frontal straight-on view, looking at viewer, head upright, balanced symmetrical shoulders, neutral gentle expression, both eyes clearly visible, long dark teal hair with silver inner streaks, distinct separated side locks, straight fringe above eyebrows, violet eyes, small gold crescent hair ornaments on each side, elegant navy ivory gold high collar jacket, star-shaped clasp, layered shoulder cape, distinct silhouette, arms relaxed beside body, all hair ends and top of head inside frame, centered composition, clean precise lineart, refined cel shading, solid plain light gray background, even soft frontal lighting, clean readable separable shapes for Live2D rigging"
-      }
+      "stop_reason": "target_reached"
     }
   },
   "errors_recovered": 0,
@@ -159,5 +141,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 26.87
+  "elapsed_total_min": 26.9
 }
