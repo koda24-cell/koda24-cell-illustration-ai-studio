@@ -1,0 +1,95 @@
+{
+  "run_id": "live2d-male-portrait-20261211-c-20261211-061527-3d5f55",
+  "stage": "portrait",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.8,
+    "scheduler": "euler",
+    "negative_prompt": "1girl, female, woman, feminine, breasts, curvy body, dress, skirt, long hair, hair ornament, soft feminine face, long eyelashes, lipstick, makeup, nsfw, profile, three-quarter view, head tilt, asymmetrical eyes, bad anatomy, low quality, worst quality, multiple characters, cropped head, cropped shoulders, text, watermark, signature",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 261213,
+    "prompt": "1boy, male focus, solo, adult man, masculine face, defined jawline, thick straight eyebrows, broad shoulders, flat chest, short silver hair, neatly trimmed side hair, blue eyes, calm confident expression, waist-up standing portrait, perfectly frontal straight-on view, looking at viewer, head upright, symmetrical composition, sacred gunner, holy military uniform, white black and gold outfit with blue accents, shoulder epaulettes, chest emblem, small chain ornament, arms relaxed, no weapon held, head and shoulders fully inside frame, generous headroom, clean silhouette, clear separation of hair face neck shoulders chest and accessories, plain light gray background, even frontal lighting, masterpiece, best quality, anime illustration, clean lineart"
+  },
+  "seconds": 2445.4,
+  "load_seconds": 68.05,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.1518
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 70.9804
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.46,0.50)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.4648,
+          "cy": 0.5035
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.065,
+          "clipped_white": 0.0,
+          "clipped_black": 0.0001
+        }
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-11T06:57:40+00:00",
+  "backend": "diffusers",
+  "prompt_report": {
+    "mode": "chunked",
+    "tokens": [
+      {
+        "positive": 150,
+        "negative": 75
+      },
+      {
+        "positive": 150,
+        "negative": 75
+      }
+    ],
+    "windows": 2,
+    "context_tokens": 154,
+    "max_content_tokens": 300,
+    "encoding_seconds": 47.2,
+    "generation_seconds": 2434.07,
+    "peak_rss_mib": 15006.0
+  }
+}
