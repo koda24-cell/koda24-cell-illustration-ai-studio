@@ -1,0 +1,58 @@
+{
+  "job_id": "live2d-muse-portrait-20261211",
+  "title": "Muse Live2D研究用・正面上半身立ち絵",
+  "backend": "diffusers",
+  "time_budget_minutes": 119.99999998615,
+  "publish": false,
+  "assign_to": {
+    "project": "2d-animation-studio",
+    "targets": [
+      "muse-live2d-source"
+    ]
+  },
+  "limits": {
+    "max_rounds": 1,
+    "candidates_per_round": 1,
+    "patience": 1,
+    "target_score": 1.0,
+    "max_error_retries": 3
+  },
+  "defaults": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, bad anatomy, asymmetrical eyes, profile, three-quarter view, head tilt, foreshortening, crossed arms, hands covering face, hair covering eyes, cropped head, cropped shoulders, cropped hair, elaborate background, multiple characters, text, watermark, signature",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 261211
+  },
+  "evaluation": {
+    "references": [],
+    "metrics": [
+      "composition",
+      "artifacts",
+      "lineart",
+      "shading"
+    ]
+  },
+  "improve": {
+    "enabled": false
+  },
+  "stages": [
+    {
+      "name": "portrait",
+      "op": "txt2img",
+      "prompt": "masterpiece, best quality, anime illustration, original adult female fantasy clockwork astrologer, waist-up character standing portrait, perfectly frontal straight-on view, looking at viewer, head upright, balanced symmetrical shoulders, neutral gentle expression, both eyes clearly visible, long dark teal hair with silver inner streaks, distinct separated side locks, straight fringe above eyebrows, violet eyes, small gold crescent hair ornaments on each side, elegant navy ivory gold high collar jacket, star-shaped clasp, layered shoulder cape, distinct silhouette, arms relaxed beside body, all hair ends and top of head inside frame, centered composition, clean precise lineart, refined cel shading, solid plain light gray background, even soft frontal lighting, clean readable separable shapes for Live2D rigging",
+      "model": "obsession-illustrious-xl-v-pred-v1-1"
+    }
+  ]
+}
