@@ -63,12 +63,90 @@
   "stages": {
     "portrait": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 832,
+            "height": 1216,
+            "steps": 24,
+            "cfg": 4.8,
+            "scheduler": "euler",
+            "negative_prompt": "1girl, female, woman, feminine, breasts, curvy body, dress, skirt, long hair, hair ornament, soft feminine face, long eyelashes, lipstick, makeup, nsfw, profile, three-quarter view, head tilt, asymmetrical eyes, bad anatomy, low quality, worst quality, multiple characters, cropped head, cropped shoulders, text, watermark, signature",
+            "denoise": 0.5,
+            "model": "obsession-illustrious-xl-v-pred-v1-1",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "v_prediction",
+            "zero_terminal_snr": true,
+            "guidance_rescale": 0.7,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 261213,
+            "prompt": "1boy, male focus, solo, adult man, masculine face, defined jawline, thick straight eyebrows, broad shoulders, flat chest, short silver hair, neatly trimmed side hair, blue eyes, calm confident expression, waist-up standing portrait, perfectly frontal straight-on view, looking at viewer, head upright, symmetrical composition, sacred gunner, holy military uniform, white black and gold outfit with blue accents, shoulder epaulettes, chest emblem, small chain ornament, arms relaxed, no weapon held, head and shoulders fully inside frame, generous headroom, clean silhouette, clear separation of hair face neck shoulders chest and accessories, plain light gray background, even frontal lighting, masterpiece, best quality, anime illustration, clean lineart"
+          },
+          "candidates": [
+            {
+              "image": "stages/portrait/r00_c0.png",
+              "score": 1.0,
+              "seconds": 2445.3975961208344
+            }
+          ],
+          "best": "stages/portrait/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "portrait",
       "base_seed": 261213,
       "sec_per_candidate": 2445.3975961208344,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/portrait/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.8,
+          "scheduler": "euler",
+          "negative_prompt": "1girl, female, woman, feminine, breasts, curvy body, dress, skirt, long hair, hair ornament, soft feminine face, long eyelashes, lipstick, makeup, nsfw, profile, three-quarter view, head tilt, asymmetrical eyes, bad anatomy, low quality, worst quality, multiple characters, cropped head, cropped shoulders, text, watermark, signature",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 261213,
+          "prompt": "1boy, male focus, solo, adult man, masculine face, defined jawline, thick straight eyebrows, broad shoulders, flat chest, short silver hair, neatly trimmed side hair, blue eyes, calm confident expression, waist-up standing portrait, perfectly frontal straight-on view, looking at viewer, head upright, symmetrical composition, sacred gunner, holy military uniform, white black and gold outfit with blue accents, shoulder epaulettes, chest emblem, small chain ornament, arms relaxed, no weapon held, head and shoulders fully inside frame, generous headroom, clean silhouette, clear separation of hair face neck shoulders chest and accessories, plain light gray background, even frontal lighting, masterpiece, best quality, anime illustration, clean lineart"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/portrait/r00_c0.png",
+      "next_params": {
+        "width": 832,
+        "height": 1216,
+        "steps": 24,
+        "cfg": 4.8,
+        "scheduler": "euler",
+        "negative_prompt": "1girl, female, woman, feminine, breasts, curvy body, dress, skirt, long hair, hair ornament, soft feminine face, long eyelashes, lipstick, makeup, nsfw, profile, three-quarter view, head tilt, asymmetrical eyes, bad anatomy, low quality, worst quality, multiple characters, cropped head, cropped shoulders, text, watermark, signature",
+        "denoise": 0.5,
+        "model": "obsession-illustrious-xl-v-pred-v1-1",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "v_prediction",
+        "zero_terminal_snr": true,
+        "guidance_rescale": 0.7,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 261213,
+        "prompt": "1boy, male focus, solo, adult man, masculine face, defined jawline, thick straight eyebrows, broad shoulders, flat chest, short silver hair, neatly trimmed side hair, blue eyes, calm confident expression, waist-up standing portrait, perfectly frontal straight-on view, looking at viewer, head upright, symmetrical composition, sacred gunner, holy military uniform, white black and gold outfit with blue accents, shoulder epaulettes, chest emblem, small chain ornament, arms relaxed, no weapon held, head and shoulders fully inside frame, generous headroom, clean silhouette, clear separation of hair face neck shoulders chest and accessories, plain light gray background, even frontal lighting, masterpiece, best quality, anime illustration, clean lineart"
+      }
     }
   },
   "errors_recovered": 0,
@@ -81,5 +159,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 42.15
+  "elapsed_total_min": 42.36
 }
