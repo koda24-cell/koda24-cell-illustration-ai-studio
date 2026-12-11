@@ -1,0 +1,95 @@
+{
+  "run_id": "live2d-muse-portrait-20261211-20261211-042320-ac0666",
+  "stage": "portrait",
+  "round": 0,
+  "candidate": 0,
+  "op": "txt2img",
+  "params": {
+    "width": 832,
+    "height": 1216,
+    "steps": 24,
+    "cfg": 4.5,
+    "scheduler": "euler",
+    "negative_prompt": "nsfw, worst quality, low quality, bad anatomy, asymmetrical eyes, profile, three-quarter view, head tilt, foreshortening, crossed arms, hands covering face, hair covering eyes, cropped head, cropped shoulders, cropped hair, elaborate background, multiple characters, text, watermark, signature",
+    "denoise": 0.5,
+    "model": "obsession-illustrious-xl-v-pred-v1-1",
+    "pipeline_config": "sdxl-base-1-0-config",
+    "prediction_type": "v_prediction",
+    "zero_terminal_snr": true,
+    "guidance_rescale": 0.7,
+    "dtype": "float32",
+    "attention_slicing": false,
+    "channels_last": true,
+    "seed": 261211,
+    "prompt": "masterpiece, best quality, anime illustration, original adult female fantasy clockwork astrologer, waist-up character standing portrait, perfectly frontal straight-on view, looking at viewer, head upright, balanced symmetrical shoulders, neutral gentle expression, both eyes clearly visible, long dark teal hair with silver inner streaks, distinct separated side locks, straight fringe above eyebrows, violet eyes, small gold crescent hair ornaments on each side, elegant navy ivory gold high collar jacket, star-shaped clasp, layered shoulder cape, distinct silhouette, arms relaxed beside body, all hair ends and top of head inside frame, centered composition, clean precise lineart, refined cel shading, solid plain light gray background, even soft frontal lighting, clean readable separable shapes for Live2D rigging"
+  },
+  "seconds": 1521.12,
+  "load_seconds": 68.55,
+  "evaluation": {
+    "overall": 1.0,
+    "metrics": {
+      "lineart": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "エッジ密度と線の濃さ。線の美しさ・強弱の意図は判定できない。",
+        "values": {
+          "edge_density": 0.184
+        }
+      },
+      "shading": {
+        "score": null,
+        "rationale": "参考画像なし",
+        "limitations": "明度分布（トーン）の近さ。影の位置や光源の正しさは判定しない。",
+        "values": {
+          "gray_std": 74.3956
+        }
+      },
+      "composition": {
+        "score": 1.0,
+        "rationale": "視覚的重心 (0.51,0.47)。極端な偏りのみ減点",
+        "limitations": "エッジ量の重心と余白の偏り。主題の認識はしていない。",
+        "values": {
+          "cx": 0.5066,
+          "cy": 0.4672
+        }
+      },
+      "artifacts": {
+        "score": 1.0,
+        "rationale": "兆候: 検出なし",
+        "limitations": "空白・極端な白飛び/黒つぶれ（外周につながる単色背景は除外）・高周波ノイズの兆候のみ。手指や人体の破綻は検出できない。",
+        "values": {
+          "issues": [],
+          "hf_energy": 0.0791,
+          "clipped_white": 0.0,
+          "clipped_black": 0.0
+        }
+      }
+    },
+    "weights_used": {
+      "composition": 0.5,
+      "artifacts": 1.5
+    },
+    "note": "自動評価は制作途中の改善用の参考値。美術的な完成度の判定や採用判断ではない。"
+  },
+  "created_at": "2026-12-11T04:50:03+00:00",
+  "backend": "diffusers",
+  "prompt_report": {
+    "mode": "chunked",
+    "tokens": [
+      {
+        "positive": 153,
+        "negative": 61
+      },
+      {
+        "positive": 153,
+        "negative": 61
+      }
+    ],
+    "windows": 3,
+    "context_tokens": 231,
+    "max_content_tokens": 300,
+    "encoding_seconds": 68.81,
+    "generation_seconds": 1506.7,
+    "peak_rss_mib": 15009.6
+  }
+}
