@@ -57,12 +57,90 @@
   "stages": {
     "portrait": {
       "status": "pending",
-      "rounds": [],
+      "rounds": [
+        {
+          "round": 0,
+          "params": {
+            "width": 832,
+            "height": 1216,
+            "steps": 24,
+            "cfg": 4.5,
+            "scheduler": "euler",
+            "negative_prompt": "nsfw, worst quality, low quality, bad anatomy, extra limbs, asymmetrical eyes, profile, three-quarter view, head tilt, foreshortening, full body, close-up face, crossed arms, hands covering face, hair covering eyes, cropped head, cropped hat, cropped shoulders, elaborate background, multiple characters, text, watermark, signature",
+            "denoise": 0.5,
+            "model": "obsession-illustrious-xl-v-pred-v1-1",
+            "pipeline_config": "sdxl-base-1-0-config",
+            "prediction_type": "v_prediction",
+            "zero_terminal_snr": true,
+            "guidance_rescale": 0.7,
+            "dtype": "float32",
+            "attention_slicing": false,
+            "channels_last": true,
+            "seed": 26121408,
+            "prompt": "masterpiece, best quality, anime game character illustration, solo, 1girl, adult woman, cute original fantasy mage, waist-up portrait from hat top to waist, perfectly frontal straight-on view, looking at viewer, upright head, symmetrical shoulders, both eyes visible, peach pink curly bob, green eyes, cheerful smile, flower crown over a small petal-shaped hat, pink and sage layered capelet, ruffled ivory blouse, rose-shaped clasp, floral embroidery, modest fully covered outfit, arms relaxed at sides, no held objects, clean distinct silhouette, entire hat and hair inside frame, generous headroom, refined cel shading, crisp delicate lineart, plain light gray background, soft even lighting"
+          },
+          "candidates": [
+            {
+              "image": "stages/portrait/r00_c0.png",
+              "score": 1.0,
+              "seconds": 1408.1742515563965
+            }
+          ],
+          "best": "stages/portrait/r00_c0.png",
+          "best_score": 1.0,
+          "next_changes": []
+        }
+      ],
       "private_inputs": [],
       "name": "portrait",
       "base_seed": 26121408,
       "sec_per_candidate": 1408.1742515563965,
-      "n_done": 1
+      "n_done": 1,
+      "best": {
+        "image": "stages/portrait/r00_c0.png",
+        "score": 1.0,
+        "round": 0,
+        "params": {
+          "width": 832,
+          "height": 1216,
+          "steps": 24,
+          "cfg": 4.5,
+          "scheduler": "euler",
+          "negative_prompt": "nsfw, worst quality, low quality, bad anatomy, extra limbs, asymmetrical eyes, profile, three-quarter view, head tilt, foreshortening, full body, close-up face, crossed arms, hands covering face, hair covering eyes, cropped head, cropped hat, cropped shoulders, elaborate background, multiple characters, text, watermark, signature",
+          "denoise": 0.5,
+          "model": "obsession-illustrious-xl-v-pred-v1-1",
+          "pipeline_config": "sdxl-base-1-0-config",
+          "prediction_type": "v_prediction",
+          "zero_terminal_snr": true,
+          "guidance_rescale": 0.7,
+          "dtype": "float32",
+          "attention_slicing": false,
+          "channels_last": true,
+          "seed": 26121408,
+          "prompt": "masterpiece, best quality, anime game character illustration, solo, 1girl, adult woman, cute original fantasy mage, waist-up portrait from hat top to waist, perfectly frontal straight-on view, looking at viewer, upright head, symmetrical shoulders, both eyes visible, peach pink curly bob, green eyes, cheerful smile, flower crown over a small petal-shaped hat, pink and sage layered capelet, ruffled ivory blouse, rose-shaped clasp, floral embroidery, modest fully covered outfit, arms relaxed at sides, no held objects, clean distinct silhouette, entire hat and hair inside frame, generous headroom, refined cel shading, crisp delicate lineart, plain light gray background, soft even lighting"
+        }
+      },
+      "no_improve": 0,
+      "first_best": "stages/portrait/r00_c0.png",
+      "next_params": {
+        "width": 832,
+        "height": 1216,
+        "steps": 24,
+        "cfg": 4.5,
+        "scheduler": "euler",
+        "negative_prompt": "nsfw, worst quality, low quality, bad anatomy, extra limbs, asymmetrical eyes, profile, three-quarter view, head tilt, foreshortening, full body, close-up face, crossed arms, hands covering face, hair covering eyes, cropped head, cropped hat, cropped shoulders, elaborate background, multiple characters, text, watermark, signature",
+        "denoise": 0.5,
+        "model": "obsession-illustrious-xl-v-pred-v1-1",
+        "pipeline_config": "sdxl-base-1-0-config",
+        "prediction_type": "v_prediction",
+        "zero_terminal_snr": true,
+        "guidance_rescale": 0.7,
+        "dtype": "float32",
+        "attention_slicing": false,
+        "channels_last": true,
+        "seed": 26121408,
+        "prompt": "masterpiece, best quality, anime game character illustration, solo, 1girl, adult woman, cute original fantasy mage, waist-up portrait from hat top to waist, perfectly frontal straight-on view, looking at viewer, upright head, symmetrical shoulders, both eyes visible, peach pink curly bob, green eyes, cheerful smile, flower crown over a small petal-shaped hat, pink and sage layered capelet, ruffled ivory blouse, rose-shaped clasp, floral embroidery, modest fully covered outfit, arms relaxed at sides, no held objects, clean distinct silhouette, entire hat and hair inside frame, generous headroom, refined cel shading, crisp delicate lineart, plain light gray background, soft even lighting"
+      }
     }
   },
   "errors_recovered": 0,
@@ -75,5 +153,5 @@
       "runtime": "docker"
     }
   ],
-  "elapsed_total_min": 24.85
+  "elapsed_total_min": 25.62
 }
