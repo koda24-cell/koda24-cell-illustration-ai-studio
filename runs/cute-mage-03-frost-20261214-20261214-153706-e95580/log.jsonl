@@ -6,3 +6,4 @@
 {"t": "2026-12-14T16:03:42+00:00", "event": "round_done", "stage": "portrait", "round": 0, "best_score": 1.0, "improved": true, "changes": [], "mem_available_mb": 3427, "swap_free_mb": 10200, "vmhwm_mb": 15012, "vmrss_mb": 11401}
 {"t": "2026-12-14T16:03:44+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 1.93, "stderr": ""}
 {"t": "2026-12-14T16:03:44+00:00", "event": "stage_done", "stage": "portrait", "mem_available_mb": 3447, "swap_free_mb": 10200, "vmhwm_mb": 15012, "vmrss_mb": 11401}
+{"t": "2026-12-14T16:03:45+00:00", "event": "checkpoint", "exit_code": 0, "seconds": 1.33, "stderr": ""}
