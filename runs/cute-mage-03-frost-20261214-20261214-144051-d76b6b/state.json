@@ -1,0 +1,69 @@
+{
+  "run_id": "cute-mage-03-frost-20261214-20261214-144051-d76b6b",
+  "job": {
+    "job_id": "cute-mage-03-frost-20261214",
+    "title": "可愛い魔法使い 03・氷晶術師",
+    "backend": "diffusers",
+    "time_budget_minutes": 119.9999999867,
+    "publish": false,
+    "limits": {
+      "max_rounds": 1,
+      "candidates_per_round": 1,
+      "patience": 1,
+      "target_score": 1.0,
+      "max_error_retries": 3
+    },
+    "defaults": {
+      "width": 832,
+      "height": 1216,
+      "steps": 24,
+      "cfg": 4.5,
+      "scheduler": "euler",
+      "negative_prompt": "nsfw, worst quality, low quality, bad anatomy, extra limbs, asymmetrical eyes, profile, three-quarter view, head tilt, foreshortening, full body, close-up face, crossed arms, hands covering face, hair covering eyes, cropped head, cropped hat, cropped shoulders, elaborate background, multiple characters, text, watermark, signature",
+      "denoise": 0.5,
+      "model": "obsession-illustrious-xl-v-pred-v1-1",
+      "pipeline_config": "sdxl-base-1-0-config",
+      "prediction_type": "v_prediction",
+      "zero_terminal_snr": true,
+      "guidance_rescale": 0.7,
+      "dtype": "float32",
+      "attention_slicing": false,
+      "channels_last": true,
+      "seed": 26121403
+    },
+    "evaluation": {
+      "references": [],
+      "metrics": [
+        "composition",
+        "artifacts",
+        "lineart",
+        "shading"
+      ]
+    },
+    "improve": {
+      "enabled": false
+    },
+    "stages": [
+      {
+        "name": "portrait",
+        "op": "txt2img",
+        "prompt": "masterpiece, best quality, anime game character illustration, solo, 1girl, adult woman, cute original fantasy mage, waist-up portrait from hat top to waist, perfectly frontal straight-on view, looking at viewer, upright head, symmetrical shoulders, both eyes visible, straight silver-white chin-length bob, pale blue eyes, quiet shy expression, ice-blue hood with white fur trim, high collar, crystal clasp, layered white and cyan winter robe, snowflake embroidery, modest fully covered outfit, arms relaxed at sides, no held objects, clean distinct silhouette, entire hat and hair inside frame, generous headroom, refined cel shading, crisp delicate lineart, plain light gray background, soft even lighting",
+        "model": "obsession-illustrious-xl-v-pred-v1-1"
+      }
+    ]
+  },
+  "created_at": "2026-12-14T14:40:53+00:00",
+  "status": "running",
+  "stages": {},
+  "errors_recovered": 0,
+  "elapsed_before_min": 0.0,
+  "sessions": [
+    {
+      "started_at": "2026-12-14T14:40:53+00:00",
+      "resumed": false,
+      "actions_run_url": "https://github.com/koda24-cell/koda24-cell-illustration-ai-studio/actions/runs/49311132681",
+      "runtime": "docker"
+    }
+  ],
+  "elapsed_total_min": 0.0
+}
